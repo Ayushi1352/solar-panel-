@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-primary: Arial, sans-serif;
+  --font-display: Arial, sans-serif;
+
+  /* Solvexa theme: clean white pages, a clear sky blue and deep navy bands, like solar panels under an open sky */
+  /* Deep navy (the dark bands and the footer), a lighter navy for blocks on it, and the lines on it */
+  --color-ink: #0d1b33;
+  --color-ink-deep: #081326;
+  --color-ink-card: #16284a;
+  --color-ink-line: #263c63;
+  /* Sky blue (buttons, icons, highlights), its deep tone for small words on white, light on navy, pale for tints */
+  --color-brand: #1f6fe5;
+  --color-brand-deep: #1556b8;
+  --color-brand-light: #8cbcff;
+  --color-brand-soft: #e9f1fd;
+  /* Pass green: healthy readings; fault red: faults and emergencies; data blue: charts; amber: warnings */
+  --color-leaf: #1f9d55;
+  --color-leaf-soft: #e2f4e9;
+  --color-alert: #d64235;
+  --color-alert-soft: #fbe6e3;
+  --color-sky: #2f74b5;
+  --color-sky-soft: #e3eef8;
+  --color-warn: #c98a00;
+  --color-warn-soft: #fdf3d6;
+  /* the service icons each get one of these, like a set of coloured line icons */
+  --color-icon-1: #1f6fe5;
+  --color-icon-2: #12a4b8;
+  --color-icon-3: #7b5cd6;
+  --color-icon-4: #f2a20c;
+
+  /* Text */
+  --color-text: #1c2536;
+  --color-text-soft: #5a6576;
+  --color-text-muted: #8a93a3;
+  --color-white: #ffffff;
+  /* light text on navy, softer for paragraphs, and faint for lines and chips */
+  --color-chalk: #f4f8fd;
+  --color-chalk-70: rgba(244, 248, 253, 0.74);
+  --color-chalk-50: rgba(244, 248, 253, 0.52);
+  --color-chalk-30: rgba(244, 248, 253, 0.3);
+  --color-chalk-12: rgba(244, 248, 253, 0.12);
+  --color-chalk-6: rgba(244, 248, 253, 0.07);
+
+  /* Backgrounds and borders */
+  --color-bg-main: #ffffff;
+  /* a very light blue-grey: every other band of a page */
+  --color-bg-tint: #f4f6f9;
+  --color-bg-card: #ffffff;
+  /* Shown on both sides of the page when the screen is wider than 1920px (or the browser is zoomed out). */
+  --color-bg-backdrop: #e6eaf0;
+  --color-border: #e3e7ee;
+  --color-border-strong: #c8d0dc;
+
+  /* Shadows and overlays */
+  --color-shadow-soft: rgba(13, 27, 51, 0.06);
+  --color-shadow: rgba(13, 27, 51, 0.1);
+  --color-shadow-strong: rgba(13, 27, 51, 0.18);
+  --color-overlay: rgba(8, 19, 38, 0.6);
+  /* the photo shades: almost solid navy where text sits, clear where the photo shows */
+  --color-shade: rgba(13, 27, 51, 0.9);
+  --color-shade-mid: rgba(13, 27, 51, 0.65);
+  --color-shade-soft: rgba(13, 27, 51, 0.3);
+  --color-shade-clear: rgba(13, 27, 51, 0);
+  /* the blue focus ring and faint blue tints */
+  --color-brand-ring: rgba(31, 111, 229, 0.22);
+  --color-brand-12: rgba(31, 111, 229, 0.14);
+  --color-brand-30: rgba(31, 111, 229, 0.35);
+  --color-leaf-12: rgba(31, 157, 85, 0.16);
+  --color-alert-12: rgba(214, 66, 53, 0.16);
+  /* panels over photos */
+  --color-glass: rgba(13, 27, 51, 0.82);
+  --color-glass-light: rgba(255, 255, 255, 0.94);
+}
