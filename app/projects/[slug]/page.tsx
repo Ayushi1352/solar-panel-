@@ -1,14 +1,26 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import rawData from "@/data/templates.json";
 import type { SolvexaTemplateData } from "@/types/templates.types";
+import { slugsOf } from "@/components/ui/links";
 import { Breadcrumb } from "@/components/common/Breadcrumb";
 import { ProjectDetail } from "@/components/sections/ProjectDetail";
 import { Projects } from "@/components/sections/Projects";
 
-// One common detail page for every project: all project links point here.
+// One common detail page for every project: every card links to /projects/project-details, the only slug.
 export const metadata: Metadata = { ...(rawData as SolvexaTemplateData).common.projectDetailBreadcrumb?.seo };
 
-export default function ProjectDetailsPage() {
+/** The slugs of the project cards' links in templates.json; any other slug is a 404 */
+const slugs = slugsOf((rawData as SolvexaTemplateData).categories.SolarMaintenance.sections.Projects?.variants?.SolarProjects2?.items);
+
+export function generateStaticParams() {
+  return slugs.map((slug) => ({ slug }));
+}
+
+export default async function ProjectDetailsPage({ params }: PageProps<"/projects/[slug]">) {
+  const { slug } = await params;
+  if (!slugs.includes(slug)) notFound();
+
   const templateData: SolvexaTemplateData = rawData;
   const sectionData = templateData?.categories?.SolarMaintenance?.sections;
   const commonData = templateData?.common;
