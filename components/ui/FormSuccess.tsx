@@ -1,16 +1,6 @@
 import { Icon } from "@/components/ui/Icon";
 import { fill } from "@/components/ui/text";
-
-type FormSuccessProps = {
-  name: string;
-  title: string;
-  message: string;
-  leaving: boolean;
-  visibleFor: number;
-  onClose: () => void;
-  closeLabel: string;
-  className: string;
-};
+import type { FormSuccessProps, SpinnerProps } from "@/types/templates.types";
 
 /** Thank-you card shown after a (dummy) request, on pale green with a green check; fades out on its own */
 export const FormSuccess = ({ name, title, message, leaving, visibleFor, onClose, closeLabel, className }: FormSuccessProps) => {
@@ -22,7 +12,7 @@ export const FormSuccess = ({ name, title, message, leaving, visibleFor, onClose
       role="status"
       aria-live="polite"
       className={`relative overflow-hidden rounded-sm bg-[var(--color-leaf-soft)] py-4 pl-4 pr-11 transition-[opacity,transform] ease-[ease] starting:translate-y-2 starting:opacity-0 lg:py-[1.6rem] lg:pl-[1.8rem] lg:pr-[4.2rem] ${
-        // fades in when shown; fades out (duration = fadeFor in useDummySubmit) before it is removed
+        // fades in when shown; fades out (duration = fadeFor in useFormSubmit) before it is removed
         leaving ? "-translate-y-1.5 opacity-0 duration-[400ms]" : "duration-[450ms]"
       } ${className}`}
     >
@@ -54,7 +44,7 @@ export const FormSuccess = ({ name, title, message, leaving, visibleFor, onClose
 };
 
 /** small spinner for the submit button while the dummy request runs */
-export const Spinner = ({ className }: { className: string }) => (
+export const Spinner = ({ className }: SpinnerProps) => (
   <svg viewBox="0 0 24 24" fill="none" className={`animate-spin ${className}`} aria-hidden="true">
     <circle cx="12" cy="12" r="9" stroke="currentColor" strokeOpacity="0.3" strokeWidth="3" />
     <path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />

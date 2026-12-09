@@ -4,13 +4,12 @@ import type { SolvexaTemplateData } from "@/types/templates.types";
 import { Breadcrumb } from "@/components/common/Breadcrumb";
 import { Sitemap } from "@/components/sections/Sitemap";
 
-const templateData: SolvexaTemplateData = rawData;
-
-export const metadata: Metadata = { ...templateData.common.sitemapBreadcrumb?.seo };
+export const metadata: Metadata = { ...(rawData as SolvexaTemplateData).common.sitemapBreadcrumb?.seo };
 
 export default function SitemapPage() {
-  const sectionData = templateData.categories.SolarMaintenance?.sections;
-  const commonData = templateData.common;
+  const templateData: SolvexaTemplateData = rawData;
+  const sectionData = templateData?.categories?.SolarMaintenance?.sections;
+  const commonData = templateData?.common;
   if (!sectionData || !commonData) return null;
 
   return (

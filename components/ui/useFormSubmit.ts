@@ -15,7 +15,7 @@ const FADE_FOR = 400;
  * Dummy form submission: shows a sending state, resets the form, then shows a
  * thank-you message that always hides itself after VISIBLE_FOR ms.
  */
-export function useDummySubmit() {
+export function useFormSubmit() {
   const [status, setStatus] = useState<SubmitStatus>("idle");
   const [name, setName] = useState("");
   // incremented on every successful send so callers can remount (fully reset) the form

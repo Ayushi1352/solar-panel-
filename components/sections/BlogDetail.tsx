@@ -1,9 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { BlogDetailData } from "@/types/templates.types";
+import type { BlogDetailData, BlogDetailProps } from "@/types/templates.types";
 import { Icon } from "@/components/ui/Icon";
-import { buttonArrow, buttonClass, buttonSize } from "@/components/ui/buttonStyles";
-import { container, sectionSpace } from "@/components/ui/layout";
+import { buttonArrow, buttonClass, buttonSize, container, sectionSpace } from "@/components/ui/classes";
 import { titleSize } from "@/components/ui/SectionHeading";
 import { external } from "@/components/ui/links";
 
@@ -33,12 +32,12 @@ const Block = ({ block }: { block: BlogDetailData["blocks"][number] }) => {
 /**
  * One blog post, on the light page. From 1024px up the article on the left and a sticky sidebar on the right.
  * The article: the meta line (category chip, date, reading time), the wide photo, the blocks (headings, paragraphs, an
- * amber pull quote, checklists), then a line with the author (round photo, name and role) on the left and the round
+ * blue pull quote, checklists), then a line with the author (round photo, name and role) on the left and the round
  * share links on the right.
  * The sidebar: a search field, the categories with their counts, three recent posts with thumbnails, and a navy help
- * card with an amber button. Phones and tablets: the article, then the sidebar.
+ * card with a blue button. Phones and tablets: the article, then the sidebar.
  */
-export const BlogDetail = ({ data }: { data?: BlogDetailData }) => {
+export const BlogDetail = ({ data }: BlogDetailProps) => {
   if (!data) return null;
   const side = data.sidebar;
   const sideCard = "rounded-sm bg-[var(--color-bg-card)] p-5 sm:p-6 lg:p-[3.2rem]";

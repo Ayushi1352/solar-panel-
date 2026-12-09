@@ -1,10 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { TeamData } from "@/types/templates.types";
+import type { TeamProps } from "@/types/templates.types";
 import { Icon } from "@/components/ui/Icon";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { buttonArrow, buttonSize, lightOutlineButtonClass } from "@/components/ui/buttonStyles";
-import { container, sectionSpace } from "@/components/ui/layout";
+import { buttonArrow, buttonSize, lightOutlineButtonClass, container, sectionSpace } from "@/components/ui/classes";
 import { external } from "@/components/ui/links";
 
 /**
@@ -15,7 +14,7 @@ import { external } from "@/components/ui/links";
  * Under the cards the outlined "Meet the whole team" button (the about page) is centred.
  * Four in a row from 1024px up (the about page shows the first four, `limit`), two on tablets, one on phones.
  */
-export const Team = ({ data, limit, tone = "white" }: { data?: TeamData; limit?: number; tone?: "white" | "tint" }) => {
+export const Team = ({ data, limit, tone = "white" }: TeamProps) => {
   if (!data) return null;
   const people = limit ? data.items.slice(0, limit) : data.items;
 

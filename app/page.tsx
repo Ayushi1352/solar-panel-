@@ -14,10 +14,9 @@ import { Faq } from "@/components/sections/Faq";
 import { Blogs } from "@/components/sections/Blogs";
 import { Cta } from "@/components/sections/Cta";
 
-const templateData: SolvexaTemplateData = rawData;
-
 export default function Home() {
-  const sectionData = templateData.categories.SolarMaintenance?.sections;
+  const templateData: SolvexaTemplateData = rawData;
+  const sectionData = templateData?.categories?.SolarMaintenance?.sections;
   if (!sectionData) return null;
 
   return (

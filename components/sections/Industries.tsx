@@ -3,11 +3,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import type { IndustriesData } from "@/types/templates.types";
+import type { IndustriesProps } from "@/types/templates.types";
 import { Icon } from "@/components/ui/Icon";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { buttonArrow, buttonClass, buttonSize } from "@/components/ui/buttonStyles";
-import { container, sectionSpace } from "@/components/ui/layout";
+import { buttonArrow, buttonClass, buttonSize, container, sectionSpace } from "@/components/ui/classes";
 
 /**
  * The kinds of sites we serve, on the light grey band. The heading centred, then one navy block: along its top a row of
@@ -18,7 +17,7 @@ import { container, sectionSpace } from "@/components/ui/layout";
  * rule), and the blue button. Phones and tablets: the tabs scroll sideways, the photo sits above the words and the two
  * lists stack on phones.
  */
-export const Industries = ({ data }: { data?: IndustriesData }) => {
+export const Industries = ({ data }: IndustriesProps) => {
   const [activeId, setActiveId] = useState(data?.items[0]?.id ?? "");
   if (!data) return null;
   const item = data.items.find((industry) => industry.id === activeId) ?? data.items[0];

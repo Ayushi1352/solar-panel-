@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
 /* ---------- Shared building blocks ---------- */
 
@@ -20,6 +20,7 @@ export interface SiteMetadataData {
   title: string;
   description: string;
   lang: string;
+  siteName: string;
 }
 
 export interface SeoData {
@@ -38,7 +39,7 @@ export interface ButtonData {
   url: string;
 }
 
-/** A section's label, its title (the highlighted words in amber) and the text under it */
+/** A section's label, its title (the highlighted words in blue) and the text under it */
 export interface HeadingData {
   label: string;
   title: string;
@@ -662,87 +663,381 @@ export interface SitemapData extends HeadingData {
 
 /* ---------- The whole file ---------- */
 
-export interface Variants<T> {
-  variants?: Record<string, T>;
-}
-
 export interface SolvexaSections {
-  Header?: Variants<HeaderData>;
-  Hero?: Variants<HeroData>;
-  AboutUs?: Variants<AboutUsData>;
-  Services?: Variants<ServicesData>;
-  BeforeAfter?: Variants<BeforeAfterData>;
-  Process?: Variants<ProcessData>;
-  Plans?: Variants<PlansData>;
-  Projects?: Variants<ProjectsData>;
-  WhyChooseUs?: Variants<WhyChooseUsData>;
-  Testimonials?: Variants<TestimonialsData>;
-  Faq?: Variants<FaqData>;
-  Blogs?: Variants<BlogsData>;
-  Cta?: Variants<CtaData>;
-  Stats?: Variants<StatsData>;
-  Values?: Variants<ValuesData>;
-  Timeline?: Variants<TimelineData>;
-  Certifications?: Variants<CertificationsData>;
-  Team?: Variants<TeamData>;
-  ServiceDetails?: Variants<ServiceDetailsData>;
-  CleaningMethods?: Variants<CleaningMethodsData>;
-  VisitSteps?: Variants<VisitStepsData>;
-  Promises?: Variants<PromisesData>;
-  Gallery?: Variants<GalleryData>;
-  Industries?: Variants<IndustriesData>;
-  ProjectDetail?: Variants<ProjectDetailData>;
-  Reviews?: Variants<ReviewsData>;
-  BlogGrid?: Variants<BlogGridData>;
-  Newsletter?: Variants<NewsletterData>;
-  BlogDetail?: Variants<BlogDetailData>;
-  Contact?: Variants<ContactData>;
-  EnquiryForm?: Variants<EnquiryFormData>;
-  InspectionIncludes?: Variants<InspectionIncludesData>;
-  Booking?: Variants<BookingData>;
-  Legal?: Variants<LegalData>;
-  Sitemap?: Variants<SitemapData>;
-  NotFound?: Variants<NotFoundData>;
+  Header?: { variants?: { SolarHeader1?: HeaderData } };
+  Hero?: { variants?: { SolarHero1?: HeroData } };
+  AboutUs?: { variants?: { SolarAboutUs1?: AboutUsData } };
+  Services?: { variants?: { SolarServices1?: ServicesData; SolarServices2?: ServicesData } };
+  BeforeAfter?: { variants?: { SolarBeforeAfter1?: BeforeAfterData; SolarBeforeAfter2?: BeforeAfterData } };
+  Process?: { variants?: { SolarProcess1?: ProcessData; SolarProcess2?: ProcessData } };
+  Plans?: { variants?: { SolarPlans1?: PlansData } };
+  Projects?: { variants?: { SolarProjects1?: ProjectsData; SolarProjects2?: ProjectsData; SolarProjects3?: ProjectsData } };
+  WhyChooseUs?: { variants?: { SolarWhyChooseUs1?: WhyChooseUsData } };
+  Testimonials?: { variants?: { SolarTestimonials1?: TestimonialsData } };
+  Faq?: { variants?: { SolarFaq1?: FaqData; SolarFaq2?: FaqData } };
+  Blogs?: { variants?: { SolarBlogs1?: BlogsData; SolarBlogs2?: BlogsData } };
+  Cta?: { variants?: { SolarCta1?: CtaData; SolarCta2?: CtaData } };
+  Stats?: { variants?: { SolarStats1?: StatsData } };
+  Values?: { variants?: { SolarValues1?: ValuesData } };
+  Timeline?: { variants?: { SolarTimeline1?: TimelineData } };
+  Certifications?: { variants?: { SolarCertifications1?: CertificationsData } };
+  Team?: { variants?: { SolarTeam1?: TeamData } };
+  ServiceDetails?: { variants?: { SolarServiceDetails1?: ServiceDetailsData } };
+  CleaningMethods?: { variants?: { SolarCleaningMethods1?: CleaningMethodsData } };
+  VisitSteps?: { variants?: { SolarVisitSteps1?: VisitStepsData } };
+  Promises?: { variants?: { SolarPromises1?: PromisesData } };
+  Gallery?: { variants?: { SolarGallery1?: GalleryData } };
+  Industries?: { variants?: { SolarIndustries1?: IndustriesData } };
+  ProjectDetail?: { variants?: { SolarProjectDetail1?: ProjectDetailData } };
+  Reviews?: { variants?: { SolarReviews1?: ReviewsData } };
+  BlogGrid?: { variants?: { SolarBlogGrid1?: BlogGridData } };
+  Newsletter?: { variants?: { SolarNewsletter1?: NewsletterData } };
+  BlogDetail?: { variants?: { SolarBlogDetail1?: BlogDetailData } };
+  Contact?: { variants?: { SolarContact1?: ContactData } };
+  EnquiryForm?: { variants?: { SolarEnquiryForm1?: EnquiryFormData } };
+  InspectionIncludes?: { variants?: { SolarInspectionIncludes1?: InspectionIncludesData } };
+  Booking?: { variants?: { SolarBooking1?: BookingData } };
+  Legal?: { variants?: { SolarLegal1?: LegalData; SolarLegal2?: LegalData } };
+  Sitemap?: { variants?: { SolarSitemap1?: SitemapData } };
+  NotFound?: { variants?: { SolarNotFound1?: NotFoundData } };
 }
 
-export interface TemplateComponent {
+export interface CommonData {
+  theme: ThemeData;
+  metadata: SiteMetadataData;
+  globalUI: GlobalUIData;
+  company: CompanyData;
+  aboutBreadcrumb: BreadcrumbData;
+  servicesBreadcrumb: BreadcrumbData;
+  serviceDetailBreadcrumb: BreadcrumbData;
+  howItWorksBreadcrumb: BreadcrumbData;
+  galleryBreadcrumb: BreadcrumbData;
+  industriesBreadcrumb: BreadcrumbData;
+  projectsBreadcrumb: BreadcrumbData;
+  projectDetailBreadcrumb: BreadcrumbData;
+  teamBreadcrumb: BreadcrumbData;
+  testimonialsBreadcrumb: BreadcrumbData;
+  faqBreadcrumb: BreadcrumbData;
+  blogBreadcrumb: BreadcrumbData;
+  blogDetailBreadcrumb: BreadcrumbData;
+  contactBreadcrumb: BreadcrumbData;
+  bookInspectionBreadcrumb: BreadcrumbData;
+  privacyPolicyBreadcrumb: BreadcrumbData;
+  termsAndConditionsBreadcrumb: BreadcrumbData;
+  sitemapBreadcrumb: BreadcrumbData;
+  Footer: FooterData;
+}
+
+export interface TemplateComponentEntry {
   key: string;
   component: string;
 }
 
-export interface SolvexaTemplateData {
-  common: {
-    theme: ThemeData;
-    metadata: SiteMetadataData;
-    globalUI: GlobalUIData;
-    company: CompanyData;
-    aboutBreadcrumb: BreadcrumbData;
-    servicesBreadcrumb: BreadcrumbData;
-    serviceDetailBreadcrumb: BreadcrumbData;
-    howItWorksBreadcrumb: BreadcrumbData;
-    galleryBreadcrumb: BreadcrumbData;
-    industriesBreadcrumb: BreadcrumbData;
-    projectsBreadcrumb: BreadcrumbData;
-    projectDetailBreadcrumb: BreadcrumbData;
-    teamBreadcrumb: BreadcrumbData;
-    testimonialsBreadcrumb: BreadcrumbData;
-    faqBreadcrumb: BreadcrumbData;
-    blogBreadcrumb: BreadcrumbData;
-    blogDetailBreadcrumb: BreadcrumbData;
-    contactBreadcrumb: BreadcrumbData;
-    bookInspectionBreadcrumb: BreadcrumbData;
-    privacyPolicyBreadcrumb: BreadcrumbData;
-    termsAndConditionsBreadcrumb: BreadcrumbData;
-    sitemapBreadcrumb: BreadcrumbData;
-    Footer: FooterData;
+export interface TemplateComponentsData {
+  shared: {
+    Header: string;
+    Footer: string;
   };
+  pages: Record<string, { components: TemplateComponentEntry[] }>;
+}
+
+export interface SolvexaTemplateData {
+  common: CommonData;
   categories: {
     SolarMaintenance: {
       sections: SolvexaSections;
-      templateComponents: {
-        shared: { Header: string; Footer: string };
-        pages: Record<string, { components: TemplateComponent[] }>;
-      };
+      templateComponents: TemplateComponentsData;
     };
   };
+}
+
+/* ---------- Component props ---------- */
+
+export interface BreadcrumbProps {
+  data?: BreadcrumbData;
+  globalUI: GlobalUIData;
+}
+
+export interface FooterProps {
+  data: FooterData;
+  company: CompanyData;
+  links: LinkItem[];
+}
+
+export interface HeaderProps {
+  data?: HeaderData;
+  company: CompanyData;
+}
+
+export interface AboutUsProps {
+  data?: AboutUsData;
+  showButton?: boolean;
+}
+
+export interface BeforeAfterProps {
+  data?: BeforeAfterData;
+}
+
+export interface BlogDetailProps {
+  data?: BlogDetailData;
+}
+
+export interface BlogGridProps {
+  data?: BlogGridData;
+}
+
+export interface BlogsProps {
+  data?: BlogsData;
+  tone?: "white" | "main" | "tint";
+}
+
+export interface BookingFormProps {
+  data?: BookingData;
+}
+
+export interface CertificationsProps {
+  data?: CertificationsData;
+}
+
+export interface CleaningMethodsProps {
+  data?: CleaningMethodsData;
+}
+
+export interface ContactProps {
+  data?: ContactData;
+  form?: EnquiryFormData;
+  company: CompanyData;
+}
+
+export interface CtaProps {
+  data?: CtaData;
+  tone?: "main" | "tint" | "white";
+}
+
+export interface EnquiryFormProps {
+  data?: EnquiryFormData;
+}
+
+export interface FaqProps {
+  data?: FaqData;
+  tone?: "main" | "tint";
+}
+
+export interface GalleryProps {
+  data?: GalleryData;
+}
+
+export interface HeroSectionProps {
+  data?: HeroData;
+}
+
+export interface IndustriesProps {
+  data?: IndustriesData;
+}
+
+export interface InspectionIncludesProps {
+  data?: InspectionIncludesData;
+}
+
+export interface LegalContentProps {
+  data?: LegalData;
+}
+
+export interface NewsletterProps {
+  data?: NewsletterData;
+}
+
+export interface NotFoundProps {
+  data?: NotFoundData;
+}
+
+export interface PlansProps {
+  data?: PlansData;
+  tone?: "tint" | "white";
+}
+
+export interface ProcessProps {
+  data?: ProcessData;
+  tone?: "white" | "tint";
+}
+
+export interface ProjectDetailProps {
+  data?: ProjectDetailData;
+}
+
+export interface ProjectsProps {
+  data?: ProjectsData;
+  tone?: "main" | "tint";
+  layout?: "row" | "grid";
+}
+
+export interface ProjectsFilterProps {
+  items: ProjectItem[];
+  filters: OptionItem[];
+  filterLabel: string;
+  detailsText: string;
+  pagination?: PaginationData;
+}
+
+export interface PromisesProps {
+  data?: PromisesData;
+}
+
+export interface RelatedServicesProps {
+  heading?: HeadingData;
+  ids?: string[];
+  services?: ServiceItem[];
+  detailsText: string;
+}
+
+export interface ReviewsProps {
+  data?: ReviewsData;
+}
+
+export interface ServiceOverviewProps {
+  data?: ServiceOverviewData;
+  service?: ServiceItem;
+}
+
+export interface ServicesProps {
+  data?: ServicesData;
+}
+
+export interface ServicesFilterProps {
+  items: ServiceItem[];
+  filters: OptionItem[];
+  filterLabel: string;
+  detailsText: string;
+  pagination?: PaginationData;
+}
+
+export interface SitemapProps {
+  data?: SitemapData;
+}
+
+export interface StatsProps {
+  data?: StatsData;
+}
+
+export interface TeamProps {
+  data?: TeamData;
+  limit?: number;
+  tone?: "white" | "tint";
+}
+
+export interface TestimonialsProps {
+  data?: TestimonialsData;
+  tone?: "white" | "tint";
+}
+
+export interface TimelineProps {
+  data?: TimelineData;
+}
+
+export interface ValuesProps {
+  data?: ValuesData;
+}
+
+export interface VisitStepsProps {
+  data?: VisitStepsData;
+}
+
+export interface WhyChooseUsProps {
+  data?: WhyChooseUsData;
+}
+
+export interface BlogCardProps {
+  item: BlogItem;
+  readMoreText: string;
+}
+
+export interface CompareSliderProps {
+  firstImage: string;
+  firstImageAlt: string;
+  secondImage: string;
+  secondImageAlt: string;
+  firstLabel: string;
+  secondLabel: string;
+  handleLabel: string;
+  /** extra marks drawn over the second image (the thermal hot spots) */
+  children?: ReactNode;
+  className?: string;
+}
+
+export interface FormSuccessProps {
+  name: string;
+  title: string;
+  message: string;
+  leaving: boolean;
+  visibleFor: number;
+  onClose: () => void;
+  closeLabel: string;
+  className: string;
+}
+
+export interface SpinnerProps {
+  className: string;
+}
+
+export interface IconProps {
+  name: string;
+  className?: string;
+}
+
+export interface LogoProps {
+  company: CompanyData;
+  className: string;
+  tone?: "light" | "dark";
+}
+
+export interface PaginationProps {
+  data: PaginationData;
+  current: number;
+  count: number;
+  onChange: (page: number) => void;
+}
+
+export interface ProjectCardProps {
+  item: ProjectItem;
+  detailsText: string;
+}
+
+export interface ScrollToTopProps {
+  children: ReactNode;
+}
+
+export interface SectionHeadingProps {
+  label: string;
+  title: string;
+  titleHighlight: string;
+  text?: string;
+  align?: "left" | "center";
+  /** "light" on dark blue, "dark" on white */
+  tone?: "light" | "dark";
+  /** the heading as the page's main title (the hero), or a section title */
+  as?: "h1" | "h2";
+  className?: string;
+}
+
+export interface SectionLabelProps {
+  label: string;
+  light?: boolean;
+  center?: boolean;
+}
+
+export interface ServiceCardProps {
+  item: ServiceItem;
+  detailsText: string;
+}
+
+export interface StarsProps {
+  count: number;
+  max?: number;
+  className?: string;
+}
+
+export interface SwipeListProps {
+  children: ReactNode;
+  className?: string;
+  label: string;
 }

@@ -4,13 +4,12 @@ import type { SolvexaTemplateData } from "@/types/templates.types";
 import { Breadcrumb } from "@/components/common/Breadcrumb";
 import { Team } from "@/components/sections/Team";
 
-const templateData: SolvexaTemplateData = rawData;
-
-export const metadata: Metadata = { ...templateData.common.teamBreadcrumb?.seo };
+export const metadata: Metadata = { ...(rawData as SolvexaTemplateData).common.teamBreadcrumb?.seo };
 
 export default function TeamPage() {
-  const sectionData = templateData.categories.SolarMaintenance?.sections;
-  const commonData = templateData.common;
+  const templateData: SolvexaTemplateData = rawData;
+  const sectionData = templateData?.categories?.SolarMaintenance?.sections;
+  const commonData = templateData?.common;
   if (!sectionData || !commonData) return null;
   const team = sectionData.Team?.variants?.SolarTeam1;
 

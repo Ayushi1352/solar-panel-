@@ -1,13 +1,13 @@
-import type { HeadingData, ServiceItem } from "@/types/templates.types";
+import type { RelatedServicesProps } from "@/types/templates.types";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ServiceCard } from "@/components/ui/ServiceCard";
-import { container, sectionSpace } from "@/components/ui/layout";
+import { container, sectionSpace } from "@/components/ui/classes";
 
 /**
  * "Related services" on the cool tint band: the heading centred and the three related services as cards (see
  * ServiceCard), three in a row from 1024px up, two on tablets, one on phones.
  */
-export const RelatedServices = ({ heading, ids, services, detailsText }: { heading?: HeadingData; ids?: string[]; services?: ServiceItem[]; detailsText: string }) => {
+export const RelatedServices = ({ heading, ids, services, detailsText }: RelatedServicesProps) => {
   if (!heading || !ids || !services) return null;
   const related = ids.map((id) => services.find((service) => service.id === id));
 

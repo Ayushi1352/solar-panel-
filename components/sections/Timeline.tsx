@@ -1,14 +1,14 @@
-import type { TimelineData } from "@/types/templates.types";
+import type { TimelineProps } from "@/types/templates.types";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { container, sectionSpace } from "@/components/ui/layout";
+import { container, sectionSpace } from "@/components/ui/classes";
 
 /**
- * Our journey, on navy. The heading on the left; the milestones as a timeline that zig-zags along an amber line down the
- * middle from 1024px up: the year in large amber figures on one side of the line, the title and the text in a card on
- * the other, swapping sides every row, an amber dot with a navy ring on the line at each row.
+ * Our journey, on navy. The heading on the left; the milestones as a timeline that zig-zags along a blue line down the
+ * middle from 1024px up: the year in large blue figures on one side of the line, the title and the text in a card on
+ * the other, swapping sides every row, a blue dot with a navy ring on the line at each row.
  * Phones and tablets: the line runs down the left, every milestone to the right of it.
  */
-export const Timeline = ({ data }: { data?: TimelineData }) => {
+export const Timeline = ({ data }: TimelineProps) => {
   if (!data) return null;
 
   return (

@@ -4,13 +4,12 @@ import type { SolvexaTemplateData } from "@/types/templates.types";
 import { Breadcrumb } from "@/components/common/Breadcrumb";
 import { LegalContent } from "@/components/sections/LegalContent";
 
-const templateData: SolvexaTemplateData = rawData;
-
-export const metadata: Metadata = { ...templateData.common.termsAndConditionsBreadcrumb?.seo };
+export const metadata: Metadata = { ...(rawData as SolvexaTemplateData).common.termsAndConditionsBreadcrumb?.seo };
 
 export default function TermsAndConditionsPage() {
-  const sectionData = templateData.categories.SolarMaintenance?.sections;
-  const commonData = templateData.common;
+  const templateData: SolvexaTemplateData = rawData;
+  const sectionData = templateData?.categories?.SolarMaintenance?.sections;
+  const commonData = templateData?.common;
   if (!sectionData || !commonData) return null;
 
   return (

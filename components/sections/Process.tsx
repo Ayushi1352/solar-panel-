@@ -1,16 +1,16 @@
-import type { ProcessData } from "@/types/templates.types";
+import type { ProcessProps } from "@/types/templates.types";
 import { Icon } from "@/components/ui/Icon";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { container, sectionSpace } from "@/components/ui/layout";
+import { container, sectionSpace } from "@/components/ui/classes";
 
 /**
  * The steps of a service, on white. The heading centred, then the steps in a row from 1024px up, joined by a dashed
- * amber line through their icon circles: each step has a navy icon circle with an amber ring and its number on a small
- * amber badge, the title and the text, all centred.
+ * blue line through their icon circles: each step has a navy icon circle with a blue ring and its number on a small
+ * blue badge, the title and the text, all centred.
  * Phones and tablets: a vertical timeline, the dashed line running down the left through the circles, the words beside
  * them.
  */
-export const Process = ({ data, tone = "white" }: { data?: ProcessData; tone?: "white" | "tint" }) => {
+export const Process = ({ data, tone = "white" }: ProcessProps) => {
   if (!data) return null;
   const count = data.steps.length;
 

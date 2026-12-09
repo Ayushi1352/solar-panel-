@@ -5,20 +5,19 @@ import { Breadcrumb } from "@/components/common/Breadcrumb";
 import { Projects } from "@/components/sections/Projects";
 import { Cta } from "@/components/sections/Cta";
 
-const templateData: SolvexaTemplateData = rawData;
-
-export const metadata: Metadata = { ...templateData.common.projectsBreadcrumb?.seo };
+export const metadata: Metadata = { ...(rawData as SolvexaTemplateData).common.projectsBreadcrumb?.seo };
 
 export default function ProjectsPage() {
-  const sectionData = templateData.categories.SolarMaintenance?.sections;
-  const commonData = templateData.common;
+  const templateData: SolvexaTemplateData = rawData;
+  const sectionData = templateData?.categories?.SolarMaintenance?.sections;
+  const commonData = templateData?.common;
   if (!sectionData || !commonData) return null;
 
   return (
     <main className="flex-1">
       <Breadcrumb data={commonData.projectsBreadcrumb} globalUI={commonData.globalUI} />
       <Projects data={sectionData.Projects?.variants?.SolarProjects2} />
-      <Cta data={sectionData.Cta?.variants?.SolarCta3} tone="tint" />
+      <Cta data={sectionData.Cta?.variants?.SolarCta2} tone="tint" />
     </main>
   );
 }

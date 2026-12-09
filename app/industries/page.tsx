@@ -6,13 +6,12 @@ import { Industries } from "@/components/sections/Industries";
 import { Projects } from "@/components/sections/Projects";
 import { Cta } from "@/components/sections/Cta";
 
-const templateData: SolvexaTemplateData = rawData;
-
-export const metadata: Metadata = { ...templateData.common.industriesBreadcrumb?.seo };
+export const metadata: Metadata = { ...(rawData as SolvexaTemplateData).common.industriesBreadcrumb?.seo };
 
 export default function IndustriesPage() {
-  const sectionData = templateData.categories.SolarMaintenance?.sections;
-  const commonData = templateData.common;
+  const templateData: SolvexaTemplateData = rawData;
+  const sectionData = templateData?.categories?.SolarMaintenance?.sections;
+  const commonData = templateData?.common;
   if (!sectionData || !commonData) return null;
 
   return (

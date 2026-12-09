@@ -9,7 +9,8 @@
     "metadata": {
       "title": "Solvexa | Solar Panel Maintenance, Cleaning & Repair Services",
       "description": "Solvexa keeps solar systems producing at their peak: panel cleaning, AMC plans, inspections, thermal and drone surveys, inverter and battery care, and 24/7 emergency service for homes, businesses and solar farms.",
-      "lang": "en"
+      "lang": "en",
+      "siteName": "Solvexa Solar Care"
     },
     "globalUI": {
       "breadcrumbLabel": "Solvexa Solar Care",
@@ -75,7 +76,7 @@
     "aboutBreadcrumb": {
       "title": "About Us",
       "seo": {
-        "title": "About Us | Solvexa Solar Care",
+        "title": "About Us",
         "description": "Meet Solvexa: certified solar maintenance engineers caring for rooftop and ground-mounted systems since 2014."
       },
       "paths": [
@@ -93,7 +94,7 @@
     "servicesBreadcrumb": {
       "title": "Services",
       "seo": {
-        "title": "Services | Solvexa Solar Care",
+        "title": "Services",
         "description": "Solar panel cleaning, AMC, inspections, thermal imaging, drone surveys, monitoring, inverter, battery, wiring and structure maintenance."
       },
       "paths": [
@@ -111,7 +112,7 @@
     "serviceDetailBreadcrumb": {
       "title": "Service Details",
       "seo": {
-        "title": "Service Details | Solvexa Solar Care",
+        "title": "Service Details",
         "description": "Professional solar panel cleaning with deionised water and soft brushes. Recover up to 25% of lost output safely."
       },
       "paths": [
@@ -134,7 +135,7 @@
     "howItWorksBreadcrumb": {
       "title": "How It Works",
       "seo": {
-        "title": "How It Works | Solvexa Solar Care",
+        "title": "How It Works",
         "description": "See how a Solvexa solar maintenance visit works, step by step."
       },
       "paths": [
@@ -152,7 +153,7 @@
     "galleryBreadcrumb": {
       "title": "Gallery",
       "seo": {
-        "title": "Gallery | Solvexa Solar Care",
+        "title": "Gallery",
         "description": "Photos of Solvexa crews cleaning, inspecting and repairing solar systems on homes, businesses and solar farms."
       },
       "paths": [
@@ -170,7 +171,7 @@
     "industriesBreadcrumb": {
       "title": "Industries",
       "seo": {
-        "title": "Industries We Serve | Solvexa Solar Care",
+        "title": "Industries We Serve",
         "description": "Solar maintenance for residential, commercial, industrial, agricultural and institutional sites."
       },
       "paths": [
@@ -188,7 +189,7 @@
     "projectsBreadcrumb": {
       "title": "Projects",
       "seo": {
-        "title": "Projects | Solvexa Solar Care",
+        "title": "Projects",
         "description": "Case studies of solar maintenance projects by Solvexa."
       },
       "paths": [
@@ -206,7 +207,7 @@
     "projectDetailBreadcrumb": {
       "title": "Project Details",
       "seo": {
-        "title": "Project Details | Solvexa Solar Care",
+        "title": "Project Details",
         "description": "Case study: restoring a 480 kW commercial rooftop solar plant."
       },
       "paths": [
@@ -229,7 +230,7 @@
     "teamBreadcrumb": {
       "title": "Team",
       "seo": {
-        "title": "Our Team | Solvexa Solar Care",
+        "title": "Our Team",
         "description": "Meet the certified engineers and technicians behind Solvexa."
       },
       "paths": [
@@ -247,7 +248,7 @@
     "testimonialsBreadcrumb": {
       "title": "Testimonials",
       "seo": {
-        "title": "Testimonials | Solvexa Solar Care",
+        "title": "Testimonials",
         "description": "Read reviews from Solvexa's solar maintenance clients."
       },
       "paths": [
@@ -265,7 +266,7 @@
     "faqBreadcrumb": {
       "title": "FAQ",
       "seo": {
-        "title": "FAQ | Solvexa Solar Care",
+        "title": "FAQ",
         "description": "Answers to common questions about solar panel maintenance."
       },
       "paths": [
@@ -283,7 +284,7 @@
     "blogBreadcrumb": {
       "title": "Blog",
       "seo": {
-        "title": "Blog | Solvexa Solar Care",
+        "title": "Blog",
         "description": "Guides and tips on solar panel maintenance and performance."
       },
       "paths": [
@@ -301,7 +302,7 @@
     "blogDetailBreadcrumb": {
       "title": "Blog Details",
       "seo": {
-        "title": "How Often Should You Clean Your Solar Panels? | Solvexa",
+        "title": "How Often Should You Clean Your Solar Panels?",
         "description": "A practical guide to choosing the right solar panel cleaning schedule."
       },
       "paths": [
@@ -324,7 +325,7 @@
     "contactBreadcrumb": {
       "title": "Contact",
       "seo": {
-        "title": "Contact | Solvexa Solar Care",
+        "title": "Contact",
         "description": "Contact Solvexa for solar panel maintenance, cleaning and repairs."
       },
       "paths": [
@@ -342,7 +343,7 @@
     "bookInspectionBreadcrumb": {
       "title": "Book Inspection",
       "seo": {
-        "title": "Book a Free Inspection | Solvexa Solar Care",
+        "title": "Book a Free Inspection",
         "description": "Book a free solar system inspection with a certified Solvexa engineer."
       },
       "paths": [
@@ -360,7 +361,7 @@
     "privacyPolicyBreadcrumb": {
       "title": "Privacy Policy",
       "seo": {
-        "title": "Privacy Policy | Solvexa Solar Care",
+        "title": "Privacy Policy",
         "description": "Read how Solvexa collects, uses and protects your personal information."
       },
       "paths": [
@@ -378,7 +379,7 @@
     "termsAndConditionsBreadcrumb": {
       "title": "Terms & Conditions",
       "seo": {
-        "title": "Terms & Conditions | Solvexa Solar Care",
+        "title": "Terms & Conditions",
         "description": "The terms and conditions for using the Solvexa website and services."
       },
       "paths": [
@@ -396,7 +397,7 @@
     "sitemapBreadcrumb": {
       "title": "Sitemap",
       "seo": {
-        "title": "Sitemap | Solvexa Solar Care",
+        "title": "Sitemap",
         "description": "A list of every page on the Solvexa Solar Care website."
       },
       "paths": [
@@ -1914,28 +1915,6 @@
               }
             },
             "SolarCta2": {
-              "label": "Join Our Team",
-              "title": "Love solar? Build your",
-              "titleHighlight": "career with us",
-              "text": "We are always looking for technicians, engineers and analysts who care about doing the job properly.",
-              "image": "/images/common/cta-solar-farm.webp",
-              "imageAlt": "Aerial view of a solar farm stretching to the horizon",
-              "primaryButton": {
-                "text": "Send Your CV",
-                "url": "/contact-us"
-              },
-              "secondaryButton": {
-                "text": "About Solvexa",
-                "url": "/about-us"
-              },
-              "phone": {
-                "icon": "PiEnvelopeSimple",
-                "label": "Write to our HR team",
-                "text": "info@xyz.com",
-                "url": "mailto:info@xyz.com"
-              }
-            },
-            "SolarCta3": {
               "label": "Ready When You Are",
               "title": "Let us take care of",
               "titleHighlight": "your solar system",
@@ -3734,7 +3713,7 @@
                 "url": "/contact-us"
               },
               "seo": {
-                "title": "Page Not Found | Solvexa Solar Care",
+                "title": "Page Not Found",
                 "description": "The page you are looking for could not be found."
               }
             }

@@ -9,13 +9,12 @@ import { Certifications } from "@/components/sections/Certifications";
 import { Team } from "@/components/sections/Team";
 import { Cta } from "@/components/sections/Cta";
 
-const templateData: SolvexaTemplateData = rawData;
+export const metadata: Metadata = { ...(rawData as SolvexaTemplateData).common.aboutBreadcrumb?.seo };
 
-export const metadata: Metadata = { ...templateData.common.aboutBreadcrumb?.seo };
-
-export default function AboutPage() {
-  const sectionData = templateData.categories.SolarMaintenance?.sections;
-  const commonData = templateData.common;
+export default function AboutUsPage() {
+  const templateData: SolvexaTemplateData = rawData;
+  const sectionData = templateData?.categories?.SolarMaintenance?.sections;
+  const commonData = templateData?.common;
   if (!sectionData || !commonData) return null;
 
   return (

@@ -5,13 +5,12 @@ import { Breadcrumb } from "@/components/common/Breadcrumb";
 import { Services } from "@/components/sections/Services";
 import { Cta } from "@/components/sections/Cta";
 
-const templateData: SolvexaTemplateData = rawData;
-
-export const metadata: Metadata = { ...templateData.common.servicesBreadcrumb?.seo };
+export const metadata: Metadata = { ...(rawData as SolvexaTemplateData).common.servicesBreadcrumb?.seo };
 
 export default function ServicesPage() {
-  const sectionData = templateData.categories.SolarMaintenance?.sections;
-  const commonData = templateData.common;
+  const templateData: SolvexaTemplateData = rawData;
+  const sectionData = templateData?.categories?.SolarMaintenance?.sections;
+  const commonData = templateData?.common;
   if (!sectionData || !commonData) return null;
 
   return (

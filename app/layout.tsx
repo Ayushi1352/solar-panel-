@@ -24,7 +24,10 @@ const fontVariables: ThemeFontVariables = {
 };
 
 export const metadata: Metadata = {
-  title: commonData.metadata.title,
+  title: {
+    default: commonData.metadata.title,
+    template: `%s | ${commonData.metadata.siteName}`,
+  },
   description: commonData.metadata.description,
 };
 

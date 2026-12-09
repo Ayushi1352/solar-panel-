@@ -1,11 +1,10 @@
 import Link from "next/link";
-import type { ProjectsData } from "@/types/templates.types";
+import type { ProjectsProps } from "@/types/templates.types";
 import { Icon } from "@/components/ui/Icon";
 import { ProjectCard } from "@/components/ui/ProjectCard";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { buttonArrow, buttonSize, lightOutlineButtonClass } from "@/components/ui/buttonStyles";
-import { container, sectionSpace } from "@/components/ui/layout";
-import { ProjectsFilter } from "@/components/sections/ProjectsFilter";
+import { buttonArrow, buttonSize, lightOutlineButtonClass, container, sectionSpace } from "@/components/ui/classes";
+import { ProjectsFilter } from "@/components/ui/ProjectsFilter";
 import { SwipeList } from "@/components/ui/SwipeList";
 
 /**
@@ -15,7 +14,7 @@ import { SwipeList } from "@/components/ui/SwipeList";
  * `layout="grid"` shows three in a row (the related projects under a case study).
  * The projects page passes filters: pills over a grid that shows one kind of site at a time.
  */
-export const Projects = ({ data, tone = "main", layout = "row" }: { data?: ProjectsData; tone?: "main" | "tint"; layout?: "row" | "grid" }) => {
+export const Projects = ({ data, tone = "main", layout = "row" }: ProjectsProps) => {
   if (!data) return null;
 
   // above the cards on the right from 1024px up, under them (and their dots) on phones and tablets

@@ -3,22 +3,22 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import type { CompanyData, HeaderData } from "@/types/templates.types";
+import type { HeaderProps } from "@/types/templates.types";
 import { Icon } from "@/components/ui/Icon";
 import { Logo } from "@/components/ui/Logo";
-import { buttonArrow, buttonClass } from "@/components/ui/buttonStyles";
+import { buttonArrow, buttonClass } from "@/components/ui/classes";
 import { isCurrent } from "@/components/ui/links";
 
 /**
- * Fixed over the top of every page. From 1024px up a slim graphite bar runs above it with the phone, the e-mail, the
- * hours and, on the right, the red "24/7 Emergency" link; it folds away once the page scrolls. The main bar is paper with
- * a rule under it (the rule turns graphite once the page scrolls). Logo on the left, the links in the middle (the
- * current page graphite with a yellow bar under it, the bar also slides in on hover) and the yellow "Book Inspection"
+ * Fixed over the top of every page. From 1024px up a slim navy bar runs above it with the phone, the e-mail, the
+ * hours and, on the right, the red "24/7 Emergency" link; it folds away once the page scrolls. The main bar is white with
+ * a rule under it (the rule turns navy once the page scrolls). Logo on the left, the links in the middle (the
+ * current page navy with a blue bar under it, the bar also slides in on hover) and the blue "Book Inspection"
  * button on the right.
- * Phones and tablets get a square menu button that slides in a graphite drawer from the right: the links compact so all of
+ * Phones and tablets get a square menu button that slides in a navy drawer from the right: the links compact so all of
  * them fit without scrolling, the button and the emergency line at its foot.
  */
-export const Header = ({ data, company }: { data?: HeaderData; company: CompanyData }) => {
+export const Header = ({ data, company }: HeaderProps) => {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);

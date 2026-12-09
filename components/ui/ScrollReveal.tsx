@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
-import { prefersReducedMotion } from "@/components/ui/reducedMotion";
+import { prefersReducedMotion } from "@/components/ui/motion";
 
 /**
  * Plays a soft fade-up on every [data-reveal] element the first time it scrolls into view

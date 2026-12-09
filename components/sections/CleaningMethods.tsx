@@ -1,14 +1,14 @@
-import type { CleaningMethodsData } from "@/types/templates.types";
+import type { CleaningMethodsProps } from "@/types/templates.types";
 import { Icon } from "@/components/ui/Icon";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { container, sectionSpace } from "@/components/ui/layout";
+import { container, sectionSpace } from "@/components/ui/classes";
 
 /**
  * The cleaning methods compared, on the cool tint band. The heading centred, then one card per method (three in a row
- * from 1024px up): a navy top with the amber icon, the name and an optional amber tag ("Most popular"), and a white
+ * from 1024px up): a navy top with the blue icon, the name and an optional blue tag ("Most popular"), and a white
  * body with the text, the water used and the time taken as two figures side by side, and "Best for" in a light tint box.
  */
-export const CleaningMethods = ({ data }: { data?: CleaningMethodsData }) => {
+export const CleaningMethods = ({ data }: CleaningMethodsProps) => {
   if (!data) return null;
 
   return (

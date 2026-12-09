@@ -1,8 +1,9 @@
 import Image from "next/image";
-import type { ProjectDetailData } from "@/types/templates.types";
+import type { ProjectDetailProps } from "@/types/templates.types";
 import { Icon } from "@/components/ui/Icon";
-import { SectionLabel, introSize, titleSize } from "@/components/ui/SectionHeading";
-import { container, sectionSpace } from "@/components/ui/layout";
+import { introSize, titleSize } from "@/components/ui/SectionHeading";
+import { SectionLabel } from "@/components/ui/SectionLabel";
+import { container, sectionSpace } from "@/components/ui/classes";
 
 /**
  * A case study, on the light page.
@@ -12,7 +13,7 @@ import { container, sectionSpace } from "@/components/ui/layout";
  * (client, location, system size, service, duration, each with its icon).
  * Phones and tablets: the photo, the info card, then the rest in order.
  */
-export const ProjectDetail = ({ data }: { data?: ProjectDetailData }) => {
+export const ProjectDetail = ({ data }: ProjectDetailProps) => {
   if (!data) return null;
 
   return (

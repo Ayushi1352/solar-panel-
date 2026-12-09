@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { ServiceItem } from "@/types/templates.types";
+import type { ServiceCardProps } from "@/types/templates.types";
 import { Icon } from "@/components/ui/Icon";
 
 /**
@@ -9,7 +9,7 @@ import { Icon } from "@/components/ui/Icon";
  * lines of text and "Details" with an arrow in light blue. On hover the photo zooms in slowly, a blue tint washes over
  * it, the text lifts a little and a blue bar grows along the bottom. The whole card is one link to the service's page.
  */
-export const ServiceCard = ({ item, detailsText }: { item: ServiceItem; detailsText: string }) => (
+export const ServiceCard = ({ item, detailsText }: ServiceCardProps) => (
   <Link href={item.url} className="group relative isolate flex aspect-square min-w-0 flex-col justify-between overflow-hidden rounded-sm bg-[var(--color-ink)] p-5 lg:p-[2.4rem]">
     <Image
       src={item.image}

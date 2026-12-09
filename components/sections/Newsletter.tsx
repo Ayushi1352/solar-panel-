@@ -1,24 +1,22 @@
 "use client";
 
 import { useId } from "react";
-import type { NewsletterData } from "@/types/templates.types";
+import type { NewsletterProps } from "@/types/templates.types";
 import { FormSuccess, Spinner } from "@/components/ui/FormSuccess";
 import { Icon } from "@/components/ui/Icon";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { buttonClass } from "@/components/ui/buttonStyles";
-import { darkFieldClass } from "@/components/ui/formStyles";
-import { container, sectionSpace } from "@/components/ui/layout";
-import { useDummySubmit } from "@/components/ui/useDummySubmit";
+import { buttonClass, darkFieldClass, container, sectionSpace } from "@/components/ui/classes";
+import { useFormSubmit } from "@/components/ui/useFormSubmit";
 
 /**
  * The newsletter sign-up as a navy band on the light page, with a faint sun outline in its right corner. From 1024px up
- * the heading on the left and the form on the right: a frosted e-mail field with the amber "Subscribe" pill inside its
+ * the heading on the left and the form on the right: a frosted e-mail field with the blue "Subscribe" button inside its
  * right end, a small privacy note under it, and the thank-you card in its place once sent.
  * Phones: the heading, the field, then the button full width under it.
  */
-export const Newsletter = ({ data }: { data?: NewsletterData }) => {
+export const Newsletter = ({ data }: NewsletterProps) => {
   const id = useId();
-  const form = useDummySubmit();
+  const form = useFormSubmit();
   if (!data) return null;
 
   return (

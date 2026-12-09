@@ -1,15 +1,15 @@
 import Link from "next/link";
-import type { SitemapData } from "@/types/templates.types";
+import type { SitemapProps } from "@/types/templates.types";
 import { Icon } from "@/components/ui/Icon";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { container, sectionSpace } from "@/components/ui/layout";
+import { container, sectionSpace } from "@/components/ui/classes";
 
 /**
  * Every page of the site in one place, on the light blue-grey band: the heading, then one white card per group (main
  * pages, services, company, help & legal) in four columns from 1024px up, two on tablets, one on phones. Each card has
  * a blue icon tile, the group's title and its pages as links with a small arrow that slides on hover.
  */
-export const Sitemap = ({ data }: { data?: SitemapData }) => {
+export const Sitemap = ({ data }: SitemapProps) => {
   if (!data) return null;
 
   return (

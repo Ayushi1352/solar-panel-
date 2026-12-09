@@ -7,14 +7,13 @@ import { CleaningMethods } from "@/components/sections/CleaningMethods";
 import { BeforeAfter } from "@/components/sections/BeforeAfter";
 import { RelatedServices } from "@/components/sections/RelatedServices";
 
-const templateData: SolvexaTemplateData = rawData;
-
 // One common detail page for every service: all service links point here and it shows the first service.
-export const metadata: Metadata = { ...templateData.common.serviceDetailBreadcrumb?.seo };
+export const metadata: Metadata = { ...(rawData as SolvexaTemplateData).common.serviceDetailBreadcrumb?.seo };
 
 export default function ServiceDetailsPage() {
-  const sectionData = templateData.categories.SolarMaintenance?.sections;
-  const commonData = templateData.common;
+  const templateData: SolvexaTemplateData = rawData;
+  const sectionData = templateData?.categories?.SolarMaintenance?.sections;
+  const commonData = templateData?.common;
   if (!sectionData || !commonData) return null;
 
   const details = sectionData.ServiceDetails?.variants?.SolarServiceDetails1;

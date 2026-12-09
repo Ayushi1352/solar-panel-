@@ -5,14 +5,13 @@ import { Breadcrumb } from "@/components/common/Breadcrumb";
 import { BlogDetail } from "@/components/sections/BlogDetail";
 import { Blogs } from "@/components/sections/Blogs";
 
-const templateData: SolvexaTemplateData = rawData;
-
 // One common detail page for every post: all blog links point here.
-export const metadata: Metadata = { ...templateData.common.blogDetailBreadcrumb?.seo };
+export const metadata: Metadata = { ...(rawData as SolvexaTemplateData).common.blogDetailBreadcrumb?.seo };
 
 export default function BlogDetailsPage() {
-  const sectionData = templateData.categories.SolarMaintenance?.sections;
-  const commonData = templateData.common;
+  const templateData: SolvexaTemplateData = rawData;
+  const sectionData = templateData?.categories?.SolarMaintenance?.sections;
+  const commonData = templateData?.common;
   if (!sectionData || !commonData) return null;
 
   return (

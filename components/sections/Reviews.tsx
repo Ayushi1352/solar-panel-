@@ -1,16 +1,16 @@
 import Image from "next/image";
-import type { ReviewsData } from "@/types/templates.types";
+import type { ReviewsProps } from "@/types/templates.types";
 import { Icon } from "@/components/ui/Icon";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Stars } from "@/components/ui/Stars";
-import { container, sectionSpace } from "@/components/ui/layout";
+import { container, sectionSpace } from "@/components/ui/classes";
 
 /**
  * Every review, on the light grey band. The heading centred, then the reviews as white cards of the same height, three
  * in a row from 1024px up (two on tablets, one on phones): a large faint quote mark in the top right, the stars and the
  * service chip, the words, then the photo, name and role at the foot. On hover a card lifts and a blue bar grows along its top.
  */
-export const Reviews = ({ data }: { data?: ReviewsData }) => {
+export const Reviews = ({ data }: ReviewsProps) => {
   if (!data) return null;
 
   return (

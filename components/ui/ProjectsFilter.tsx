@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import type { OptionItem, PaginationData, ProjectItem } from "@/types/templates.types";
+import type { ProjectsFilterProps } from "@/types/templates.types";
 import { Pagination } from "@/components/ui/Pagination";
 import { ProjectCard } from "@/components/ui/ProjectCard";
 
@@ -17,13 +17,7 @@ export const ProjectsFilter = ({
   filterLabel,
   detailsText,
   pagination,
-}: {
-  items: ProjectItem[];
-  filters: OptionItem[];
-  filterLabel: string;
-  detailsText: string;
-  pagination?: PaginationData;
-}) => {
+}: ProjectsFilterProps) => {
   const [active, setActive] = useState(filters[0]?.id ?? "");
   const [page, setPage] = useState(1);
   const top = useRef<HTMLDivElement>(null);

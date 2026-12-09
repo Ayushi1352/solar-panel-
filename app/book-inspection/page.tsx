@@ -5,13 +5,12 @@ import { Breadcrumb } from "@/components/common/Breadcrumb";
 import { BookingForm } from "@/components/sections/BookingForm";
 import { InspectionIncludes } from "@/components/sections/InspectionIncludes";
 
-const templateData: SolvexaTemplateData = rawData;
-
-export const metadata: Metadata = { ...templateData.common.bookInspectionBreadcrumb?.seo };
+export const metadata: Metadata = { ...(rawData as SolvexaTemplateData).common.bookInspectionBreadcrumb?.seo };
 
 export default function BookInspectionPage() {
-  const sectionData = templateData.categories.SolarMaintenance?.sections;
-  const commonData = templateData.common;
+  const templateData: SolvexaTemplateData = rawData;
+  const sectionData = templateData?.categories?.SolarMaintenance?.sections;
+  const commonData = templateData?.common;
   if (!sectionData || !commonData) return null;
 
   return (

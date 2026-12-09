@@ -1,17 +1,16 @@
 import Link from "next/link";
-import type { BlogsData } from "@/types/templates.types";
+import type { BlogsProps } from "@/types/templates.types";
 import { BlogCard } from "@/components/ui/BlogCard";
 import { Icon } from "@/components/ui/Icon";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { buttonArrow, buttonSize, lightOutlineButtonClass } from "@/components/ui/buttonStyles";
-import { container, sectionSpace } from "@/components/ui/layout";
+import { buttonArrow, buttonSize, lightOutlineButtonClass, container, sectionSpace } from "@/components/ui/classes";
 
 /**
  * The latest posts on white: the heading centred, three blog cards in a row from 1024px up (two on tablets, where the third
  * is left out; one on phones), and the outlined "All articles" button centred
  * under them. Also used for "Related articles" under a post.
  */
-export const Blogs = ({ data, tone = "white" }: { data?: BlogsData; tone?: "white" | "main" | "tint" }) => {
+export const Blogs = ({ data, tone = "white" }: BlogsProps) => {
   if (!data) return null;
 
   return (

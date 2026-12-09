@@ -1,19 +1,19 @@
-import type { CompanyData, ContactData, EnquiryFormData } from "@/types/templates.types";
+import type { ContactProps } from "@/types/templates.types";
 import { Icon } from "@/components/ui/Icon";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { container, scrollMargin, sectionSpace } from "@/components/ui/layout";
+import { container, scrollMargin, sectionSpace } from "@/components/ui/classes";
 import { external } from "@/components/ui/links";
 import { EnquiryForm } from "@/components/sections/EnquiryForm";
 
 /**
  * The contact page, on the light page.
- * First the contact details as four cards in a row from 1024px up (two on tablets, one on phones): an amber icon
+ * First the contact details as four cards in a row from 1024px up (two on tablets, one on phones): a blue icon
  * tile, the title and the lines, on white cards with a thin border and a soft shadow; the cards with a link lift and turn
  * navy on hover.
  * Then from 1024px up the form in a white card on the left (the heading over it) and on the right the map, the two the
  * same height. Phones and tablets: the form, then the map.
  */
-export const Contact = ({ data, form, company }: { data?: ContactData; form?: EnquiryFormData; company: CompanyData }) => {
+export const Contact = ({ data, form, company }: ContactProps) => {
   if (!data) return null;
   const contacts = company.contactItems.filter((item) => item.id !== "hours");
 

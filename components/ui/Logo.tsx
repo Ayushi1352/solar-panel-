@@ -1,5 +1,5 @@
 import Image from "next/image";
-import type { CompanyData } from "@/types/templates.types";
+import type { LogoProps } from "@/types/templates.types";
 
 /**
  * The Solvexa logo image (templates.json → company.logo / company.logoLight): a blue tile with a white solar panel and a
@@ -7,7 +7,7 @@ import type { CompanyData } from "@/types/templates.types";
  * the white header, "light" (white words) for the navy footer and the phone menu. It is sized in em, so its size follows
  * the font size set by `className`.
  */
-export const Logo = ({ company, className, tone = "light" }: { company: CompanyData; className: string; tone?: "light" | "dark" }) => (
+export const Logo = ({ company, className, tone = "light" }: LogoProps) => (
   <Image
     src={tone === "dark" ? company.logo : company.logoLight}
     alt={company.logoAlt}

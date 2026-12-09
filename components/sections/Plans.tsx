@@ -2,11 +2,10 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import type { PlansData } from "@/types/templates.types";
+import type { PlansProps } from "@/types/templates.types";
 import { Icon } from "@/components/ui/Icon";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { buttonArrow, buttonClass, buttonSize, darkButtonClass } from "@/components/ui/buttonStyles";
-import { container, sectionSpace } from "@/components/ui/layout";
+import { buttonArrow, buttonClass, buttonSize, darkButtonClass, container, sectionSpace } from "@/components/ui/classes";
 import { formatNumber } from "@/components/ui/text";
 
 /**
@@ -17,7 +16,7 @@ import { formatNumber } from "@/components/ui/text";
  * The popular plan is navy with light words, a blue ribbon on top and a blue button. Tablets and phones show the
  * switch under the heading and the cards one under the other.
  */
-export const Plans = ({ data, tone = "tint" }: { data?: PlansData; tone?: "tint" | "white" }) => {
+export const Plans = ({ data, tone = "tint" }: PlansProps) => {
   const [yearly, setYearly] = useState(false);
   if (!data) return null;
 

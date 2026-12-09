@@ -1,10 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { AboutUsData } from "@/types/templates.types";
+import type { AboutUsProps } from "@/types/templates.types";
 import { Icon } from "@/components/ui/Icon";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { buttonArrow, buttonClass, buttonSize } from "@/components/ui/buttonStyles";
-import { container, scrollMargin, sectionSpace } from "@/components/ui/layout";
+import { buttonArrow, buttonClass, buttonSize, container, scrollMargin, sectionSpace } from "@/components/ui/classes";
 
 /**
  * On white. From 1024px up the photos on the left and the words on the right.
@@ -14,7 +13,7 @@ import { container, scrollMargin, sectionSpace } from "@/components/ui/layout";
  * The words: the heading, the checklist in two columns (blue checks), then the blue button beside the founder's name and
  * role (the About page itself leaves out the button, which leads to it). Phones and tablets: the photos first (the faded word hidden), then the words; one column of checks on phones.
  */
-export const AboutUs = ({ data, showButton = true }: { data?: AboutUsData; showButton?: boolean }) => {
+export const AboutUs = ({ data, showButton = true }: AboutUsProps) => {
   if (!data) return null;
 
   return (

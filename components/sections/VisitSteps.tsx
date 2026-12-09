@@ -1,16 +1,16 @@
 import Image from "next/image";
-import type { VisitStepsData } from "@/types/templates.types";
+import type { VisitStepsProps } from "@/types/templates.types";
 import { Icon } from "@/components/ui/Icon";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { container, sectionSpace } from "@/components/ui/layout";
+import { container, sectionSpace } from "@/components/ui/classes";
 
 /**
  * "What happens during a visit" on the light page. From 1024px up the photo on the left, tall and sticky while the
  * timeline scrolls past, with the heading over it in a white card at its foot; on the right the visit as a vertical
- * timeline: the time on an amber chip, a navy icon on the line, the title and the text. The line is a thin amber
+ * timeline: the time on a blue chip, a navy icon on the line, the title and the text. The line is a thin blue
  * gradient that fades out at the end. Phones and tablets: the heading, the photo (shorter), then the timeline.
  */
-export const VisitSteps = ({ data }: { data?: VisitStepsData }) => {
+export const VisitSteps = ({ data }: VisitStepsProps) => {
   if (!data) return null;
 
   return (

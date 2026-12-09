@@ -1,8 +1,8 @@
 import Image from "next/image";
-import type { CertificationsData } from "@/types/templates.types";
+import type { CertificationsProps } from "@/types/templates.types";
 import { Icon } from "@/components/ui/Icon";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { container, sectionSpace } from "@/components/ui/layout";
+import { container, sectionSpace } from "@/components/ui/classes";
 
 /**
  * Certifications and safety on white, kept compact. From 1024px up the heading and the certificates on the left (a
@@ -10,7 +10,7 @@ import { container, sectionSpace } from "@/components/ui/layout";
  * on the right, as tall as the words. Phones and tablets: the photo first (wide), then the heading and the list (one
  * column on phones).
  */
-export const Certifications = ({ data }: { data?: CertificationsData }) => {
+export const Certifications = ({ data }: CertificationsProps) => {
   if (!data) return null;
 
   return (

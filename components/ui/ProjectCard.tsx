@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { ProjectItem } from "@/types/templates.types";
+import type { ProjectCardProps } from "@/types/templates.types";
 import { Icon } from "@/components/ui/Icon";
 
 /**
@@ -8,7 +8,7 @@ import { Icon } from "@/components/ui/Icon";
  * hover the photo zooms in slowly and an arrow slides into the bar. The title always takes two lines, so the bars of a
  * row of cards line up.
  */
-export const ProjectCard = ({ item, detailsText }: { item: ProjectItem; detailsText: string }) => (
+export const ProjectCard = ({ item, detailsText }: ProjectCardProps) => (
   <Link href={item.url} aria-label={`${item.title}, ${detailsText}`} className="group relative isolate flex aspect-[3/4] h-full w-full min-w-0 flex-col justify-end overflow-hidden bg-[var(--color-ink)]">
     <Image
       src={item.image}
@@ -18,7 +18,6 @@ export const ProjectCard = ({ item, detailsText }: { item: ProjectItem; detailsT
       className="-z-20 object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-105"
     />
     <span aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,var(--color-shade-soft),var(--color-shade-clear)_40%)]" />
-
 
     <span className="flex items-end justify-between gap-3 bg-[var(--color-brand)] p-4 text-[var(--color-white)] lg:p-[2.4rem]">
       <span className="min-w-0">

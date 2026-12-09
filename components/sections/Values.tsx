@@ -1,15 +1,15 @@
-import type { ValuesData } from "@/types/templates.types";
+import type { ValuesProps } from "@/types/templates.types";
 import { Icon } from "@/components/ui/Icon";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { container, sectionSpace } from "@/components/ui/layout";
+import { container, sectionSpace } from "@/components/ui/classes";
 
 /**
  * Mission, vision and values on the cool tint band. The heading centred, then three tall white cards side by side from
- * 1024px up. Each card: an icon in an amber circle, the title and the text, and
- * an amber line along its foot that grows across the card on hover while the card turns navy.
+ * 1024px up. Each card: an icon in a blue circle, the title and the text, and
+ * a blue line along its foot that grows across the card on hover while the card turns navy.
  * Tablets: the cards in one column, each laid out in a row (icon left, words right). Phones: one column.
  */
-export const Values = ({ data }: { data?: ValuesData }) => {
+export const Values = ({ data }: ValuesProps) => {
   if (!data) return null;
 
   return (

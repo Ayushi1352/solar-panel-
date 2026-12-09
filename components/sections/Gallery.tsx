@@ -2,11 +2,11 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import type { GalleryData } from "@/types/templates.types";
+import type { GalleryProps } from "@/types/templates.types";
 import { Icon } from "@/components/ui/Icon";
 import { Pagination } from "@/components/ui/Pagination";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { container, sectionSpace } from "@/components/ui/layout";
+import { container, sectionSpace } from "@/components/ui/classes";
 import { fill } from "@/components/ui/text";
 
 const viewerButton =
@@ -21,7 +21,7 @@ const viewerButton =
  * A photo opens full screen over a dark backdrop with its title, the count, and arrows to step through every photo of
  * the chosen kind (the arrow keys work too; Escape, the cross or a click on the backdrop closes it).
  */
-export const Gallery = ({ data }: { data?: GalleryData }) => {
+export const Gallery = ({ data }: GalleryProps) => {
   const [active, setActive] = useState("all");
   const [page, setPage] = useState(1);
   const [open, setOpen] = useState<number | null>(null);

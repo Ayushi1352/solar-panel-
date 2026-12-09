@@ -1,21 +1,20 @@
 "use client";
 
 import { useId } from "react";
-import type { EnquiryFormData } from "@/types/templates.types";
+import type { EnquiryFormProps } from "@/types/templates.types";
 import { FormSuccess, Spinner } from "@/components/ui/FormSuccess";
 import { Icon } from "@/components/ui/Icon";
-import { buttonArrow, buttonClass, buttonSize } from "@/components/ui/buttonStyles";
-import { fieldClass, fieldLabel } from "@/components/ui/formStyles";
-import { useDummySubmit } from "@/components/ui/useDummySubmit";
+import { buttonArrow, buttonClass, buttonSize, fieldClass, fieldLabel } from "@/components/ui/classes";
+import { useFormSubmit } from "@/components/ui/useFormSubmit";
 
 /**
  * The contact form: name and e-mail side by side, phone and service side by side (one column on phones), a three-line
- * message, and the amber "Send message" pill. It is a dummy: it shows a sending state, clears itself and shows the
+ * message, and the blue "Send message" button. It is a dummy: it shows a sending state, clears itself and shows the
  * thank-you card above the fields, which closes itself after a few seconds.
  */
-export const EnquiryForm = ({ data }: { data?: EnquiryFormData }) => {
+export const EnquiryForm = ({ data }: EnquiryFormProps) => {
   const id = useId();
-  const form = useDummySubmit();
+  const form = useFormSubmit();
   if (!data) return null;
   const f = data.fields;
 

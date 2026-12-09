@@ -5,13 +5,12 @@ import { Breadcrumb } from "@/components/common/Breadcrumb";
 import { BlogGrid } from "@/components/sections/BlogGrid";
 import { Newsletter } from "@/components/sections/Newsletter";
 
-const templateData: SolvexaTemplateData = rawData;
-
-export const metadata: Metadata = { ...templateData.common.blogBreadcrumb?.seo };
+export const metadata: Metadata = { ...(rawData as SolvexaTemplateData).common.blogBreadcrumb?.seo };
 
 export default function BlogPage() {
-  const sectionData = templateData.categories.SolarMaintenance?.sections;
-  const commonData = templateData.common;
+  const templateData: SolvexaTemplateData = rawData;
+  const sectionData = templateData?.categories?.SolarMaintenance?.sections;
+  const commonData = templateData?.common;
   if (!sectionData || !commonData) return null;
 
   return (

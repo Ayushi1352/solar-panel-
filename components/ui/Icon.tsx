@@ -1,4 +1,5 @@
 import type { IconType } from "react-icons";
+import type { IconProps } from "@/types/templates.types";
 import {
   PiArrowLeftBold,
   PiArrowRightBold,
@@ -157,7 +158,7 @@ const icons: Record<string, IconType> = {
   PiYoutubeLogo,
 };
 
-export const Icon = ({ name, className }: { name: string; className?: string }) => {
+export const Icon = ({ name, className }: IconProps) => {
   const Component = icons[name] ?? PiCheckBold;
   return <Component className={className} aria-hidden="true" />;
 };

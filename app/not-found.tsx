@@ -3,12 +3,11 @@ import rawData from "@/data/templates.json";
 import type { SolvexaTemplateData } from "@/types/templates.types";
 import { NotFound } from "@/components/sections/NotFound";
 
-const templateData: SolvexaTemplateData = rawData;
-
-export const metadata: Metadata = { ...templateData.categories.SolarMaintenance.sections.NotFound?.variants?.SolarNotFound1?.seo };
+export const metadata: Metadata = { ...(rawData as SolvexaTemplateData).categories.SolarMaintenance.sections.NotFound?.variants?.SolarNotFound1?.seo };
 
 export default function NotFoundPage() {
-  const sectionData = templateData.categories.SolarMaintenance?.sections;
+  const templateData: SolvexaTemplateData = rawData;
+  const sectionData = templateData?.categories?.SolarMaintenance?.sections;
   if (!sectionData) return null;
 
   return (

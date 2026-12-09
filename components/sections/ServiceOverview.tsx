@@ -1,18 +1,17 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { ServiceItem, ServiceOverviewData } from "@/types/templates.types";
+import type { ServiceOverviewProps } from "@/types/templates.types";
 import { Icon } from "@/components/ui/Icon";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { buttonArrow, buttonClass, buttonSize } from "@/components/ui/buttonStyles";
-import { container, sectionSpace } from "@/components/ui/layout";
+import { buttonArrow, buttonClass, buttonSize, container, sectionSpace } from "@/components/ui/classes";
 
 /**
  * The opening of a service page, on the light page. From 1024px up the words on the left: the heading, the text, the
- * key points with amber checks and the amber button. On the right the service photo in a tall frame, the service's icon
+ * key points with blue checks and the blue button. On the right the service photo in a tall frame, the service's icon
  * on a navy tile over its top left corner, and under the photo a strip of three figures in a white card that overlaps
  * its foot. Phones and tablets: the photo with its figures first, then the words.
  */
-export const ServiceOverview = ({ data, service }: { data?: ServiceOverviewData; service?: ServiceItem }) => {
+export const ServiceOverview = ({ data, service }: ServiceOverviewProps) => {
   if (!data || !service) return null;
 
   return (

@@ -1,25 +1,13 @@
 "use client";
 
 import Image from "next/image";
-import { useState, type ReactNode } from "react";
-
-type CompareSliderProps = {
-  firstImage: string;
-  firstImageAlt: string;
-  secondImage: string;
-  secondImageAlt: string;
-  firstLabel: string;
-  secondLabel: string;
-  handleLabel: string;
-  /** extra marks drawn over the second image (the thermal hot spots) */
-  children?: ReactNode;
-  className?: string;
-};
+import { useState } from "react";
+import type { CompareSliderProps } from "@/types/templates.types";
 
 /**
  * Two photos of the same panels on top of each other, split by a line the visitor drags (or moves with the arrow keys:
  * it is a range input stretched over the whole picture). The first photo shows on the left of the line, the second on
- * the right. A round amber handle with two arrows sits on the line; each side has its label on a frosted chip.
+ * the right. A round blue handle with two arrows sits on the line; each side has its label on a frosted chip.
  */
 export const CompareSlider = ({ firstImage, firstImageAlt, secondImage, secondImageAlt, firstLabel, secondLabel, handleLabel, children, className = "" }: CompareSliderProps) => {
   const [position, setPosition] = useState(50);

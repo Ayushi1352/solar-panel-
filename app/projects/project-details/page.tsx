@@ -5,14 +5,13 @@ import { Breadcrumb } from "@/components/common/Breadcrumb";
 import { ProjectDetail } from "@/components/sections/ProjectDetail";
 import { Projects } from "@/components/sections/Projects";
 
-const templateData: SolvexaTemplateData = rawData;
-
 // One common detail page for every project: all project links point here.
-export const metadata: Metadata = { ...templateData.common.projectDetailBreadcrumb?.seo };
+export const metadata: Metadata = { ...(rawData as SolvexaTemplateData).common.projectDetailBreadcrumb?.seo };
 
 export default function ProjectDetailsPage() {
-  const sectionData = templateData.categories.SolarMaintenance?.sections;
-  const commonData = templateData.common;
+  const templateData: SolvexaTemplateData = rawData;
+  const sectionData = templateData?.categories?.SolarMaintenance?.sections;
+  const commonData = templateData?.common;
   if (!sectionData || !commonData) return null;
 
   const related = sectionData.Projects?.variants?.SolarProjects3;

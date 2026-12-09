@@ -6,13 +6,12 @@ import { Process } from "@/components/sections/Process";
 import { VisitSteps } from "@/components/sections/VisitSteps";
 import { Promises } from "@/components/sections/Promises";
 
-const templateData: SolvexaTemplateData = rawData;
-
-export const metadata: Metadata = { ...templateData.common.howItWorksBreadcrumb?.seo };
+export const metadata: Metadata = { ...(rawData as SolvexaTemplateData).common.howItWorksBreadcrumb?.seo };
 
 export default function HowItWorksPage() {
-  const sectionData = templateData.categories.SolarMaintenance?.sections;
-  const commonData = templateData.common;
+  const templateData: SolvexaTemplateData = rawData;
+  const sectionData = templateData?.categories?.SolarMaintenance?.sections;
+  const commonData = templateData?.common;
   if (!sectionData || !commonData) return null;
 
   return (

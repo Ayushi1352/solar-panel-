@@ -1,4 +1,4 @@
-import type { PaginationData } from "@/types/templates.types";
+import type { PaginationProps } from "@/types/templates.types";
 import { Icon } from "@/components/ui/Icon";
 import { fill } from "@/components/ui/text";
 
@@ -9,7 +9,7 @@ const arrowClass =
  * Page numbers under a grid, centred (like the blog page's): an arrow, one square button per page and an arrow. The
  * current page is blue, the others outlined; the arrows are dimmed at either end. Nothing shows when there is one page.
  */
-export const Pagination = ({ data, current, count, onChange }: { data: PaginationData; current: number; count: number; onChange: (page: number) => void }) => {
+export const Pagination = ({ data, current, count, onChange }: PaginationProps) => {
   if (count < 2) return null;
 
   return (

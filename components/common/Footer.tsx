@@ -1,8 +1,8 @@
 import Link from "next/link";
-import type { CompanyData, FooterData, LinkItem } from "@/types/templates.types";
+import type { CompanyData, FooterProps } from "@/types/templates.types";
 import { Icon } from "@/components/ui/Icon";
 import { Logo } from "@/components/ui/Logo";
-import { container } from "@/components/ui/layout";
+import { container } from "@/components/ui/classes";
 import { external } from "@/components/ui/links";
 
 /**
@@ -11,7 +11,7 @@ import { external } from "@/components/ui/links";
  * columns, phones one. A thin line, then the copyright and the
  * small links at the foot. A faint panel grid fades in behind the top right corner.
  */
-export const Footer = ({ data, company, links }: { data: FooterData; company: CompanyData; links: LinkItem[] }) => {
+export const Footer = ({ data, company, links }: FooterProps) => {
   const contacts = data.contactIds
     .map((id) => company.contactItems.find((item) => item.id === id))
     .filter((item): item is CompanyData["contactItems"][number] => Boolean(item));
