@@ -234,13 +234,12 @@ export interface ServiceItem {
   categories: string[];
 }
 
-/** Page numbers under a long grid: the labels read out by screen readers and how many cards each page holds */
+/** Page numbers under a long grid: the labels read out by screen readers */
 export interface PaginationData {
   label: string;
   previousLabel: string;
   nextLabel: string;
   pageLabel: string;
-  perPage: number;
 }
 
 export interface ServicesData extends HeadingData {

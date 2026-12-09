@@ -5,10 +5,13 @@ import type { ServicesFilterProps } from "@/types/templates.types";
 import { Pagination } from "@/components/ui/Pagination";
 import { ServiceCard } from "@/components/ui/ServiceCard";
 
+/** Cards on one page of the services page: three rows of three from 1024px up */
+const PER_PAGE = 9;
+
 /**
  * The services page's pills and cards: the first pill ("All") shows every service, the others only the services whose
  * `categories` hold that pill's id. The chosen pill is navy, the others outlined. On phones the pills scroll sideways in one row instead of wrapping.
- * With `pagination`, the cards come `perPage` at a time with the page numbers under them (see Pagination). Choosing a
+ * With `pagination`, the cards come `PER_PAGE` at a time with the page numbers under them (see Pagination). Choosing a
  * pill goes back to page 1; changing page scrolls back up to the pills.
  */
 export const ServicesFilter = ({
@@ -24,7 +27,7 @@ export const ServicesFilter = ({
   const all = active === filters[0]?.id;
 
   const shown = items.filter((item) => all || item.categories.includes(active));
-  const perPage = pagination?.perPage ?? shown.length;
+  const perPage = pagination ? PER_PAGE : shown.length;
   const pageCount = Math.max(1, Math.ceil(shown.length / perPage));
   const current = Math.min(page, pageCount);
   const visible = pagination ? shown.slice((current - 1) * perPage, current * perPage) : shown;

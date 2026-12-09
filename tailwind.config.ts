@@ -25,16 +25,6 @@ const config: Config = {
         sans: ["var(--font-primary)"],
         display: ["var(--font-display)"],
       },
-      keyframes: {
-        // the row of technologies under the hero slides left forever (the list is drawn twice, so it loops without a jump)
-        marquee: {
-          from: { transform: "translateX(0)" },
-          to: { transform: "translateX(-50%)" },
-        },
-      },
-      animation: {
-        marquee: "marquee 40s linear infinite",
-      },
     },
   },
   plugins: [

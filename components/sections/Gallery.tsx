@@ -12,10 +12,13 @@ import { fill } from "@/components/ui/text";
 const viewerButton =
   "grid size-11 place-items-center rounded-sm bg-[var(--color-chalk-12)] text-[var(--color-white)] transition-colors hover:bg-[var(--color-brand)] lg:size-[5.2rem]";
 
+/** Photos on one page of the grid: three rows of three from 1024px up */
+const PER_PAGE = 9;
+
 /**
  * The gallery page's photos, on the light grey band. The heading centred, then the pills ("All" and one per kind of
  * work; the chosen one navy) and the photos as cards, three in a row from 1024px up (two on tablets, one on phones),
- * `perPage` at a time with the page numbers under them. Each card: the photo, and under it a white strip with the title
+ * `PER_PAGE` at a time with the page numbers under them. Each card: the photo, and under it a white strip with the title
  * and a round arrow button. On hover the photo zooms in, a blue tint washes over it with a white expand icon in the
  * middle, and the arrow button fills blue.
  * A photo opens full screen over a dark backdrop with its title, the count, and arrows to step through every photo of
@@ -46,10 +49,9 @@ export const Gallery = ({ data }: GalleryProps) => {
 
   if (!data) return null;
   const pills = [{ id: "all", label: data.allLabel }, ...data.filters];
-  const perPage = data.pagination.perPage;
-  const pageCount = Math.max(1, Math.ceil(shown.length / perPage));
+  const pageCount = Math.max(1, Math.ceil(shown.length / PER_PAGE));
   const currentPage = Math.min(page, pageCount);
-  const start = (currentPage - 1) * perPage;
+  const start = (currentPage - 1) * PER_PAGE;
   const step = (by: number) => setOpen((index) => (index === null ? index : (index + by + shown.length) % shown.length));
   const goTo = (next: number) => {
     setPage(next);
@@ -86,7 +88,7 @@ export const Gallery = ({ data }: GalleryProps) => {
         </div>
 
         <ul className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:mt-[3.2rem] lg:grid-cols-3 lg:gap-[2.4rem]">
-          {shown.slice(start, start + perPage).map((item, index) => (
+          {shown.slice(start, start + PER_PAGE).map((item, index) => (
             <li key={item.id} className="min-w-0">
               <button
                 type="button"

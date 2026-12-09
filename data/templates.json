@@ -927,8 +927,7 @@
                 "label": "Service pages",
                 "previousLabel": "Previous page",
                 "nextLabel": "Next page",
-                "pageLabel": "Page {page}",
-                "perPage": 9
+                "pageLabel": "Page {page}"
               },
               "filters": [
                 {
@@ -1394,8 +1393,7 @@
                 "label": "Project pages",
                 "previousLabel": "Previous page",
                 "nextLabel": "Next page",
-                "pageLabel": "Page {page}",
-                "perPage": 8
+                "pageLabel": "Page {page}"
               },
               "filters": [
                 {
@@ -2409,8 +2407,7 @@
                 "label": "Gallery pages",
                 "previousLabel": "Previous page",
                 "nextLabel": "Next page",
-                "pageLabel": "Page {page}",
-                "perPage": 9
+                "pageLabel": "Page {page}"
               },
               "items": [
                 {
