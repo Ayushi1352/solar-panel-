@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import rawData from "@/data/templates.json";
 import type { SolvexaTemplateData } from "@/types/templates.types";
 import { Breadcrumb } from "@/components/common/Breadcrumb";
-import { TeamSection } from "@/components/sections/TeamSection";
+import { Team } from "@/components/sections/Team";
 
 const templateData: SolvexaTemplateData = rawData;
 
-export const metadata: Metadata = { ...templateData.common.breadcrumbs.team?.seo };
+export const metadata: Metadata = { ...templateData.common.teamBreadcrumb?.seo };
 
 export default function TeamPage() {
   const sectionData = templateData.categories.SolarMaintenance?.sections;
@@ -16,9 +16,9 @@ export default function TeamPage() {
 
   return (
     <main className="flex-1">
-      <Breadcrumb data={commonData.breadcrumbs.team} globalUI={commonData.globalUI} />
+      <Breadcrumb data={commonData.teamBreadcrumb} globalUI={commonData.globalUI} />
       {/* the whole team, so the "Meet the whole team" button (which links here) is left out */}
-      <TeamSection data={team && { ...team, buttonText: undefined, buttonUrl: undefined }} />
+      <Team data={team && { ...team, buttonText: undefined, buttonUrl: undefined }} />
     </main>
   );
 }

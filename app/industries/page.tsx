@@ -2,13 +2,13 @@ import type { Metadata } from "next";
 import rawData from "@/data/templates.json";
 import type { SolvexaTemplateData } from "@/types/templates.types";
 import { Breadcrumb } from "@/components/common/Breadcrumb";
-import { IndustriesSection } from "@/components/sections/IndustriesSection";
-import { ProjectsSection } from "@/components/sections/ProjectsSection";
-import { CtaSection } from "@/components/sections/CtaSection";
+import { Industries } from "@/components/sections/Industries";
+import { Projects } from "@/components/sections/Projects";
+import { Cta } from "@/components/sections/Cta";
 
 const templateData: SolvexaTemplateData = rawData;
 
-export const metadata: Metadata = { ...templateData.common.breadcrumbs.industries?.seo };
+export const metadata: Metadata = { ...templateData.common.industriesBreadcrumb?.seo };
 
 export default function IndustriesPage() {
   const sectionData = templateData.categories.SolarMaintenance?.sections;
@@ -17,10 +17,10 @@ export default function IndustriesPage() {
 
   return (
     <main className="flex-1">
-      <Breadcrumb data={commonData.breadcrumbs.industries} globalUI={commonData.globalUI} />
-      <IndustriesSection data={sectionData.Industries?.variants?.SolarIndustries1} />
-      <ProjectsSection data={sectionData.Projects?.variants?.SolarProjects1} />
-      <CtaSection data={sectionData.Cta?.variants?.SolarCta1} tone="tint" />
+      <Breadcrumb data={commonData.industriesBreadcrumb} globalUI={commonData.globalUI} />
+      <Industries data={sectionData.Industries?.variants?.SolarIndustries1} />
+      <Projects data={sectionData.Projects?.variants?.SolarProjects1} />
+      <Cta data={sectionData.Cta?.variants?.SolarCta1} tone="tint" />
     </main>
   );
 }

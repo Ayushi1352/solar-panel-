@@ -17,15 +17,11 @@
   --color-brand-deep: #1556b8;
   --color-brand-light: #8cbcff;
   --color-brand-soft: #e9f1fd;
-  /* Pass green: healthy readings; fault red: faults and emergencies; data blue: charts; amber: warnings */
+  /* Pass green: healthy readings; fault red: faults and emergencies; data blue: charts */
   --color-leaf: #1f9d55;
   --color-leaf-soft: #e2f4e9;
   --color-alert: #d64235;
-  --color-alert-soft: #fbe6e3;
   --color-sky: #2f74b5;
-  --color-sky-soft: #e3eef8;
-  --color-warn: #c98a00;
-  --color-warn-soft: #fdf3d6;
   /* the service icons each get one of these, like a set of coloured line icons */
   --color-icon-1: #1f6fe5;
   --color-icon-2: #12a4b8;
@@ -58,20 +54,15 @@
   /* Shadows and overlays */
   --color-shadow-soft: rgba(13, 27, 51, 0.06);
   --color-shadow: rgba(13, 27, 51, 0.1);
-  --color-shadow-strong: rgba(13, 27, 51, 0.18);
   --color-overlay: rgba(8, 19, 38, 0.6);
   /* the photo shades: almost solid navy where text sits, clear where the photo shows */
   --color-shade: rgba(13, 27, 51, 0.9);
   --color-shade-mid: rgba(13, 27, 51, 0.65);
   --color-shade-soft: rgba(13, 27, 51, 0.3);
   --color-shade-clear: rgba(13, 27, 51, 0);
-  /* the blue focus ring and faint blue tints */
-  --color-brand-ring: rgba(31, 111, 229, 0.22);
+  /* faint blue tints */
   --color-brand-12: rgba(31, 111, 229, 0.14);
   --color-brand-30: rgba(31, 111, 229, 0.35);
-  --color-leaf-12: rgba(31, 157, 85, 0.16);
-  --color-alert-12: rgba(214, 66, 53, 0.16);
-  /* panels over photos */
+  /* a panel over photos */
   --color-glass: rgba(13, 27, 51, 0.82);
-  --color-glass-light: rgba(255, 255, 255, 0.94);
 }

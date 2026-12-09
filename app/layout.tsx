@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { Poppins } from "next/font/google";
 import rawData from "@/data/templates.json";
-import type { LinkItem, SolvexaTemplateData } from "@/types/templates.types";
+import type { LinkItem, SolvexaTemplateData, ThemeFontVariables } from "@/types/templates.types";
 import { Header } from "@/components/common/Header";
 import { Footer } from "@/components/common/Footer";
-import { PageFrame } from "@/components/ui/PageFrame";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
+import { ScrollToTop } from "@/components/ui/ScrollToTop";
 import "./globals.css";
 
 // Poppins sets everything: the titles in its semibold and bold weights, the text in regular and medium.
@@ -14,15 +15,10 @@ const templateData: SolvexaTemplateData = rawData;
 const sectionData = templateData.categories.SolarMaintenance.sections;
 const commonData = templateData.common;
 const headerData = sectionData.Header?.variants?.SolarHeader1;
-// Every page the header links to (its menus' sub-pages too) and the footer's extra pages, so the footer's lists can pick theirs by id
-const footerLinks: LinkItem[] = [
-  ...(headerData
-    ? headerData.navLinks.flatMap((link) => [{ id: link.id, label: link.label, url: link.url }, ...(link.children ?? []).map(({ id, label, url }) => ({ id, label, url }))])
-    : []),
-  ...commonData.Footer.extraLinks,
-];
+// Every page the header links to and the footer's extra pages, so the footer's lists can pick theirs by id
+const footerLinks: LinkItem[] = [...(headerData?.navLinks ?? []), ...commonData.Footer.extraLinks];
 
-const fontVariables: Record<string, string> = {
+const fontVariables: ThemeFontVariables = {
   "--font-primary": commonData.theme.fonts.primary,
   "--font-display": commonData.theme.fonts.display,
 };
@@ -52,7 +48,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         */}
         <div className="relative mx-auto flex min-h-screen w-full max-w-[124rem] flex-col overflow-x-clip bg-[var(--color-bg-main)] [--section-gap:3.5rem] lg:[--section-gap:5rem]">
           <Header data={headerData} company={commonData.company} />
-          <PageFrame>{children}</PageFrame>
+          <ScrollToTop>
+            {children}
+            <ScrollReveal />
+          </ScrollToTop>
           <Footer data={commonData.Footer} company={commonData.company} links={footerLinks} />
         </div>
       </body>

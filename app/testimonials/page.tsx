@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import rawData from "@/data/templates.json";
 import type { SolvexaTemplateData } from "@/types/templates.types";
 import { Breadcrumb } from "@/components/common/Breadcrumb";
-import { ReviewsSection } from "@/components/sections/ReviewsSection";
+import { Reviews } from "@/components/sections/Reviews";
 
 const templateData: SolvexaTemplateData = rawData;
 
-export const metadata: Metadata = { ...templateData.common.breadcrumbs.testimonials?.seo };
+export const metadata: Metadata = { ...templateData.common.testimonialsBreadcrumb?.seo };
 
 export default function TestimonialsPage() {
   const sectionData = templateData.categories.SolarMaintenance?.sections;
@@ -15,8 +15,8 @@ export default function TestimonialsPage() {
 
   return (
     <main className="flex-1">
-      <Breadcrumb data={commonData.breadcrumbs.testimonials} globalUI={commonData.globalUI} />
-      <ReviewsSection data={sectionData.Reviews?.variants?.SolarReviews1} />
+      <Breadcrumb data={commonData.testimonialsBreadcrumb} globalUI={commonData.globalUI} />
+      <Reviews data={sectionData.Reviews?.variants?.SolarReviews1} />
     </main>
   );
 }

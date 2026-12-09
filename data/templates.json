@@ -47,8 +47,8 @@
           "icon": "PiMapPin",
           "title": "Visit Us",
           "lines": [
-            "123 Solar Avenue, Sector 18,",
-            "Gurugram, Haryana 122015"
+            "123 Street Name, Area Name,",
+            "City Name, State 000000"
           ],
           "url": "https://www.google.com/maps/search/?api=1&query=Sector+18+Gurugram+Haryana"
         },
@@ -72,346 +72,344 @@
         }
       ]
     },
-    "breadcrumbs": {
-      "about": {
-        "title": "About Us",
-        "seo": {
-          "title": "About Us | Solvexa Solar Care",
-          "description": "Meet Solvexa: certified solar maintenance engineers caring for rooftop and ground-mounted systems since 2014."
-        },
-        "paths": [
-          {
-            "id": "home",
-            "label": "Home",
-            "url": "/"
-          },
-          {
-            "id": "about",
-            "label": "About Us"
-          }
-        ]
+    "aboutBreadcrumb": {
+      "title": "About Us",
+      "seo": {
+        "title": "About Us | Solvexa Solar Care",
+        "description": "Meet Solvexa: certified solar maintenance engineers caring for rooftop and ground-mounted systems since 2014."
       },
-      "services": {
-        "title": "Services",
-        "seo": {
-          "title": "Services | Solvexa Solar Care",
-          "description": "Solar panel cleaning, AMC, inspections, thermal imaging, drone surveys, monitoring, inverter, battery, wiring and structure maintenance."
+      "paths": [
+        {
+          "id": "home",
+          "label": "Home",
+          "url": "/"
         },
-        "paths": [
-          {
-            "id": "home",
-            "label": "Home",
-            "url": "/"
-          },
-          {
-            "id": "services",
-            "label": "Services"
-          }
-        ]
+        {
+          "id": "about-us",
+          "label": "About Us"
+        }
+      ]
+    },
+    "servicesBreadcrumb": {
+      "title": "Services",
+      "seo": {
+        "title": "Services | Solvexa Solar Care",
+        "description": "Solar panel cleaning, AMC, inspections, thermal imaging, drone surveys, monitoring, inverter, battery, wiring and structure maintenance."
       },
-      "service-details": {
-        "title": "Service Details",
-        "seo": {
-          "title": "Service Details | Solvexa Solar Care",
-          "description": "Professional solar panel cleaning with deionised water and soft brushes. Recover up to 25% of lost output safely."
+      "paths": [
+        {
+          "id": "home",
+          "label": "Home",
+          "url": "/"
         },
-        "paths": [
-          {
-            "id": "home",
-            "label": "Home",
-            "url": "/"
-          },
-          {
-            "id": "services",
-            "label": "Services",
-            "url": "/services"
-          },
-          {
-            "id": "current",
-            "label": "Service Details"
-          }
-        ]
+        {
+          "id": "services",
+          "label": "Services"
+        }
+      ]
+    },
+    "serviceDetailBreadcrumb": {
+      "title": "Service Details",
+      "seo": {
+        "title": "Service Details | Solvexa Solar Care",
+        "description": "Professional solar panel cleaning with deionised water and soft brushes. Recover up to 25% of lost output safely."
       },
-      "how-it-works": {
-        "title": "How It Works",
-        "seo": {
-          "title": "How It Works | Solvexa Solar Care",
-          "description": "See how a Solvexa solar maintenance visit works, step by step."
+      "paths": [
+        {
+          "id": "home",
+          "label": "Home",
+          "url": "/"
         },
-        "paths": [
-          {
-            "id": "home",
-            "label": "Home",
-            "url": "/"
-          },
-          {
-            "id": "how-it-works",
-            "label": "How It Works"
-          }
-        ]
+        {
+          "id": "services",
+          "label": "Services",
+          "url": "/services"
+        },
+        {
+          "id": "current",
+          "label": "Service Details"
+        }
+      ]
+    },
+    "howItWorksBreadcrumb": {
+      "title": "How It Works",
+      "seo": {
+        "title": "How It Works | Solvexa Solar Care",
+        "description": "See how a Solvexa solar maintenance visit works, step by step."
       },
-      "gallery": {
-        "title": "Gallery",
-        "seo": {
-          "title": "Gallery | Solvexa Solar Care",
-          "description": "Photos of Solvexa crews cleaning, inspecting and repairing solar systems on homes, businesses and solar farms."
+      "paths": [
+        {
+          "id": "home",
+          "label": "Home",
+          "url": "/"
         },
-        "paths": [
-          {
-            "id": "home",
-            "label": "Home",
-            "url": "/"
-          },
-          {
-            "id": "gallery",
-            "label": "Gallery"
-          }
-        ]
+        {
+          "id": "how-it-works",
+          "label": "How It Works"
+        }
+      ]
+    },
+    "galleryBreadcrumb": {
+      "title": "Gallery",
+      "seo": {
+        "title": "Gallery | Solvexa Solar Care",
+        "description": "Photos of Solvexa crews cleaning, inspecting and repairing solar systems on homes, businesses and solar farms."
       },
-      "industries": {
-        "title": "Industries",
-        "seo": {
-          "title": "Industries We Serve | Solvexa Solar Care",
-          "description": "Solar maintenance for residential, commercial, industrial, agricultural and institutional sites."
+      "paths": [
+        {
+          "id": "home",
+          "label": "Home",
+          "url": "/"
         },
-        "paths": [
-          {
-            "id": "home",
-            "label": "Home",
-            "url": "/"
-          },
-          {
-            "id": "industries",
-            "label": "Industries"
-          }
-        ]
+        {
+          "id": "gallery",
+          "label": "Gallery"
+        }
+      ]
+    },
+    "industriesBreadcrumb": {
+      "title": "Industries",
+      "seo": {
+        "title": "Industries We Serve | Solvexa Solar Care",
+        "description": "Solar maintenance for residential, commercial, industrial, agricultural and institutional sites."
       },
-      "projects": {
-        "title": "Projects",
-        "seo": {
-          "title": "Projects | Solvexa Solar Care",
-          "description": "Case studies of solar maintenance projects by Solvexa."
+      "paths": [
+        {
+          "id": "home",
+          "label": "Home",
+          "url": "/"
         },
-        "paths": [
-          {
-            "id": "home",
-            "label": "Home",
-            "url": "/"
-          },
-          {
-            "id": "projects",
-            "label": "Projects"
-          }
-        ]
+        {
+          "id": "industries",
+          "label": "Industries"
+        }
+      ]
+    },
+    "projectsBreadcrumb": {
+      "title": "Projects",
+      "seo": {
+        "title": "Projects | Solvexa Solar Care",
+        "description": "Case studies of solar maintenance projects by Solvexa."
       },
-      "project-details": {
-        "title": "Project Details",
-        "seo": {
-          "title": "Project Details | Solvexa Solar Care",
-          "description": "Case study: restoring a 480 kW commercial rooftop solar plant."
+      "paths": [
+        {
+          "id": "home",
+          "label": "Home",
+          "url": "/"
         },
-        "paths": [
-          {
-            "id": "home",
-            "label": "Home",
-            "url": "/"
-          },
-          {
-            "id": "projects",
-            "label": "Projects",
-            "url": "/projects"
-          },
-          {
-            "id": "current",
-            "label": "Project Details"
-          }
-        ]
+        {
+          "id": "projects",
+          "label": "Projects"
+        }
+      ]
+    },
+    "projectDetailBreadcrumb": {
+      "title": "Project Details",
+      "seo": {
+        "title": "Project Details | Solvexa Solar Care",
+        "description": "Case study: restoring a 480 kW commercial rooftop solar plant."
       },
-      "team": {
-        "title": "Team",
-        "seo": {
-          "title": "Our Team | Solvexa Solar Care",
-          "description": "Meet the certified engineers and technicians behind Solvexa."
+      "paths": [
+        {
+          "id": "home",
+          "label": "Home",
+          "url": "/"
         },
-        "paths": [
-          {
-            "id": "home",
-            "label": "Home",
-            "url": "/"
-          },
-          {
-            "id": "team",
-            "label": "Team"
-          }
-        ]
+        {
+          "id": "projects",
+          "label": "Projects",
+          "url": "/projects"
+        },
+        {
+          "id": "current",
+          "label": "Project Details"
+        }
+      ]
+    },
+    "teamBreadcrumb": {
+      "title": "Team",
+      "seo": {
+        "title": "Our Team | Solvexa Solar Care",
+        "description": "Meet the certified engineers and technicians behind Solvexa."
       },
-      "testimonials": {
-        "title": "Testimonials",
-        "seo": {
-          "title": "Testimonials | Solvexa Solar Care",
-          "description": "Read reviews from Solvexa's solar maintenance clients."
+      "paths": [
+        {
+          "id": "home",
+          "label": "Home",
+          "url": "/"
         },
-        "paths": [
-          {
-            "id": "home",
-            "label": "Home",
-            "url": "/"
-          },
-          {
-            "id": "testimonials",
-            "label": "Testimonials"
-          }
-        ]
+        {
+          "id": "team",
+          "label": "Team"
+        }
+      ]
+    },
+    "testimonialsBreadcrumb": {
+      "title": "Testimonials",
+      "seo": {
+        "title": "Testimonials | Solvexa Solar Care",
+        "description": "Read reviews from Solvexa's solar maintenance clients."
       },
-      "faq": {
-        "title": "FAQ",
-        "seo": {
-          "title": "FAQ | Solvexa Solar Care",
-          "description": "Answers to common questions about solar panel maintenance."
+      "paths": [
+        {
+          "id": "home",
+          "label": "Home",
+          "url": "/"
         },
-        "paths": [
-          {
-            "id": "home",
-            "label": "Home",
-            "url": "/"
-          },
-          {
-            "id": "faq",
-            "label": "FAQ"
-          }
-        ]
+        {
+          "id": "testimonials",
+          "label": "Testimonials"
+        }
+      ]
+    },
+    "faqBreadcrumb": {
+      "title": "FAQ",
+      "seo": {
+        "title": "FAQ | Solvexa Solar Care",
+        "description": "Answers to common questions about solar panel maintenance."
       },
-      "blog": {
-        "title": "Blog",
-        "seo": {
-          "title": "Blog | Solvexa Solar Care",
-          "description": "Guides and tips on solar panel maintenance and performance."
+      "paths": [
+        {
+          "id": "home",
+          "label": "Home",
+          "url": "/"
         },
-        "paths": [
-          {
-            "id": "home",
-            "label": "Home",
-            "url": "/"
-          },
-          {
-            "id": "blog",
-            "label": "Blog"
-          }
-        ]
+        {
+          "id": "faq",
+          "label": "FAQ"
+        }
+      ]
+    },
+    "blogBreadcrumb": {
+      "title": "Blog",
+      "seo": {
+        "title": "Blog | Solvexa Solar Care",
+        "description": "Guides and tips on solar panel maintenance and performance."
       },
-      "blog-details": {
-        "title": "Blog Details",
-        "seo": {
-          "title": "How Often Should You Clean Your Solar Panels? | Solvexa",
-          "description": "A practical guide to choosing the right solar panel cleaning schedule."
+      "paths": [
+        {
+          "id": "home",
+          "label": "Home",
+          "url": "/"
         },
-        "paths": [
-          {
-            "id": "home",
-            "label": "Home",
-            "url": "/"
-          },
-          {
-            "id": "blog",
-            "label": "Blog",
-            "url": "/blog"
-          },
-          {
-            "id": "current",
-            "label": "Blog Details"
-          }
-        ]
+        {
+          "id": "blog",
+          "label": "Blog"
+        }
+      ]
+    },
+    "blogDetailBreadcrumb": {
+      "title": "Blog Details",
+      "seo": {
+        "title": "How Often Should You Clean Your Solar Panels? | Solvexa",
+        "description": "A practical guide to choosing the right solar panel cleaning schedule."
       },
-      "contact": {
-        "title": "Contact",
-        "seo": {
-          "title": "Contact | Solvexa Solar Care",
-          "description": "Contact Solvexa for solar panel maintenance, cleaning and repairs."
+      "paths": [
+        {
+          "id": "home",
+          "label": "Home",
+          "url": "/"
         },
-        "paths": [
-          {
-            "id": "home",
-            "label": "Home",
-            "url": "/"
-          },
-          {
-            "id": "contact",
-            "label": "Contact"
-          }
-        ]
+        {
+          "id": "blog",
+          "label": "Blog",
+          "url": "/blog"
+        },
+        {
+          "id": "current",
+          "label": "Blog Details"
+        }
+      ]
+    },
+    "contactBreadcrumb": {
+      "title": "Contact",
+      "seo": {
+        "title": "Contact | Solvexa Solar Care",
+        "description": "Contact Solvexa for solar panel maintenance, cleaning and repairs."
       },
-      "book-inspection": {
-        "title": "Book Inspection",
-        "seo": {
-          "title": "Book a Free Inspection | Solvexa Solar Care",
-          "description": "Book a free solar system inspection with a certified Solvexa engineer."
+      "paths": [
+        {
+          "id": "home",
+          "label": "Home",
+          "url": "/"
         },
-        "paths": [
-          {
-            "id": "home",
-            "label": "Home",
-            "url": "/"
-          },
-          {
-            "id": "book-inspection",
-            "label": "Book Inspection"
-          }
-        ]
+        {
+          "id": "contact-us",
+          "label": "Contact"
+        }
+      ]
+    },
+    "bookInspectionBreadcrumb": {
+      "title": "Book Inspection",
+      "seo": {
+        "title": "Book a Free Inspection | Solvexa Solar Care",
+        "description": "Book a free solar system inspection with a certified Solvexa engineer."
       },
-      "privacy-policy": {
-        "title": "Privacy Policy",
-        "seo": {
-          "title": "Privacy Policy | Solvexa Solar Care",
-          "description": "Read how Solvexa collects, uses and protects your personal information."
+      "paths": [
+        {
+          "id": "home",
+          "label": "Home",
+          "url": "/"
         },
-        "paths": [
-          {
-            "id": "home",
-            "label": "Home",
-            "url": "/"
-          },
-          {
-            "id": "privacy-policy",
-            "label": "Privacy Policy"
-          }
-        ]
+        {
+          "id": "book-inspection",
+          "label": "Book Inspection"
+        }
+      ]
+    },
+    "privacyPolicyBreadcrumb": {
+      "title": "Privacy Policy",
+      "seo": {
+        "title": "Privacy Policy | Solvexa Solar Care",
+        "description": "Read how Solvexa collects, uses and protects your personal information."
       },
-      "terms-and-conditions": {
-        "title": "Terms & Conditions",
-        "seo": {
-          "title": "Terms & Conditions | Solvexa Solar Care",
-          "description": "The terms and conditions for using the Solvexa website and services."
+      "paths": [
+        {
+          "id": "home",
+          "label": "Home",
+          "url": "/"
         },
-        "paths": [
-          {
-            "id": "home",
-            "label": "Home",
-            "url": "/"
-          },
-          {
-            "id": "terms-and-conditions",
-            "label": "Terms & Conditions"
-          }
-        ]
+        {
+          "id": "privacy-policy",
+          "label": "Privacy Policy"
+        }
+      ]
+    },
+    "termsAndConditionsBreadcrumb": {
+      "title": "Terms & Conditions",
+      "seo": {
+        "title": "Terms & Conditions | Solvexa Solar Care",
+        "description": "The terms and conditions for using the Solvexa website and services."
       },
-      "sitemap": {
-        "title": "Sitemap",
-        "seo": {
-          "title": "Sitemap | Solvexa Solar Care",
-          "description": "A list of every page on the Solvexa Solar Care website."
+      "paths": [
+        {
+          "id": "home",
+          "label": "Home",
+          "url": "/"
         },
-        "paths": [
-          {
-            "id": "home",
-            "label": "Home",
-            "url": "/"
-          },
-          {
-            "id": "sitemap",
-            "label": "Sitemap"
-          }
-        ]
-      }
+        {
+          "id": "terms-and-conditions",
+          "label": "Terms & Conditions"
+        }
+      ]
+    },
+    "sitemapBreadcrumb": {
+      "title": "Sitemap",
+      "seo": {
+        "title": "Sitemap | Solvexa Solar Care",
+        "description": "A list of every page on the Solvexa Solar Care website."
+      },
+      "paths": [
+        {
+          "id": "home",
+          "label": "Home",
+          "url": "/"
+        },
+        {
+          "id": "sitemap",
+          "label": "Sitemap"
+        }
+      ]
     },
     "Footer": {
       "description": "Solvexa keeps solar systems clean, safe and producing at their peak, with certified technicians, honest reports and support that answers day and night.",
@@ -589,25 +587,6 @@
         "label": "Lestow",
         "url": "https://lestow.com"
       }
-    },
-    "NotFound": {
-      "code": "404",
-      "label": "Signal lost",
-      "title": "This page is",
-      "titleHighlight": "off the grid",
-      "text": "The page you are looking for has moved or never existed. Let's get you back to clean, working solar.",
-      "primaryButton": {
-        "text": "Back to Home",
-        "url": "/"
-      },
-      "secondaryButton": {
-        "text": "Contact Us",
-        "url": "/contact"
-      },
-      "seo": {
-        "title": "Page Not Found | Solvexa Solar Care",
-        "description": "The page you are looking for could not be found."
-      }
     }
   },
   "categories": {
@@ -622,7 +601,6 @@
               "mobileNavLabel": "Menu",
               "openMenuLabel": "Open menu",
               "closeMenuLabel": "Close menu",
-              "submenuLabel": "pages",
               "navLinks": [
                 {
                   "id": "home",
@@ -632,7 +610,7 @@
                 {
                   "id": "about",
                   "label": "About",
-                  "url": "/about"
+                  "url": "/about-us"
                 },
                 {
                   "id": "services",
@@ -662,7 +640,7 @@
                 {
                   "id": "contact",
                   "label": "Contact",
-                  "url": "/contact"
+                  "url": "/contact-us"
                 }
               ],
               "buttonText": "Book Inspection",
@@ -738,9 +716,9 @@
             }
           }
         },
-        "About": {
+        "AboutUs": {
           "variants": {
-            "SolarAbout1": {
+            "SolarAboutUs1": {
               "id": "about",
               "watermark": "About",
               "label": "About Solvexa",
@@ -764,7 +742,7 @@
                 "Same-week scheduling across 40 cities"
               ],
               "buttonText": "Discover Our Story",
-              "buttonUrl": "/about",
+              "buttonUrl": "/about-us",
               "founder": {
                 "name": "Arjun Mehta",
                 "role": "Founder & Chief Engineer"
@@ -1348,8 +1326,6 @@
                   "location": "Gurugram, Haryana",
                   "category": "commercial",
                   "categoryLabel": "Commercial",
-                  "capacity": "480 kW",
-                  "result": "+25% output",
                   "image": "/images/projects/commercial-rooftop.webp",
                   "imageAlt": "Large commercial rooftop covered with solar panels at sunset",
                   "url": "/projects/project-details"
@@ -1360,8 +1336,6 @@
                   "location": "Pune, Maharashtra",
                   "category": "residential",
                   "categoryLabel": "Residential",
-                  "capacity": "12 kW",
-                  "result": "+19% output",
                   "image": "/images/projects/villa-rooftop.webp",
                   "imageAlt": "Modern house with solar panels on its roof",
                   "url": "/projects/project-details"
@@ -1372,8 +1346,6 @@
                   "location": "Jodhpur, Rajasthan",
                   "category": "solar-farm",
                   "categoryLabel": "Solar Farm",
-                  "capacity": "25 MW",
-                  "result": "99.2% uptime",
                   "image": "/images/projects/solar-farm-aerial.webp",
                   "imageAlt": "Aerial view of a large solar farm",
                   "url": "/projects/project-details"
@@ -1384,8 +1356,6 @@
                   "location": "Bengaluru, Karnataka",
                   "category": "residential",
                   "categoryLabel": "Residential",
-                  "capacity": "6 kW",
-                  "result": "+21% output",
                   "image": "/images/projects/family-home.webp",
                   "imageAlt": "Family home with a solar array on its tiled roof",
                   "url": "/projects/project-details"
@@ -1396,8 +1366,6 @@
                   "location": "Nashik, Maharashtra",
                   "category": "solar-farm",
                   "categoryLabel": "Solar Farm",
-                  "capacity": "8 MW",
-                  "result": "1,240 faults mapped",
                   "image": "/images/projects/hillside-plant.webp",
                   "imageAlt": "Solar plant on a green hillside from above",
                   "url": "/projects/project-details"
@@ -1408,8 +1376,6 @@
                   "location": "Ludhiana, Punjab",
                   "category": "agricultural",
                   "categoryLabel": "Agricultural",
-                  "capacity": "150 kW",
-                  "result": "+17% output",
                   "image": "/images/projects/agri-solar-field.webp",
                   "imageAlt": "Solar panels standing among trees and grass on a farm",
                   "url": "/projects/project-details"
@@ -1459,8 +1425,6 @@
                   "location": "Gurugram, Haryana",
                   "category": "commercial",
                   "categoryLabel": "Commercial",
-                  "capacity": "480 kW",
-                  "result": "+25% output",
                   "image": "/images/projects/commercial-rooftop.webp",
                   "imageAlt": "Large commercial rooftop covered with solar panels at sunset",
                   "url": "/projects/project-details"
@@ -1471,8 +1435,6 @@
                   "location": "Pune, Maharashtra",
                   "category": "residential",
                   "categoryLabel": "Residential",
-                  "capacity": "12 kW",
-                  "result": "+19% output",
                   "image": "/images/projects/villa-rooftop.webp",
                   "imageAlt": "Modern house with solar panels on its roof",
                   "url": "/projects/project-details"
@@ -1483,8 +1445,6 @@
                   "location": "Jodhpur, Rajasthan",
                   "category": "solar-farm",
                   "categoryLabel": "Solar Farm",
-                  "capacity": "25 MW",
-                  "result": "99.2% uptime",
                   "image": "/images/projects/solar-farm-aerial.webp",
                   "imageAlt": "Aerial view of a large solar farm",
                   "url": "/projects/project-details"
@@ -1495,8 +1455,6 @@
                   "location": "Bengaluru, Karnataka",
                   "category": "residential",
                   "categoryLabel": "Residential",
-                  "capacity": "6 kW",
-                  "result": "+21% output",
                   "image": "/images/projects/family-home.webp",
                   "imageAlt": "Family home with a solar array on its tiled roof",
                   "url": "/projects/project-details"
@@ -1507,8 +1465,6 @@
                   "location": "Nashik, Maharashtra",
                   "category": "solar-farm",
                   "categoryLabel": "Solar Farm",
-                  "capacity": "8 MW",
-                  "result": "1,240 faults mapped",
                   "image": "/images/projects/hillside-plant.webp",
                   "imageAlt": "Solar plant on a green hillside from above",
                   "url": "/projects/project-details"
@@ -1519,8 +1475,6 @@
                   "location": "Ludhiana, Punjab",
                   "category": "agricultural",
                   "categoryLabel": "Agricultural",
-                  "capacity": "150 kW",
-                  "result": "+17% output",
                   "image": "/images/projects/agri-solar-field.webp",
                   "imageAlt": "Solar panels standing among trees and grass on a farm",
                   "url": "/projects/project-details"
@@ -1531,8 +1485,6 @@
                   "location": "Jaipur, Rajasthan",
                   "category": "commercial",
                   "categoryLabel": "Institutional",
-                  "capacity": "320 kW",
-                  "result": "0 safety faults",
                   "image": "/images/industries/institutional.webp",
                   "imageAlt": "Rows of solar panels on a large campus site",
                   "url": "/projects/project-details"
@@ -1543,8 +1495,6 @@
                   "location": "Noida, Uttar Pradesh",
                   "category": "commercial",
                   "categoryLabel": "Commercial",
-                  "capacity": "1.2 MW",
-                  "result": "+14% output",
                   "image": "/images/industries/industrial.webp",
                   "imageAlt": "Car park covered with solar panel canopies",
                   "url": "/projects/project-details"
@@ -1555,8 +1505,6 @@
                   "location": "Chennai, Tamil Nadu",
                   "category": "residential",
                   "categoryLabel": "Residential",
-                  "capacity": "8 kW",
-                  "result": "+12% output",
                   "image": "/images/blog/roof-array.webp",
                   "imageAlt": "Row of solar panels on a house roof",
                   "url": "/projects/project-details"
@@ -1575,8 +1523,6 @@
                   "location": "Jodhpur, Rajasthan",
                   "category": "solar-farm",
                   "categoryLabel": "Solar Farm",
-                  "capacity": "25 MW",
-                  "result": "99.2% uptime",
                   "image": "/images/projects/solar-farm-aerial.webp",
                   "imageAlt": "Aerial view of a large solar farm",
                   "url": "/projects/project-details"
@@ -1587,8 +1533,6 @@
                   "location": "Noida, Uttar Pradesh",
                   "category": "commercial",
                   "categoryLabel": "Commercial",
-                  "capacity": "1.2 MW",
-                  "result": "+14% output",
                   "image": "/images/industries/industrial.webp",
                   "imageAlt": "Car park covered with solar panel canopies",
                   "url": "/projects/project-details"
@@ -1599,8 +1543,6 @@
                   "location": "Jaipur, Rajasthan",
                   "category": "commercial",
                   "categoryLabel": "Institutional",
-                  "capacity": "320 kW",
-                  "result": "0 safety faults",
                   "image": "/images/industries/institutional.webp",
                   "imageAlt": "Rows of solar panels on a large campus site",
                   "url": "/projects/project-details"
@@ -1609,9 +1551,9 @@
             }
           }
         },
-        "Why": {
+        "WhyChooseUs": {
           "variants": {
-            "SolarWhy1": {
+            "SolarWhyChooseUs1": {
               "label": "Why Choose Us",
               "title": "The care your solar",
               "titleHighlight": "investment deserves",
@@ -1878,7 +1820,6 @@
                   "category": "Cleaning",
                   "date": "28 Nov 2026",
                   "readTime": "6 min read",
-                  "author": "Priya Nair",
                   "url": "/blog/blog-details"
                 },
                 {
@@ -1890,7 +1831,6 @@
                   "category": "Diagnostics",
                   "date": "15 Nov 2026",
                   "readTime": "8 min read",
-                  "author": "Daniel Roy",
                   "url": "/blog/blog-details"
                 },
                 {
@@ -1902,7 +1842,6 @@
                   "category": "Maintenance",
                   "date": "02 Nov 2026",
                   "readTime": "5 min read",
-                  "author": "Rahul Verma",
                   "url": "/blog/blog-details"
                 }
               ]
@@ -1922,7 +1861,6 @@
                   "category": "Diagnostics",
                   "date": "15 Nov 2026",
                   "readTime": "8 min read",
-                  "author": "Daniel Roy",
                   "url": "/blog/blog-details"
                 },
                 {
@@ -1934,7 +1872,6 @@
                   "category": "Maintenance",
                   "date": "02 Nov 2026",
                   "readTime": "5 min read",
-                  "author": "Rahul Verma",
                   "url": "/blog/blog-details"
                 },
                 {
@@ -1946,7 +1883,6 @@
                   "category": "Inverters",
                   "date": "20 Oct 2026",
                   "readTime": "7 min read",
-                  "author": "Sara Khan",
                   "url": "/blog/blog-details"
                 }
               ]
@@ -1986,11 +1922,11 @@
               "imageAlt": "Aerial view of a solar farm stretching to the horizon",
               "primaryButton": {
                 "text": "Send Your CV",
-                "url": "/contact"
+                "url": "/contact-us"
               },
               "secondaryButton": {
                 "text": "About Solvexa",
-                "url": "/about"
+                "url": "/about-us"
               },
               "phone": {
                 "icon": "PiEnvelopeSimple",
@@ -2012,7 +1948,7 @@
               },
               "secondaryButton": {
                 "text": "Contact Us",
-                "url": "/contact"
+                "url": "/contact-us"
               },
               "phone": {
                 "icon": "PiPhoneCall",
@@ -2322,51 +2258,6 @@
             }
           }
         },
-        "Comparison": {
-          "variants": {
-            "SolarComparison1": {
-              "label": "DIY vs Professional",
-              "title": "Why trained hands",
-              "titleHighlight": "make the difference",
-              "text": "Cleaning panels yourself looks simple. Here is what you would be missing.",
-              "featureLabel": "What matters",
-              "diyTitle": "Do it yourself",
-              "proTitle": "Solvexa professional",
-              "rows": [
-                {
-                  "id": "safety",
-                  "label": "Roof safety",
-                  "diy": "Climbing without harness or anchor points",
-                  "pro": "Trained crews with harnesses and insurance"
-                },
-                {
-                  "id": "water",
-                  "label": "Cleaning method",
-                  "diy": "Tap water leaves mineral spots",
-                  "pro": "Deionised water dries spot-free"
-                },
-                {
-                  "id": "warranty",
-                  "label": "Panel warranty",
-                  "diy": "Hard brushes and soap can void it",
-                  "pro": "OEM-approved, warranty-safe tools"
-                },
-                {
-                  "id": "faults",
-                  "label": "Hidden faults",
-                  "diy": "Hotspots and loose wiring go unnoticed",
-                  "pro": "Electrical and thermal checks on every visit"
-                },
-                {
-                  "id": "proof",
-                  "label": "Proof of results",
-                  "diy": "No way to measure the gain",
-                  "pro": "Before/after readings and photo report"
-                }
-              ]
-            }
-          }
-        },
         "CleaningMethods": {
           "variants": {
             "SolarCleaningMethods1": {
@@ -2405,131 +2296,6 @@
                   "water": "0–10 L",
                   "time": "Automatic",
                   "bestFor": "solar farms and big commercial roofs"
-                }
-              ]
-            }
-          }
-        },
-        "VisitCalendar": {
-          "variants": {
-            "SolarVisitCalendar1": {
-              "label": "Your Year of Care",
-              "title": "A sample Standard",
-              "titleHighlight": "AMC calendar",
-              "text": "Visits are planned around the seasons: extra cleaning in the dusty months and a full safety check before the monsoon.",
-              "legend": [
-                {
-                  "id": "clean",
-                  "label": "Cleaning visit"
-                },
-                {
-                  "id": "check",
-                  "label": "Clean + health check"
-                },
-                {
-                  "id": "safety",
-                  "label": "Pre-monsoon safety"
-                }
-              ],
-              "months": [
-                {
-                  "id": "jan",
-                  "label": "Jan",
-                  "visit": "check",
-                  "tasks": [
-                    "Panel clean",
-                    "40-point check",
-                    "Inverter service"
-                  ]
-                },
-                {
-                  "id": "feb",
-                  "label": "Feb",
-                  "tasks": [
-                    "Remote monitoring"
-                  ]
-                },
-                {
-                  "id": "mar",
-                  "label": "Mar",
-                  "visit": "clean",
-                  "tasks": [
-                    "Panel clean",
-                    "Output reading"
-                  ]
-                },
-                {
-                  "id": "apr",
-                  "label": "Apr",
-                  "tasks": [
-                    "Remote monitoring"
-                  ]
-                },
-                {
-                  "id": "may",
-                  "label": "May",
-                  "visit": "safety",
-                  "tasks": [
-                    "Earthing test",
-                    "SPD check",
-                    "Structure torque"
-                  ]
-                },
-                {
-                  "id": "jun",
-                  "label": "Jun",
-                  "tasks": [
-                    "Remote monitoring"
-                  ]
-                },
-                {
-                  "id": "jul",
-                  "label": "Jul",
-                  "visit": "clean",
-                  "tasks": [
-                    "Panel clean",
-                    "Drainage check"
-                  ]
-                },
-                {
-                  "id": "aug",
-                  "label": "Aug",
-                  "tasks": [
-                    "Remote monitoring"
-                  ]
-                },
-                {
-                  "id": "sep",
-                  "label": "Sep",
-                  "tasks": [
-                    "Remote monitoring"
-                  ]
-                },
-                {
-                  "id": "oct",
-                  "label": "Oct",
-                  "visit": "check",
-                  "tasks": [
-                    "Panel clean",
-                    "40-point check",
-                    "Wiring test"
-                  ]
-                },
-                {
-                  "id": "nov",
-                  "label": "Nov",
-                  "tasks": [
-                    "Remote monitoring"
-                  ]
-                },
-                {
-                  "id": "dec",
-                  "label": "Dec",
-                  "visit": "clean",
-                  "tasks": [
-                    "Panel clean",
-                    "Year-end report"
-                  ]
                 }
               ]
             }
@@ -2779,123 +2545,6 @@
                   "title": "Agri-solar field",
                   "image": "/images/projects/agri-solar-field.webp",
                   "imageAlt": "Solar panels in a farm field"
-                }
-              ]
-            }
-          }
-        },
-        "PlanComparison": {
-          "variants": {
-            "SolarPlanComparison1": {
-              "label": "Compare Plans",
-              "title": "Every feature,",
-              "titleHighlight": "side by side",
-              "text": "See exactly what each AMC plan includes before you choose.",
-              "featureLabel": "Feature",
-              "plans": [
-                "Basic",
-                "Standard",
-                "Premium"
-              ],
-              "rows": [
-                {
-                  "id": "visits",
-                  "feature": "Visits per year",
-                  "values": [
-                    "4",
-                    "6",
-                    "12"
-                  ]
-                },
-                {
-                  "id": "clean",
-                  "feature": "Panel cleaning",
-                  "values": [
-                    "Quarterly",
-                    "Bi-monthly",
-                    "Monthly"
-                  ]
-                },
-                {
-                  "id": "check",
-                  "feature": "40-point health check",
-                  "values": [
-                    "1 / year",
-                    "2 / year",
-                    "4 / year"
-                  ]
-                },
-                {
-                  "id": "inverter",
-                  "feature": "Inverter servicing",
-                  "values": [
-                    false,
-                    true,
-                    true
-                  ]
-                },
-                {
-                  "id": "wiring",
-                  "feature": "Wiring & earthing test",
-                  "values": [
-                    false,
-                    true,
-                    true
-                  ]
-                },
-                {
-                  "id": "monitor",
-                  "feature": "Remote monitoring",
-                  "values": [
-                    false,
-                    true,
-                    true
-                  ]
-                },
-                {
-                  "id": "thermal",
-                  "feature": "Thermal imaging scan",
-                  "values": [
-                    false,
-                    false,
-                    true
-                  ]
-                },
-                {
-                  "id": "battery",
-                  "feature": "Battery health test",
-                  "values": [
-                    false,
-                    false,
-                    true
-                  ]
-                },
-                {
-                  "id": "emergency",
-                  "feature": "Emergency call-outs",
-                  "values": [
-                    "Paid",
-                    "Discounted",
-                    "Included"
-                  ]
-                },
-                {
-                  "id": "parts",
-                  "feature": "Minor parts & repairs",
-                  "values": [
-                    false,
-                    false,
-                    "Up to ₹5,000"
-                  ]
-                },
-                {
-                  "id": "support",
-                  "feature": "Support response",
-                  "values": [
-                    "72 hrs",
-                    "48 hrs",
-                    "24 hrs"
-                  ]
                 }
               ]
             }
@@ -3211,27 +2860,6 @@
             }
           }
         },
-        "Video": {
-          "variants": {
-            "SolarVideo1": {
-              "label": "Watch Their Story",
-              "title": "A day on the roof",
-              "titleHighlight": "with our crew",
-              "text": "See how a Solvexa team brings a neglected rooftop back to full power, and what the owner said afterwards.",
-              "image": "/images/common/video-poster.webp",
-              "imageAlt": "Technician working on a rooftop solar panel",
-              "video": {
-                "url": "https://www.youtube-nocookie.com/embed/xKxrkht7CpY?autoplay=1",
-                "title": "Solar panel maintenance video",
-                "playLabel": "Play the video",
-                "closeLabel": "Close the video"
-              },
-              "quote": "Our bill dropped the very next month. I wish we had called them two years earlier.",
-              "name": "Robert Hayes",
-              "role": "Director, Hotel Group"
-            }
-          }
-        },
         "BlogGrid": {
           "variants": {
             "SolarBlogGrid1": {
@@ -3254,7 +2882,6 @@
                   "category": "Cleaning",
                   "date": "28 Nov 2026",
                   "readTime": "6 min read",
-                  "author": "Priya Nair",
                   "url": "/blog/blog-details"
                 },
                 {
@@ -3266,7 +2893,6 @@
                   "category": "Diagnostics",
                   "date": "15 Nov 2026",
                   "readTime": "8 min read",
-                  "author": "Daniel Roy",
                   "url": "/blog/blog-details"
                 },
                 {
@@ -3278,7 +2904,6 @@
                   "category": "Maintenance",
                   "date": "02 Nov 2026",
                   "readTime": "5 min read",
-                  "author": "Rahul Verma",
                   "url": "/blog/blog-details"
                 },
                 {
@@ -3290,7 +2915,6 @@
                   "category": "Inverters",
                   "date": "20 Oct 2026",
                   "readTime": "7 min read",
-                  "author": "Sara Khan",
                   "url": "/blog/blog-details"
                 },
                 {
@@ -3302,7 +2926,6 @@
                   "category": "Solar Farms",
                   "date": "06 Oct 2026",
                   "readTime": "9 min read",
-                  "author": "Arjun Mehta",
                   "url": "/blog/blog-details"
                 },
                 {
@@ -3314,7 +2937,6 @@
                   "category": "Performance",
                   "date": "22 Sep 2026",
                   "readTime": "6 min read",
-                  "author": "Meera Joshi",
                   "url": "/blog/blog-details"
                 },
                 {
@@ -3326,7 +2948,6 @@
                   "category": "Protection",
                   "date": "08 Sep 2026",
                   "readTime": "4 min read",
-                  "author": "Rahul Verma",
                   "url": "/blog/blog-details"
                 }
               ]
@@ -3726,70 +3347,42 @@
                 "text": "Owners who book this service often add these."
               },
               "detailsText": "Learn more",
-              "items": {
-                "solar-panel-cleaning": {
-                  "overview": {
-                    "label": "Solar Panel Cleaning",
-                    "title": "Clean panels make",
-                    "titleHighlight": "more electricity",
-                    "text": "A thin film of dust can cut output by 7–15%, and bird droppings can shade whole cells. Our crews clean with deionised water that dries spot-free, soft-bristle brushes that never scratch the glass, and waterless or robotic systems where water is scarce.",
-                    "image": "/images/services/solar-panel-cleaning.webp",
-                    "imageAlt": "Close-up of clean dark solar cells",
-                    "points": [
-                      "Deionised, mineral-free water: no streaks or scale",
-                      "Soft brushes and pH-neutral cleaner only",
-                      "Safe access with harnesses and roof protection",
-                      "Generation reading before and after every clean"
-                    ],
-                    "highlights": [
-                      {
-                        "id": "gain",
-                        "value": "+24%",
-                        "label": "Avg. output gain"
-                      },
-                      {
-                        "id": "time",
-                        "value": "2 hrs",
-                        "label": "10 kW rooftop"
-                      },
-                      {
-                        "id": "water",
-                        "value": "70%",
-                        "label": "Less water"
-                      }
-                    ],
-                    "buttonText": "Book a Cleaning",
-                    "buttonUrl": "/book-inspection"
+              "overview": {
+                "label": "Solar Panel Cleaning",
+                "title": "Clean panels make",
+                "titleHighlight": "more electricity",
+                "text": "A thin film of dust can cut output by 7–15%, and bird droppings can shade whole cells. Our crews clean with deionised water that dries spot-free, soft-bristle brushes that never scratch the glass, and waterless or robotic systems where water is scarce.",
+                "points": [
+                  "Deionised, mineral-free water: no streaks or scale",
+                  "Soft brushes and pH-neutral cleaner only",
+                  "Safe access with harnesses and roof protection",
+                  "Generation reading before and after every clean"
+                ],
+                "highlights": [
+                  {
+                    "id": "gain",
+                    "value": "+24%",
+                    "label": "Avg. output gain"
                   },
-                  "faq": {
-                    "label": "Cleaning FAQ",
-                    "title": "Cleaning questions,",
-                    "titleHighlight": "answered",
-                    "items": [
-                      {
-                        "id": "q1",
-                        "question": "Can I just clean the panels myself with a hose?",
-                        "answer": "Tap water leaves mineral spots, and climbing a roof is risky. Hard brushes or detergents can also scratch the anti-reflective coating and void the warranty."
-                      },
-                      {
-                        "id": "q2",
-                        "question": "What is the best time of day to clean?",
-                        "answer": "Early morning or late afternoon, when the glass is cool. Cold water on hot glass can cause thermal stress."
-                      },
-                      {
-                        "id": "q3",
-                        "question": "Do you clean in water-scarce areas?",
-                        "answer": "Yes. We use waterless microfibre systems or robotic cleaners that need almost no water."
-                      }
-                    ]
+                  {
+                    "id": "time",
+                    "value": "2 hrs",
+                    "label": "10 kW rooftop"
                   },
-                  "relatedIds": [
-                    "preventive-maintenance",
-                    "bird-pest-proofing",
-                    "inspection-health-check"
-                  ]
-                }
-              }
+                  {
+                    "id": "water",
+                    "value": "70%",
+                    "label": "Less water"
+                  }
+                ],
+                "buttonText": "Book a Cleaning",
+                "buttonUrl": "/book-inspection"
+              },
+              "relatedIds": [
+                "preventive-maintenance",
+                "bird-pest-proofing",
+                "inspection-health-check"
+              ]
             }
           }
         },
@@ -3955,7 +3548,7 @@
                     {
                       "id": "about",
                       "label": "About Us",
-                      "url": "/about"
+                      "url": "/about-us"
                     },
                     {
                       "id": "services",
@@ -3985,7 +3578,7 @@
                     {
                       "id": "contact",
                       "label": "Contact",
-                      "url": "/contact"
+                      "url": "/contact-us"
                     }
                   ]
                 },
@@ -4123,198 +3716,275 @@
               ]
             }
           }
+        },
+        "NotFound": {
+          "variants": {
+            "SolarNotFound1": {
+              "code": "404",
+              "label": "Signal lost",
+              "title": "This page is",
+              "titleHighlight": "off the grid",
+              "text": "The page you are looking for has moved or never existed. Let's get you back to clean, working solar.",
+              "primaryButton": {
+                "text": "Back to Home",
+                "url": "/"
+              },
+              "secondaryButton": {
+                "text": "Contact Us",
+                "url": "/contact-us"
+              },
+              "seo": {
+                "title": "Page Not Found | Solvexa Solar Care",
+                "description": "The page you are looking for could not be found."
+              }
+            }
+          }
         }
       },
       "templateComponents": {
-        "shared": [
-          {
-            "key": "Header",
-            "component": "SolarHeader1"
-          },
-          {
-            "key": "Footer",
-            "component": "SolarFooter1"
-          }
-        ],
+        "shared": {
+          "Header": "SolarHeader1",
+          "Footer": "SolarFooter1"
+        },
         "pages": {
-          "/": {
+          "home": {
             "components": [
+              {
+                "key": "Header",
+                "component": "SolarHeader1"
+              },
               {
                 "key": "HeroSection",
                 "component": "SolarHero1"
               },
               {
-                "key": "AboutSection",
-                "component": "AboutSection"
+                "key": "AboutUs",
+                "component": "AboutUs"
               },
               {
-                "key": "ServicesSection",
-                "component": "ServicesSection"
+                "key": "Services",
+                "component": "Services"
               },
               {
-                "key": "StatsSection",
-                "component": "StatsSection"
+                "key": "Stats",
+                "component": "Stats"
               },
               {
                 "key": "BeforeAfter",
                 "component": "BeforeAfter"
               },
               {
-                "key": "ProcessSection",
-                "component": "ProcessSection"
+                "key": "Process",
+                "component": "Process"
               },
               {
-                "key": "PlansSection",
-                "component": "PlansSection"
+                "key": "Plans",
+                "component": "Plans"
               },
               {
-                "key": "ProjectsSection",
-                "component": "ProjectsSection"
+                "key": "Projects",
+                "component": "Projects"
               },
               {
-                "key": "WhySection",
-                "component": "WhySection"
+                "key": "WhyChooseUs",
+                "component": "WhyChooseUs"
               },
               {
-                "key": "BlogsSection",
-                "component": "BlogsSection"
+                "key": "Blogs",
+                "component": "Blogs"
               },
               {
-                "key": "TestimonialsSection",
-                "component": "TestimonialsSection"
+                "key": "Testimonials",
+                "component": "Testimonials"
               },
               {
-                "key": "FaqSection",
-                "component": "FaqSection"
+                "key": "Faq",
+                "component": "Faq"
               },
               {
-                "key": "CtaSection",
-                "component": "CtaSection"
+                "key": "Cta",
+                "component": "Cta"
+              },
+              {
+                "key": "Footer",
+                "component": "SolarFooter1"
               }
             ]
           },
-          "/about": {
+          "about-us": {
             "components": [
+              {
+                "key": "Header",
+                "component": "SolarHeader1"
+              },
               {
                 "key": "Breadcrumb",
                 "component": "Breadcrumb"
               },
               {
-                "key": "AboutSection",
-                "component": "AboutSection"
+                "key": "AboutUs",
+                "component": "AboutUs"
               },
               {
-                "key": "ValuesSection",
-                "component": "ValuesSection"
+                "key": "Values",
+                "component": "Values"
               },
               {
-                "key": "TimelineSection",
-                "component": "TimelineSection"
+                "key": "Timeline",
+                "component": "Timeline"
               },
               {
-                "key": "CertificationsSection",
-                "component": "CertificationsSection"
+                "key": "Certifications",
+                "component": "Certifications"
               },
               {
-                "key": "TeamSection",
-                "component": "TeamSection"
+                "key": "Team",
+                "component": "Team"
               },
               {
-                "key": "CtaSection",
-                "component": "CtaSection"
+                "key": "Cta",
+                "component": "Cta"
+              },
+              {
+                "key": "Footer",
+                "component": "SolarFooter1"
               }
             ]
           },
-          "/services": {
+          "services": {
             "components": [
+              {
+                "key": "Header",
+                "component": "SolarHeader1"
+              },
               {
                 "key": "Breadcrumb",
                 "component": "Breadcrumb"
               },
               {
-                "key": "ServicesSection",
-                "component": "ServicesSection"
+                "key": "Services",
+                "component": "Services"
               },
               {
-                "key": "CtaSection",
-                "component": "CtaSection"
+                "key": "Cta",
+                "component": "Cta"
+              },
+              {
+                "key": "Footer",
+                "component": "SolarFooter1"
               }
             ]
           },
-          "/how-it-works": {
+          "how-it-works": {
             "components": [
+              {
+                "key": "Header",
+                "component": "SolarHeader1"
+              },
               {
                 "key": "Breadcrumb",
                 "component": "Breadcrumb"
               },
               {
-                "key": "ProcessSection",
-                "component": "ProcessSection"
+                "key": "Process",
+                "component": "Process"
               },
               {
-                "key": "PromisesSection",
-                "component": "PromisesSection"
+                "key": "Promises",
+                "component": "Promises"
               },
               {
                 "key": "VisitSteps",
                 "component": "VisitSteps"
+              },
+              {
+                "key": "Footer",
+                "component": "SolarFooter1"
               }
             ]
           },
-          "/gallery": {
+          "gallery": {
             "components": [
+              {
+                "key": "Header",
+                "component": "SolarHeader1"
+              },
               {
                 "key": "Breadcrumb",
                 "component": "Breadcrumb"
               },
               {
-                "key": "GallerySection",
-                "component": "GallerySection"
+                "key": "Gallery",
+                "component": "Gallery"
               },
               {
-                "key": "CtaSection",
-                "component": "CtaSection"
+                "key": "Cta",
+                "component": "Cta"
+              },
+              {
+                "key": "Footer",
+                "component": "SolarFooter1"
               }
             ]
           },
-          "/industries": {
+          "industries": {
             "components": [
+              {
+                "key": "Header",
+                "component": "SolarHeader1"
+              },
               {
                 "key": "Breadcrumb",
                 "component": "Breadcrumb"
               },
               {
-                "key": "IndustriesSection",
-                "component": "IndustriesSection"
+                "key": "Industries",
+                "component": "Industries"
               },
               {
-                "key": "ProjectsSection",
-                "component": "ProjectsSection"
+                "key": "Projects",
+                "component": "Projects"
               },
               {
-                "key": "CtaSection",
-                "component": "CtaSection"
+                "key": "Cta",
+                "component": "Cta"
+              },
+              {
+                "key": "Footer",
+                "component": "SolarFooter1"
               }
             ]
           },
-          "/projects": {
+          "projects": {
             "components": [
+              {
+                "key": "Header",
+                "component": "SolarHeader1"
+              },
               {
                 "key": "Breadcrumb",
                 "component": "Breadcrumb"
               },
               {
-                "key": "ProjectsSection",
-                "component": "ProjectsSection"
+                "key": "Projects",
+                "component": "Projects"
               },
               {
-                "key": "CtaSection",
-                "component": "CtaSection"
+                "key": "Cta",
+                "component": "Cta"
+              },
+              {
+                "key": "Footer",
+                "component": "SolarFooter1"
               }
             ]
           },
-          "/projects/project-details": {
+          "project-details": {
             "components": [
+              {
+                "key": "Header",
+                "component": "SolarHeader1"
+              },
               {
                 "key": "Breadcrumb",
                 "component": "Breadcrumb"
@@ -4324,49 +3994,81 @@
                 "component": "ProjectDetail"
               },
               {
-                "key": "ProjectsSection",
-                "component": "ProjectsSection"
+                "key": "Projects",
+                "component": "Projects"
+              },
+              {
+                "key": "Footer",
+                "component": "SolarFooter1"
               }
             ]
           },
-          "/team": {
+          "team": {
             "components": [
+              {
+                "key": "Header",
+                "component": "SolarHeader1"
+              },
               {
                 "key": "Breadcrumb",
                 "component": "Breadcrumb"
               },
               {
-                "key": "TeamSection",
-                "component": "TeamSection"
+                "key": "Team",
+                "component": "Team"
+              },
+              {
+                "key": "Footer",
+                "component": "SolarFooter1"
               }
             ]
           },
-          "/testimonials": {
+          "testimonials": {
             "components": [
+              {
+                "key": "Header",
+                "component": "SolarHeader1"
+              },
               {
                 "key": "Breadcrumb",
                 "component": "Breadcrumb"
               },
               {
-                "key": "ReviewsSection",
-                "component": "ReviewsSection"
+                "key": "Reviews",
+                "component": "Reviews"
+              },
+              {
+                "key": "Footer",
+                "component": "SolarFooter1"
               }
             ]
           },
-          "/faq": {
+          "faq": {
             "components": [
+              {
+                "key": "Header",
+                "component": "SolarHeader1"
+              },
               {
                 "key": "Breadcrumb",
                 "component": "Breadcrumb"
               },
               {
-                "key": "FaqSection",
-                "component": "FaqSection"
+                "key": "Faq",
+                "component": "Faq"
+              },
+              {
+                "key": "Footer",
+                "component": "SolarFooter1"
               }
             ]
           },
-          "/blog": {
+          "blog": {
             "components": [
+              {
+                "key": "Header",
+                "component": "SolarHeader1"
+              },
               {
                 "key": "Breadcrumb",
                 "component": "Breadcrumb"
@@ -4376,13 +4078,21 @@
                 "component": "BlogGrid"
               },
               {
-                "key": "NewsletterSection",
-                "component": "NewsletterSection"
+                "key": "Newsletter",
+                "component": "Newsletter"
+              },
+              {
+                "key": "Footer",
+                "component": "SolarFooter1"
               }
             ]
           },
-          "/blog/blog-details": {
+          "blog-details": {
             "components": [
+              {
+                "key": "Header",
+                "component": "SolarHeader1"
+              },
               {
                 "key": "Breadcrumb",
                 "component": "Breadcrumb"
@@ -4392,29 +4102,45 @@
                 "component": "BlogDetail"
               },
               {
-                "key": "BlogsSection",
-                "component": "BlogsSection"
+                "key": "Blogs",
+                "component": "Blogs"
+              },
+              {
+                "key": "Footer",
+                "component": "SolarFooter1"
               }
             ]
           },
-          "/contact": {
+          "contact-us": {
             "components": [
+              {
+                "key": "Header",
+                "component": "SolarHeader1"
+              },
               {
                 "key": "Breadcrumb",
                 "component": "Breadcrumb"
               },
               {
-                "key": "ContactSection",
-                "component": "ContactSection"
+                "key": "Contact",
+                "component": "Contact"
               },
               {
-                "key": "FaqSection",
-                "component": "FaqSection"
+                "key": "Faq",
+                "component": "Faq"
+              },
+              {
+                "key": "Footer",
+                "component": "SolarFooter1"
               }
             ]
           },
-          "/book-inspection": {
+          "book-inspection": {
             "components": [
+              {
+                "key": "Header",
+                "component": "SolarHeader1"
+              },
               {
                 "key": "Breadcrumb",
                 "component": "Breadcrumb"
@@ -4426,11 +4152,19 @@
               {
                 "key": "InspectionIncludes",
                 "component": "InspectionIncludes"
+              },
+              {
+                "key": "Footer",
+                "component": "SolarFooter1"
               }
             ]
           },
-          "/services/service-details": {
+          "service-details": {
             "components": [
+              {
+                "key": "Header",
+                "component": "SolarHeader1"
+              },
               {
                 "key": "Breadcrumb",
                 "component": "Breadcrumb"
@@ -4450,11 +4184,19 @@
               {
                 "key": "RelatedServices",
                 "component": "RelatedServices"
+              },
+              {
+                "key": "Footer",
+                "component": "SolarFooter1"
               }
             ]
           },
-          "/privacy-policy": {
+          "privacy-policy": {
             "components": [
+              {
+                "key": "Header",
+                "component": "SolarHeader1"
+              },
               {
                 "key": "Breadcrumb",
                 "component": "Breadcrumb"
@@ -4462,11 +4204,19 @@
               {
                 "key": "LegalContent",
                 "component": "LegalContent"
+              },
+              {
+                "key": "Footer",
+                "component": "SolarFooter1"
               }
             ]
           },
-          "/terms-and-conditions": {
+          "terms-and-conditions": {
             "components": [
+              {
+                "key": "Header",
+                "component": "SolarHeader1"
+              },
               {
                 "key": "Breadcrumb",
                 "component": "Breadcrumb"
@@ -4474,18 +4224,46 @@
               {
                 "key": "LegalContent",
                 "component": "LegalContent"
+              },
+              {
+                "key": "Footer",
+                "component": "SolarFooter1"
               }
             ]
           },
-          "/sitemap": {
+          "sitemap": {
             "components": [
+              {
+                "key": "Header",
+                "component": "SolarHeader1"
+              },
               {
                 "key": "Breadcrumb",
                 "component": "Breadcrumb"
               },
               {
-                "key": "SitemapSection",
-                "component": "SitemapSection"
+                "key": "Sitemap",
+                "component": "Sitemap"
+              },
+              {
+                "key": "Footer",
+                "component": "SolarFooter1"
+              }
+            ]
+          },
+          "not-found": {
+            "components": [
+              {
+                "key": "Header",
+                "component": "SolarHeader1"
+              },
+              {
+                "key": "NotFound",
+                "component": "NotFound"
+              },
+              {
+                "key": "Footer",
+                "component": "SolarFooter1"
               }
             ]
           }

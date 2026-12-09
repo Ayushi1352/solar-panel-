@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import rawData from "@/data/templates.json";
 import type { SolvexaTemplateData } from "@/types/templates.types";
 import { Breadcrumb } from "@/components/common/Breadcrumb";
-import { SitemapSection } from "@/components/sections/SitemapSection";
+import { Sitemap } from "@/components/sections/Sitemap";
 
 const templateData: SolvexaTemplateData = rawData;
 
-export const metadata: Metadata = { ...templateData.common.breadcrumbs.sitemap?.seo };
+export const metadata: Metadata = { ...templateData.common.sitemapBreadcrumb?.seo };
 
 export default function SitemapPage() {
   const sectionData = templateData.categories.SolarMaintenance?.sections;
@@ -15,8 +15,8 @@ export default function SitemapPage() {
 
   return (
     <main className="flex-1">
-      <Breadcrumb data={commonData.breadcrumbs.sitemap} globalUI={commonData.globalUI} />
-      <SitemapSection data={sectionData.Sitemap?.variants?.SolarSitemap1} />
+      <Breadcrumb data={commonData.sitemapBreadcrumb} globalUI={commonData.globalUI} />
+      <Sitemap data={sectionData.Sitemap?.variants?.SolarSitemap1} />
     </main>
   );
 }

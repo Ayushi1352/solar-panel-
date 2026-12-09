@@ -7,7 +7,7 @@ import { InspectionIncludes } from "@/components/sections/InspectionIncludes";
 
 const templateData: SolvexaTemplateData = rawData;
 
-export const metadata: Metadata = { ...templateData.common.breadcrumbs["book-inspection"]?.seo };
+export const metadata: Metadata = { ...templateData.common.bookInspectionBreadcrumb?.seo };
 
 export default function BookInspectionPage() {
   const sectionData = templateData.categories.SolarMaintenance?.sections;
@@ -16,7 +16,7 @@ export default function BookInspectionPage() {
 
   return (
     <main className="flex-1">
-      <Breadcrumb data={commonData.breadcrumbs["book-inspection"]} globalUI={commonData.globalUI} />
+      <Breadcrumb data={commonData.bookInspectionBreadcrumb} globalUI={commonData.globalUI} />
       <BookingForm data={sectionData.Booking?.variants?.SolarBooking1} />
       <InspectionIncludes data={sectionData.InspectionIncludes?.variants?.SolarInspectionIncludes1} />
     </main>

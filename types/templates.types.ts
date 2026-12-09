@@ -1,3 +1,5 @@
+import type { CSSProperties } from "react";
+
 /* ---------- Shared building blocks ---------- */
 
 export interface ThemeFonts {
@@ -8,6 +10,11 @@ export interface ThemeFonts {
 export interface ThemeData {
   fonts: ThemeFonts;
 }
+
+export type ThemeFontVariables = CSSProperties & {
+  "--font-primary": string;
+  "--font-display": string;
+};
 
 export interface SiteMetadataData {
   title: string;
@@ -98,22 +105,6 @@ export interface CompanyData {
 
 /* ---------- Common: header, footer, breadcrumb, 404 ---------- */
 
-export interface NavChild {
-  id: string;
-  label: string;
-  url: string;
-  icon?: string;
-}
-
-export interface NavLink {
-  id: string;
-  label: string;
-  url: string;
-  children?: NavChild[];
-  /** the mega menu's footer link ("View all services") */
-  allText?: string;
-}
-
 export interface TopBarItem {
   id: string;
   icon: string;
@@ -128,8 +119,7 @@ export interface HeaderData {
   mobileNavLabel: string;
   openMenuLabel: string;
   closeMenuLabel: string;
-  submenuLabel: string;
-  navLinks: NavLink[];
+  navLinks: LinkItem[];
   buttonText: string;
   buttonUrl: string;
   topBar: {
@@ -211,7 +201,7 @@ export interface HeroData {
   showLabel: string;
 }
 
-export interface AboutData extends HeadingData {
+export interface AboutUsData extends HeadingData {
   id: string;
   /** the large faded word beside the photos */
   watermark: string;
@@ -321,8 +311,6 @@ export interface ProjectItem {
   location: string;
   category: string;
   categoryLabel: string;
-  capacity: string;
-  result: string;
   image: string;
   imageAlt: string;
   url: string;
@@ -338,7 +326,7 @@ export interface ProjectsData extends HeadingData {
   items: ProjectItem[];
 }
 
-export interface WhyData extends HeadingData {
+export interface WhyChooseUsData extends HeadingData {
   image: string;
   imageAlt: string;
   badge: {
@@ -381,7 +369,6 @@ export interface BlogItem {
   category: string;
   date: string;
   readTime: string;
-  author: string;
   url: string;
 }
 
@@ -444,34 +431,22 @@ export interface TeamData extends HeadingData {
 
 /* ---------- Services page, service pages ---------- */
 
-export interface ComparisonData extends HeadingData {
-  featureLabel: string;
-  diyTitle: string;
-  proTitle: string;
-  rows: { id: string; label: string; diy: string; pro: string }[];
-}
-
-export interface ServiceDetailItem {
-  overview: {
-    label: string;
-    title: string;
-    titleHighlight: string;
-    text: string;
-    image: string;
-    imageAlt: string;
-    points: string[];
-    highlights: StatItem[];
-    buttonText: string;
-    buttonUrl: string;
-  };
-  faq: FaqData;
-  relatedIds: string[];
+export interface ServiceOverviewData {
+  label: string;
+  title: string;
+  titleHighlight: string;
+  text: string;
+  points: string[];
+  highlights: StatItem[];
+  buttonText: string;
+  buttonUrl: string;
 }
 
 export interface ServiceDetailsData {
   related: HeadingData;
   detailsText: string;
-  items: Record<string, ServiceDetailItem>;
+  overview: ServiceOverviewData;
+  relatedIds: string[];
 }
 
 export interface CleaningMethodsData extends HeadingData {
@@ -479,11 +454,6 @@ export interface CleaningMethodsData extends HeadingData {
   items: { id: string; icon: string; title: string; text: string; water: string; time: string; bestFor: string; tag?: string }[];
   waterLabel: string;
   timeLabel: string;
-}
-
-export interface VisitCalendarData extends HeadingData {
-  legend: { id: string; label: string }[];
-  months: { id: string; label: string; visit?: string; tasks: string[] }[];
 }
 
 /* ---------- How it works, plans, industries ---------- */
@@ -497,12 +467,6 @@ export interface VisitStepsData extends HeadingData {
 export interface PromisesData extends HeadingData {
   items: IconCardItem[];
   note: string;
-}
-
-export interface PlanComparisonData extends HeadingData {
-  featureLabel: string;
-  plans: string[];
-  rows: { id: string; feature: string; values: (string | boolean)[] }[];
 }
 
 export interface IndustryItem {
@@ -552,20 +516,6 @@ export interface ProjectDetailData {
 
 export interface ReviewsData extends HeadingData {
   items: TestimonialItem[];
-}
-
-export interface VideoData extends HeadingData {
-  image: string;
-  imageAlt: string;
-  video: {
-    url: string;
-    title: string;
-    playLabel: string;
-    closeLabel: string;
-  };
-  quote: string;
-  name: string;
-  role: string;
 }
 
 /* ---------- Blog ---------- */
@@ -719,13 +669,13 @@ export interface Variants<T> {
 export interface SolvexaSections {
   Header?: Variants<HeaderData>;
   Hero?: Variants<HeroData>;
-  About?: Variants<AboutData>;
+  AboutUs?: Variants<AboutUsData>;
   Services?: Variants<ServicesData>;
   BeforeAfter?: Variants<BeforeAfterData>;
   Process?: Variants<ProcessData>;
   Plans?: Variants<PlansData>;
   Projects?: Variants<ProjectsData>;
-  Why?: Variants<WhyData>;
+  WhyChooseUs?: Variants<WhyChooseUsData>;
   Testimonials?: Variants<TestimonialsData>;
   Faq?: Variants<FaqData>;
   Blogs?: Variants<BlogsData>;
@@ -735,18 +685,14 @@ export interface SolvexaSections {
   Timeline?: Variants<TimelineData>;
   Certifications?: Variants<CertificationsData>;
   Team?: Variants<TeamData>;
-  Comparison?: Variants<ComparisonData>;
   ServiceDetails?: Variants<ServiceDetailsData>;
   CleaningMethods?: Variants<CleaningMethodsData>;
-  VisitCalendar?: Variants<VisitCalendarData>;
   VisitSteps?: Variants<VisitStepsData>;
   Promises?: Variants<PromisesData>;
-  PlanComparison?: Variants<PlanComparisonData>;
   Gallery?: Variants<GalleryData>;
   Industries?: Variants<IndustriesData>;
   ProjectDetail?: Variants<ProjectDetailData>;
   Reviews?: Variants<ReviewsData>;
-  Video?: Variants<VideoData>;
   BlogGrid?: Variants<BlogGridData>;
   Newsletter?: Variants<NewsletterData>;
   BlogDetail?: Variants<BlogDetailData>;
@@ -756,6 +702,7 @@ export interface SolvexaSections {
   Booking?: Variants<BookingData>;
   Legal?: Variants<LegalData>;
   Sitemap?: Variants<SitemapData>;
+  NotFound?: Variants<NotFoundData>;
 }
 
 export interface TemplateComponent {
@@ -769,15 +716,31 @@ export interface SolvexaTemplateData {
     metadata: SiteMetadataData;
     globalUI: GlobalUIData;
     company: CompanyData;
-    breadcrumbs: Record<string, BreadcrumbData>;
+    aboutBreadcrumb: BreadcrumbData;
+    servicesBreadcrumb: BreadcrumbData;
+    serviceDetailBreadcrumb: BreadcrumbData;
+    howItWorksBreadcrumb: BreadcrumbData;
+    galleryBreadcrumb: BreadcrumbData;
+    industriesBreadcrumb: BreadcrumbData;
+    projectsBreadcrumb: BreadcrumbData;
+    projectDetailBreadcrumb: BreadcrumbData;
+    teamBreadcrumb: BreadcrumbData;
+    testimonialsBreadcrumb: BreadcrumbData;
+    faqBreadcrumb: BreadcrumbData;
+    blogBreadcrumb: BreadcrumbData;
+    blogDetailBreadcrumb: BreadcrumbData;
+    contactBreadcrumb: BreadcrumbData;
+    bookInspectionBreadcrumb: BreadcrumbData;
+    privacyPolicyBreadcrumb: BreadcrumbData;
+    termsAndConditionsBreadcrumb: BreadcrumbData;
+    sitemapBreadcrumb: BreadcrumbData;
     Footer: FooterData;
-    NotFound: NotFoundData;
   };
   categories: {
     SolarMaintenance: {
       sections: SolvexaSections;
       templateComponents: {
-        shared: TemplateComponent[];
+        shared: { Header: string; Footer: string };
         pages: Record<string, { components: TemplateComponent[] }>;
       };
     };

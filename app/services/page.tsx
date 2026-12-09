@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import rawData from "@/data/templates.json";
 import type { SolvexaTemplateData } from "@/types/templates.types";
 import { Breadcrumb } from "@/components/common/Breadcrumb";
-import { ServicesSection } from "@/components/sections/ServicesSection";
-import { CtaSection } from "@/components/sections/CtaSection";
+import { Services } from "@/components/sections/Services";
+import { Cta } from "@/components/sections/Cta";
 
 const templateData: SolvexaTemplateData = rawData;
 
-export const metadata: Metadata = { ...templateData.common.breadcrumbs.services?.seo };
+export const metadata: Metadata = { ...templateData.common.servicesBreadcrumb?.seo };
 
 export default function ServicesPage() {
   const sectionData = templateData.categories.SolarMaintenance?.sections;
@@ -16,9 +16,9 @@ export default function ServicesPage() {
 
   return (
     <main className="flex-1">
-      <Breadcrumb data={commonData.breadcrumbs.services} globalUI={commonData.globalUI} />
-      <ServicesSection data={sectionData.Services?.variants?.SolarServices2} />
-      <CtaSection data={sectionData.Cta?.variants?.SolarCta1} />
+      <Breadcrumb data={commonData.servicesBreadcrumb} globalUI={commonData.globalUI} />
+      <Services data={sectionData.Services?.variants?.SolarServices2} />
+      <Cta data={sectionData.Cta?.variants?.SolarCta1} />
     </main>
   );
 }

@@ -2,13 +2,13 @@ import type { Metadata } from "next";
 import rawData from "@/data/templates.json";
 import type { SolvexaTemplateData } from "@/types/templates.types";
 import { Breadcrumb } from "@/components/common/Breadcrumb";
-import { ProcessSection } from "@/components/sections/ProcessSection";
+import { Process } from "@/components/sections/Process";
 import { VisitSteps } from "@/components/sections/VisitSteps";
-import { PromisesSection } from "@/components/sections/PromisesSection";
+import { Promises } from "@/components/sections/Promises";
 
 const templateData: SolvexaTemplateData = rawData;
 
-export const metadata: Metadata = { ...templateData.common.breadcrumbs["how-it-works"]?.seo };
+export const metadata: Metadata = { ...templateData.common.howItWorksBreadcrumb?.seo };
 
 export default function HowItWorksPage() {
   const sectionData = templateData.categories.SolarMaintenance?.sections;
@@ -17,9 +17,9 @@ export default function HowItWorksPage() {
 
   return (
     <main className="flex-1">
-      <Breadcrumb data={commonData.breadcrumbs["how-it-works"]} globalUI={commonData.globalUI} />
-      <ProcessSection data={sectionData.Process?.variants?.SolarProcess2} tone="tint" />
-      <PromisesSection data={sectionData.Promises?.variants?.SolarPromises1} />
+      <Breadcrumb data={commonData.howItWorksBreadcrumb} globalUI={commonData.globalUI} />
+      <Process data={sectionData.Process?.variants?.SolarProcess2} tone="tint" />
+      <Promises data={sectionData.Promises?.variants?.SolarPromises1} />
       <VisitSteps data={sectionData.VisitSteps?.variants?.SolarVisitSteps1} />
     </main>
   );

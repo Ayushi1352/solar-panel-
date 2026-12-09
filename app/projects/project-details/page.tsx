@@ -3,12 +3,12 @@ import rawData from "@/data/templates.json";
 import type { SolvexaTemplateData } from "@/types/templates.types";
 import { Breadcrumb } from "@/components/common/Breadcrumb";
 import { ProjectDetail } from "@/components/sections/ProjectDetail";
-import { ProjectsSection } from "@/components/sections/ProjectsSection";
+import { Projects } from "@/components/sections/Projects";
 
 const templateData: SolvexaTemplateData = rawData;
 
 // One common detail page for every project: all project links point here.
-export const metadata: Metadata = { ...templateData.common.breadcrumbs["project-details"]?.seo };
+export const metadata: Metadata = { ...templateData.common.projectDetailBreadcrumb?.seo };
 
 export default function ProjectDetailsPage() {
   const sectionData = templateData.categories.SolarMaintenance?.sections;
@@ -21,9 +21,9 @@ export default function ProjectDetailsPage() {
 
   return (
     <main className="flex-1">
-      <Breadcrumb data={commonData.breadcrumbs["project-details"]} globalUI={commonData.globalUI} />
+      <Breadcrumb data={commonData.projectDetailBreadcrumb} globalUI={commonData.globalUI} />
       <ProjectDetail data={sectionData.ProjectDetail?.variants?.SolarProjectDetail1} />
-      <ProjectsSection data={related && others && { ...related, items: others }} tone="tint" />
+      <Projects data={related && others && { ...related, items: others }} tone="tint" />
     </main>
   );
 }

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { ServiceDetailItem, ServiceItem } from "@/types/templates.types";
+import type { ServiceItem, ServiceOverviewData } from "@/types/templates.types";
 import { Icon } from "@/components/ui/Icon";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { buttonArrow, buttonClass, buttonSize } from "@/components/ui/buttonStyles";
@@ -12,7 +12,7 @@ import { container, sectionSpace } from "@/components/ui/layout";
  * on a navy tile over its top left corner, and under the photo a strip of three figures in a white card that overlaps
  * its foot. Phones and tablets: the photo with its figures first, then the words.
  */
-export const ServiceOverview = ({ data, service }: { data?: ServiceDetailItem["overview"]; service?: ServiceItem }) => {
+export const ServiceOverview = ({ data, service }: { data?: ServiceOverviewData; service?: ServiceItem }) => {
   if (!data || !service) return null;
 
   return (

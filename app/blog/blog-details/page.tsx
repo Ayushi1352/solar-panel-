@@ -3,12 +3,12 @@ import rawData from "@/data/templates.json";
 import type { SolvexaTemplateData } from "@/types/templates.types";
 import { Breadcrumb } from "@/components/common/Breadcrumb";
 import { BlogDetail } from "@/components/sections/BlogDetail";
-import { BlogsSection } from "@/components/sections/BlogsSection";
+import { Blogs } from "@/components/sections/Blogs";
 
 const templateData: SolvexaTemplateData = rawData;
 
 // One common detail page for every post: all blog links point here.
-export const metadata: Metadata = { ...templateData.common.breadcrumbs["blog-details"]?.seo };
+export const metadata: Metadata = { ...templateData.common.blogDetailBreadcrumb?.seo };
 
 export default function BlogDetailsPage() {
   const sectionData = templateData.categories.SolarMaintenance?.sections;
@@ -17,9 +17,9 @@ export default function BlogDetailsPage() {
 
   return (
     <main className="flex-1">
-      <Breadcrumb data={commonData.breadcrumbs["blog-details"]} globalUI={commonData.globalUI} />
+      <Breadcrumb data={commonData.blogDetailBreadcrumb} globalUI={commonData.globalUI} />
       <BlogDetail data={sectionData.BlogDetail?.variants?.SolarBlogDetail1} />
-      <BlogsSection data={sectionData.Blogs?.variants?.SolarBlogs2} tone="tint" />
+      <Blogs data={sectionData.Blogs?.variants?.SolarBlogs2} tone="tint" />
     </main>
   );
 }

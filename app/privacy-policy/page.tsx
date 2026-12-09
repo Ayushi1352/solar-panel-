@@ -6,7 +6,7 @@ import { LegalContent } from "@/components/sections/LegalContent";
 
 const templateData: SolvexaTemplateData = rawData;
 
-export const metadata: Metadata = { ...templateData.common.breadcrumbs["privacy-policy"]?.seo };
+export const metadata: Metadata = { ...templateData.common.privacyPolicyBreadcrumb?.seo };
 
 export default function PrivacyPolicyPage() {
   const sectionData = templateData.categories.SolarMaintenance?.sections;
@@ -15,7 +15,7 @@ export default function PrivacyPolicyPage() {
 
   return (
     <main className="flex-1">
-      <Breadcrumb data={commonData.breadcrumbs["privacy-policy"]} globalUI={commonData.globalUI} />
+      <Breadcrumb data={commonData.privacyPolicyBreadcrumb} globalUI={commonData.globalUI} />
       <LegalContent data={sectionData.Legal?.variants?.SolarLegal1} />
     </main>
   );

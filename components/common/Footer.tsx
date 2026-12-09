@@ -90,14 +90,17 @@ export const Footer = ({ data, company, links }: { data: FooterData; company: Co
           </div>
         </div>
 
-        <div className="flex flex-col gap-3 border-t border-[var(--color-ink-line)] py-6 font-sans text-[0.85rem] sm:flex-row sm:items-center sm:justify-between lg:border-t-[0.0625rem] lg:py-[2.8rem] lg:text-[1.15rem]">
+        <div className="flex flex-col gap-3 border-t border-[var(--color-ink-line)] py-6 font-sans text-[0.85rem] sm:items-center sm:text-center lg:flex-row lg:justify-between lg:border-t-[0.0625rem] lg:py-[2.8rem] lg:text-left lg:text-[1.15rem]">
           <p>
-            {data.copyrightText} {data.poweredBy.text}{" "}
-            <a href={data.poweredBy.url} {...external(data.poweredBy.url)} className="font-semibold text-[var(--color-chalk)] transition-colors hover:text-[var(--color-brand)]">
-              {data.poweredBy.label}
-            </a>
+            {data.copyrightText}{" "}
+            <span className="whitespace-nowrap">
+              {data.poweredBy.text}{" "}
+              <a href={data.poweredBy.url} {...external(data.poweredBy.url)} className="font-semibold text-[var(--color-chalk)] transition-colors hover:text-[var(--color-brand)]">
+                {data.poweredBy.label}
+              </a>
+            </span>
           </p>
-          <ul className="flex flex-wrap gap-x-5 gap-y-2 lg:gap-x-[2.8rem]">
+          <ul className="flex flex-wrap gap-x-5 gap-y-2 sm:justify-center lg:gap-x-[2.8rem]">
             {data.bottomLinks.map((link) => (
               <li key={link.id}>
                 <Link href={link.url} className="transition-colors hover:text-[var(--color-brand)]">
