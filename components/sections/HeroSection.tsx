@@ -49,7 +49,7 @@ export const HeroSection = ({ data }: { data?: HeroData }) => {
       ))}
       <span
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-[var(--color-shade-mid)] lg:bg-[linear-gradient(90deg,var(--color-shade)_0%,var(--color-shade-mid)_40%,var(--color-shade-clear)_75%)]"
+        className="absolute inset-0 -z-10 bg-[var(--color-shade-mid)] lg:bg-[linear-gradient(90deg,var(--color-shade-mid)_0%,var(--color-shade-soft)_45%,var(--color-shade-clear)_75%)]"
       />
 
       <div className={`${container} flex min-h-[34rem] flex-col justify-end pb-8 pt-32 sm:min-h-[38rem] lg:min-h-[64rem] lg:pb-[4rem] lg:pt-[18rem]`}>

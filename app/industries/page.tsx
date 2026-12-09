@@ -19,8 +19,8 @@ export default function IndustriesPage() {
     <main className="flex-1">
       <Breadcrumb data={commonData.breadcrumbs.industries} globalUI={commonData.globalUI} />
       <IndustriesSection data={sectionData.Industries?.variants?.SolarIndustries1} />
-      <ProjectsSection data={sectionData.Projects?.variants?.SolarProjects1} tone="tint" />
-      <CtaSection data={sectionData.Cta?.variants?.SolarCta1} />
+      <ProjectsSection data={sectionData.Projects?.variants?.SolarProjects1} />
+      <CtaSection data={sectionData.Cta?.variants?.SolarCta1} tone="tint" />
     </main>
   );
 }

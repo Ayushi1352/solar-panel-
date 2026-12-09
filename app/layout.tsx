@@ -4,7 +4,7 @@ import rawData from "@/data/templates.json";
 import type { LinkItem, SolvexaTemplateData } from "@/types/templates.types";
 import { Header } from "@/components/common/Header";
 import { Footer } from "@/components/common/Footer";
-import { ScrollReveal } from "@/components/ui/ScrollReveal";
+import { PageFrame } from "@/components/ui/PageFrame";
 import "./globals.css";
 
 // Poppins sets everything: the titles in its semibold and bold weights, the text in regular and medium.
@@ -52,8 +52,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         */}
         <div className="relative mx-auto flex min-h-screen w-full max-w-[124rem] flex-col overflow-x-clip bg-[var(--color-bg-main)] [--section-gap:3.5rem] lg:[--section-gap:5rem]">
           <Header data={headerData} company={commonData.company} />
-          {children}
-          <ScrollReveal />
+          <PageFrame>{children}</PageFrame>
           <Footer data={commonData.Footer} company={commonData.company} links={footerLinks} />
         </div>
       </body>

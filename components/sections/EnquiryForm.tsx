@@ -9,9 +9,9 @@ import { fieldClass, fieldLabel } from "@/components/ui/formStyles";
 import { useDummySubmit } from "@/components/ui/useDummySubmit";
 
 /**
- * The contact form: name and e-mail side by side, phone and service side by side (one column on phones), the message,
- * and the amber "Send message" pill. It is a dummy: it shows a sending state, clears itself and shows the thank-you
- * card above the fields, which closes itself after a few seconds.
+ * The contact form: name and e-mail side by side, phone and service side by side (one column on phones), a three-line
+ * message, and the amber "Send message" pill. It is a dummy: it shows a sending state, clears itself and shows the
+ * thank-you card above the fields, which closes itself after a few seconds.
  */
 export const EnquiryForm = ({ data }: { data?: EnquiryFormData }) => {
   const id = useId();
@@ -33,7 +33,7 @@ export const EnquiryForm = ({ data }: { data?: EnquiryFormData }) => {
           className="mb-5 lg:mb-[2.4rem]"
         />
       )}
-      <form key={form.round} onSubmit={form.onSubmit} onInput={form.onInput} className="grid gap-4 sm:grid-cols-2 lg:gap-[2rem]">
+      <form key={form.round} onSubmit={form.onSubmit} onInput={form.onInput} className="grid gap-4 sm:grid-cols-2 lg:gap-x-[2rem] lg:gap-y-[1.6rem]">
         <div className="min-w-0">
           <label htmlFor={`${id}-name`} className={fieldLabel}>
             {f.name.label}
@@ -72,7 +72,7 @@ export const EnquiryForm = ({ data }: { data?: EnquiryFormData }) => {
           <label htmlFor={`${id}-message`} className={fieldLabel}>
             {f.message.label}
           </label>
-          <textarea id={`${id}-message`} name="message" rows={5} required placeholder={f.message.placeholder} className={`${fieldClass} resize-y`} />
+          <textarea id={`${id}-message`} name="message" rows={3} required placeholder={f.message.placeholder} className={`${fieldClass} resize-y`} />
         </div>
         <div className="sm:col-span-2">
           <button type="submit" disabled={form.sending} className={`${buttonClass} ${buttonSize} w-full rounded-sm sm:w-auto`}>

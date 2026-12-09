@@ -6,10 +6,9 @@ import { container } from "@/components/ui/layout";
 import { external } from "@/components/ui/links";
 
 /**
- * Navy, on every page. It opens with the emergency band: an amber card with a red pulsing phone icon, the label and the
- * title, and a navy "Call" button on the right (stacked on phones). Under it four columns from 1024px up: the logo, the
- * text and round social links; two link lists (picked by id from the header's links, passed in by the layout); and
- * the contact lines with their icons. Tablets show two columns, phones one. A thin line, then the copyright and the
+ * Navy, on every page. Four columns from 1024px up: the logo, the text and round social links; two link lists (picked
+ * by id from the header's links, passed in by the layout); and the contact lines with their icons. Tablets show two
+ * columns, phones one. A thin line, then the copyright and the
  * small links at the foot. A faint panel grid fades in behind the top right corner.
  */
 export const Footer = ({ data, company, links }: { data: FooterData; company: CompanyData; links: LinkItem[] }) => {
@@ -19,7 +18,7 @@ export const Footer = ({ data, company, links }: { data: FooterData; company: Co
 
   return (
     <footer className="relative isolate overflow-hidden bg-[var(--color-ink)] text-[var(--color-chalk-70)]">
-      <div className={`${container} pt-14 lg:pt-[4rem]`}>
+      <div className={`${container} pt-6 lg:pt-[1.5rem]`}>
         <div className="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_0.8fr_1fr_1.2fr] lg:gap-[6rem] lg:py-[4rem]">
           <div className="min-w-0">
             <Link href="/" aria-label={company.logoAlt} className="inline-block">
@@ -92,7 +91,12 @@ export const Footer = ({ data, company, links }: { data: FooterData; company: Co
         </div>
 
         <div className="flex flex-col gap-3 border-t border-[var(--color-ink-line)] py-6 font-sans text-[0.85rem] sm:flex-row sm:items-center sm:justify-between lg:border-t-[0.0625rem] lg:py-[2.8rem] lg:text-[1.15rem]">
-          <p>{data.copyrightText}</p>
+          <p>
+            {data.copyrightText} {data.poweredBy.text}{" "}
+            <a href={data.poweredBy.url} {...external(data.poweredBy.url)} className="font-semibold text-[var(--color-chalk)] transition-colors hover:text-[var(--color-brand)]">
+              {data.poweredBy.label}
+            </a>
+          </p>
           <ul className="flex flex-wrap gap-x-5 gap-y-2 lg:gap-x-[2.8rem]">
             {data.bottomLinks.map((link) => (
               <li key={link.id}>

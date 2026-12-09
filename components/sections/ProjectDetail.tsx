@@ -1,15 +1,15 @@
 import Image from "next/image";
 import type { ProjectDetailData } from "@/types/templates.types";
 import { Icon } from "@/components/ui/Icon";
-import { SectionLabel } from "@/components/ui/SectionHeading";
+import { SectionLabel, introSize, titleSize } from "@/components/ui/SectionHeading";
 import { container, sectionSpace } from "@/components/ui/layout";
 
 /**
  * A case study, on the light page.
  * The wide project photo first, then from 1024px up two columns: on the left the label, the title, the text, the three
- * blocks (challenge, what we did, result) as white cards with an amber icon, the before / after table and the client's
- * words in a navy quote card; on the right a sticky navy info card (client, location, system size, service, duration,
- * each with its icon). The gallery closes the page: three photos in a row (one column on phones).
+ * blocks (problem, what we did, outcome) as three white cards of the same height, each with a thin border and a blue
+ * icon, the project timeline (each step's time, title and line of text beside a blue icon on a thin line) and the client's words in a navy quote card; on the right a sticky navy info card
+ * (client, location, system size, service, duration, each with its icon).
  * Phones and tablets: the photo, the info card, then the rest in order.
  */
 export const ProjectDetail = ({ data }: { data?: ProjectDetailData }) => {
@@ -45,13 +45,13 @@ export const ProjectDetail = ({ data }: { data?: ProjectDetailData }) => {
           <div className="min-w-0">
             <div data-reveal>
               <SectionLabel label={data.label} />
-              <h2 className="mt-4 font-display text-[length:clamp(1.5rem,6vw,2.1rem)] font-semibold leading-[1.18] tracking-[-0.03em] text-[var(--color-ink)] lg:mt-[2rem] lg:text-[2.6rem] lg:leading-[1.25]">{data.title}</h2>
-              <p className="mt-4 whitespace-pre-line font-sans text-[0.98rem] leading-[1.8] text-[var(--color-text-soft)] lg:mt-[2rem] lg:text-[1.4rem] lg:leading-[2.4rem]">{data.text}</p>
+              <h2 className={`mt-3 font-display font-semibold tracking-[-0.01em] text-[var(--color-ink)] lg:mt-[1.4rem] ${titleSize}`}>{data.title}</h2>
+              <p className={`mt-3 whitespace-pre-line font-sans text-[var(--color-text-soft)] lg:mt-[1.4rem] ${introSize}`}>{data.text}</p>
             </div>
 
-            <ul className="mt-8 grid gap-4 md:grid-cols-3 lg:mt-[4rem] lg:gap-[2rem]">
+            <ul className="mt-8 grid items-stretch gap-4 md:grid-cols-3 lg:mt-[4rem] lg:gap-[2rem]">
               {data.blocks.map((block) => (
-                <li key={block.id} data-reveal className="rounded-sm bg-[var(--color-bg-card)] p-5 lg:p-[3rem]">
+                <li key={block.id} data-reveal className="flex h-full flex-col rounded-sm border border-[var(--color-border-strong)] bg-[var(--color-bg-card)] p-5 shadow-[0_1rem_3rem_var(--color-shadow-soft)] lg:border-[0.0625rem] lg:p-[3rem]">
                   <span className="grid size-11 place-items-center rounded-sm bg-[var(--color-brand)] text-[var(--color-white)] lg:size-[4.8rem]">
                     <Icon name={block.icon} className="size-5 lg:size-[2.4rem]" />
                   </span>
@@ -61,34 +61,26 @@ export const ProjectDetail = ({ data }: { data?: ProjectDetailData }) => {
               ))}
             </ul>
 
-            <div data-reveal className="relative mt-8 overflow-x-auto rounded-sm bg-[var(--color-bg-card)] lg:mt-[4rem]">
-              <p className="px-5 pt-5 font-display text-[1.1rem] font-semibold text-[var(--color-ink)] lg:px-[3.2rem] lg:pt-[3rem] lg:text-[1.8rem]">{data.results.title}</p>
-              <table className="mt-3 w-full min-w-[30rem] border-collapse text-left lg:mt-[1.6rem] lg:min-w-0">
-                <thead>
-                  <tr className="font-sans text-[0.72rem] font-semibold uppercase tracking-[0.12em] text-[var(--color-text-muted)] lg:text-[1.02rem]">
-                    <th scope="col" className="px-5 py-2 lg:px-[3.2rem] lg:py-[1.2rem]">
-                      <span className="sr-only">{data.results.title}</span>
-                    </th>
-                    <th scope="col" className="px-3 py-2 lg:px-[2rem] lg:py-[1.2rem]">{data.results.beforeLabel}</th>
-                    <th scope="col" className="px-3 py-2 lg:px-[2rem] lg:py-[1.2rem]">{data.results.afterLabel}</th>
-                    <th scope="col" className="px-5 py-2 lg:px-[3.2rem] lg:py-[1.2rem]">
-                      <span className="sr-only">+/−</span>
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {data.results.items.map((row) => (
-                    <tr key={row.id} className="border-t border-[var(--color-border)] font-sans text-[0.88rem] lg:border-t-[0.0625rem] lg:text-[1.25rem]">
-                      <th scope="row" className="px-5 py-3.5 font-medium text-[var(--color-text)] lg:px-[3.2rem] lg:py-[2rem]">{row.label}</th>
-                      <td className="px-3 py-3.5 text-[var(--color-text-muted)] lg:px-[2rem] lg:py-[2rem]">{row.before}</td>
-                      <td className="px-3 py-3.5 font-semibold text-[var(--color-ink)] lg:px-[2rem] lg:py-[2rem]">{row.after}</td>
-                      <td className="px-5 py-3.5 text-right lg:px-[3.2rem] lg:py-[2rem]">
-                        <span className="rounded-sm bg-[var(--color-leaf-soft)] px-2.5 py-0.5 text-[0.78rem] font-bold text-[var(--color-leaf)] lg:px-[1rem] lg:py-[0.3rem] lg:text-[1.1rem]">{row.change}</span>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+            <div data-reveal className="mt-8 rounded-sm border border-[var(--color-border-strong)] bg-[var(--color-bg-card)] p-5 shadow-[0_1rem_3rem_var(--color-shadow-soft)] lg:mt-[4rem] lg:border-[0.0625rem] lg:p-[3.2rem]">
+              <p className="font-display text-[1.1rem] font-semibold text-[var(--color-ink)] lg:text-[1.8rem]">{data.timeline.title}</p>
+              <ol className="mt-5 lg:mt-[2.8rem]">
+                {data.timeline.items.map((step, index) => {
+                  const last = index === data.timeline.items.length - 1;
+                  return (
+                    <li key={step.id} className="relative flex gap-4 pb-6 last:pb-0 lg:gap-[2.4rem] lg:pb-[3.2rem]">
+                      {!last && <span aria-hidden="true" className="absolute left-5 top-10 h-[calc(100%-2.5rem)] w-[2px] bg-[var(--color-border)] lg:left-[2.4rem] lg:top-[4.8rem] lg:h-[calc(100%-4.8rem)] lg:w-[0.2rem]" />}
+                      <span className="relative grid size-10 shrink-0 place-items-center rounded-full bg-[var(--color-brand)] text-[var(--color-white)] lg:size-[4.8rem]">
+                        <Icon name={step.icon} className="size-5 lg:size-[2.2rem]" />
+                      </span>
+                      <span className="min-w-0 pt-1 lg:pt-[0.4rem]">
+                        <span className="block font-sans text-[0.72rem] font-semibold uppercase tracking-[0.12em] text-[var(--color-brand-deep)] lg:text-[1rem]">{step.when}</span>
+                        <span className="mt-1 block font-display text-[1rem] font-semibold text-[var(--color-ink)] lg:mt-[0.6rem] lg:text-[1.5rem]">{step.title}</span>
+                        <span className="mt-1 block font-sans text-[0.9rem] leading-[1.65] text-[var(--color-text-soft)] lg:mt-[0.6rem] lg:text-[1.2rem] lg:leading-[2rem]">{step.text}</span>
+                      </span>
+                    </li>
+                  );
+                })}
+              </ol>
             </div>
 
             <figure data-reveal className="relative mt-8 overflow-hidden rounded-sm bg-[var(--color-ink)] p-6 sm:p-8 lg:mt-[4rem] lg:p-[3.2rem]">
@@ -101,17 +93,6 @@ export const ProjectDetail = ({ data }: { data?: ProjectDetailData }) => {
             </figure>
           </div>
         </div>
-
-        <h2 data-reveal className="mt-14 font-display text-[1.4rem] font-semibold text-[var(--color-ink)] lg:mt-[4rem] lg:text-[2.6rem]">
-          {data.galleryTitle}
-        </h2>
-        <ul className="mt-5 grid gap-4 sm:grid-cols-3 lg:mt-[3rem] lg:gap-[2.4rem]">
-          {data.gallery.map((photo, index) => (
-            <li key={photo.id} data-reveal data-reveal-delay={index * 100} className="relative aspect-[4/3] overflow-hidden rounded-sm">
-              <Image src={photo.image} alt={photo.imageAlt} fill sizes="(min-width: 640px) 33vw, 100vw" className="object-cover transition-transform duration-700 hover:scale-105" />
-            </li>
-          ))}
-        </ul>
       </div>
     </section>
   );

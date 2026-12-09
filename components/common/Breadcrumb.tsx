@@ -5,34 +5,38 @@ import { Icon } from "@/components/ui/Icon";
 import { container } from "@/components/ui/layout";
 
 /**
- * The banner at the top of every inner page: a compact dark blue band with the solar panels photo showing through on
- * the right. The path ("Home › Services › Solar Panel Cleaning") in small text, the page title and a line of text,
- * all on the left, and a blue line along its foot. Kept short so the page's content starts soon after it.
+ * The banner at the top of every inner page: the solar panels photo across the full width under a navy shade that is
+ * dark on the left and clears to the right. On the left only the page title in large white letters and, under it, the
+ * path ("Home → About Us") on a pill with a faint outline, the current page in light blue.
  */
 export const Breadcrumb = ({ data, globalUI }: { data?: BreadcrumbData; globalUI: GlobalUIData }) => {
   if (!data) return null;
 
   return (
-    <section className="relative isolate overflow-hidden border-b-4 border-[var(--color-brand)] bg-[var(--color-ink)] lg:border-b-[0.4rem]">
-      <div className="absolute inset-0 -z-20 opacity-35 lg:left-[35%] lg:opacity-100">
-        <Image src={globalUI.breadcrumbImage} alt={globalUI.breadcrumbImageAlt} fill priority sizes="(min-width: 1024px) 65vw, 100vw" className="object-cover" />
-      </div>
+    <section className="relative isolate overflow-hidden bg-[var(--color-ink)]">
+      <Image src={globalUI.breadcrumbImage} alt={globalUI.breadcrumbImageAlt} fill priority sizes="100vw" className="-z-20 object-cover" />
       <span
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-[var(--color-shade-mid)] lg:bg-[linear-gradient(90deg,var(--color-ink)_35%,var(--color-shade-mid)_65%,var(--color-shade-soft)_100%)]"
+        className="absolute inset-0 -z-10 bg-[var(--color-shade-mid)] lg:bg-[linear-gradient(90deg,var(--color-shade)_0%,var(--color-shade-mid)_45%,var(--color-shade-soft)_100%)]"
       />
-      <div className={`${container} pb-12 pt-28 sm:pt-32 lg:pb-[5.6rem] lg:pt-[17rem]`}>
-        <nav data-reveal aria-label={globalUI.breadcrumbLabel}>
-          <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 font-sans text-[0.82rem] lg:gap-x-[0.8rem] lg:text-[1.1rem]">
+      <div className={`${container} flex min-h-[17rem] flex-col justify-end pb-12 pt-28 sm:min-h-[19rem] lg:min-h-[44rem] lg:pb-[7rem] lg:pt-[17rem]`}>
+        <h1
+          data-reveal
+          className="max-w-[40rem] break-words font-display text-[length:clamp(2rem,9vw,2.9rem)] font-semibold leading-[1.1] text-[var(--color-white)] md:text-[3.2rem] lg:max-w-[90rem] lg:text-[5.6rem]"
+        >
+          {data.title}
+        </h1>
+        <nav data-reveal aria-label={globalUI.breadcrumbLabel} className="mt-5 lg:mt-[2.8rem]">
+          <ol className="inline-flex max-w-full flex-wrap items-center gap-x-2 gap-y-1 rounded-2xl border border-[var(--color-chalk-30)] px-4 py-2 font-sans text-[0.8rem] font-medium sm:gap-x-3 sm:rounded-full sm:px-5 sm:py-2.5 sm:text-[0.9rem] lg:gap-x-[1.2rem] lg:px-[2.4rem] lg:py-[1.2rem] lg:text-[1.25rem]">
             {data.paths.map((path, index) => (
-              <li key={path.id} className="flex items-center gap-2 lg:gap-[0.8rem]">
-                {index > 0 && <Icon name={globalUI.breadcrumbSeparatorIcon} className="size-3 text-[var(--color-chalk-50)] lg:size-[1rem]" />}
+              <li key={path.id} className="flex items-center gap-2 sm:gap-3 lg:gap-[1.2rem]">
+                {index > 0 && <Icon name={globalUI.breadcrumbSeparatorIcon} className="size-3 text-[var(--color-chalk-70)] sm:size-3.5 lg:size-[1.3rem]" />}
                 {path.url ? (
-                  <Link href={path.url} className="text-[var(--color-chalk-70)] transition-colors hover:text-[var(--color-white)]">
+                  <Link href={path.url} className="text-[var(--color-white)] transition-colors hover:text-[var(--color-brand-light)]">
                     {path.label}
                   </Link>
                 ) : (
-                  <span aria-current="page" className="font-medium text-[var(--color-brand-light)]">
+                  <span aria-current="page" className="text-[var(--color-brand-light)]">
                     {path.label}
                   </span>
                 )}
@@ -40,15 +44,6 @@ export const Breadcrumb = ({ data, globalUI }: { data?: BreadcrumbData; globalUI
             ))}
           </ol>
         </nav>
-        <h1
-          data-reveal
-          className="mt-3 max-w-[40rem] break-words font-display text-[length:clamp(1.7rem,7vw,2.4rem)] font-semibold leading-[1.15] text-[var(--color-white)] lg:mt-[1.6rem] lg:max-w-[80rem] lg:text-[4.2rem] lg:leading-[1.2]"
-        >
-          {data.title}
-        </h1>
-        <p data-reveal className="mt-3 max-w-[36rem] font-sans text-[0.95rem] leading-[1.7] text-[var(--color-chalk-70)] lg:mt-[1.4rem] lg:max-w-[64rem] lg:text-[1.25rem] lg:leading-[2.05rem]">
-          {data.text}
-        </p>
       </div>
     </section>
   );

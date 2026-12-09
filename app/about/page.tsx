@@ -21,11 +21,11 @@ export default function AboutPage() {
   return (
     <main className="flex-1">
       <Breadcrumb data={commonData.breadcrumbs.about} globalUI={commonData.globalUI} />
-      <AboutSection data={sectionData.About?.variants?.SolarAbout2} />
+      <AboutSection data={sectionData.About?.variants?.SolarAbout1} showButton={false} />
       <ValuesSection data={sectionData.Values?.variants?.SolarValues1} />
       <TimelineSection data={sectionData.Timeline?.variants?.SolarTimeline1} />
       <CertificationsSection data={sectionData.Certifications?.variants?.SolarCertifications1} />
-      <TeamSection data={sectionData.Team?.variants?.SolarTeam1} limit={3} />
+      <TeamSection data={sectionData.Team?.variants?.SolarTeam1} limit={4} tone="tint" />
       <CtaSection data={sectionData.Cta?.variants?.SolarCta1} />
     </main>
   );

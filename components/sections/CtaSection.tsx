@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { CtaData } from "@/types/templates.types";
 import { Icon } from "@/components/ui/Icon";
-import { SectionLabel } from "@/components/ui/SectionHeading";
+import { SectionLabel, introSize, titleSize } from "@/components/ui/SectionHeading";
 import { buttonArrow, buttonClass, buttonSize, outlineButtonClass } from "@/components/ui/buttonStyles";
 import { container, sectionSpace } from "@/components/ui/layout";
 
@@ -27,10 +27,10 @@ export const CtaSection = ({ data, tone = "main" }: { data?: CtaData; tone?: "ma
           <div className="flex flex-col gap-10 lg:flex-row lg:items-center lg:justify-between lg:gap-[6rem]">
             <div className="min-w-0 lg:max-w-[86rem]">
               <SectionLabel label={data.label} light />
-              <h2 className="mt-4 break-words font-display text-[length:clamp(1.55rem,6.4vw,2.1rem)] font-semibold leading-[1.18] tracking-[-0.03em] text-[var(--color-chalk)] md:text-[2.3rem] lg:mt-[2rem] lg:text-[3rem] lg:leading-[1.25]">
+              <h2 className={`mt-3 break-words font-display font-semibold tracking-[-0.01em] text-[var(--color-chalk)] lg:mt-[1.4rem] ${titleSize}`}>
                 {data.title} <span className="text-[var(--color-brand)]">{data.titleHighlight}</span>
               </h2>
-              {data.text && <p className="mt-4 max-w-[38rem] font-sans text-[0.98rem] leading-[1.75] text-[var(--color-chalk-70)] lg:mt-[2rem] lg:max-w-[64rem] lg:text-[1.4rem] lg:leading-[2.35rem]">{data.text}</p>}
+              {data.text && <p className={`mt-3 max-w-[38rem] font-sans text-[var(--color-chalk-70)] lg:mt-[1.4rem] lg:max-w-[64rem] ${introSize}`}>{data.text}</p>}
               <div className="mt-8 flex flex-wrap gap-3 lg:mt-[4rem] lg:gap-[1.6rem]">
                 <Link href={data.primaryButton.url} className={`${buttonClass} ${buttonSize} rounded-sm max-[400px]:w-full`}>
                   {data.primaryButton.text}
@@ -44,14 +44,14 @@ export const CtaSection = ({ data, tone = "main" }: { data?: CtaData; tone?: "ma
 
             <a
               href={data.phone.url}
-              className="group flex w-full min-w-0 items-center gap-4 rounded-sm border border-[var(--color-chalk-12)] bg-[var(--color-glass)] p-4 transition-colors hover:border-[var(--color-brand)] sm:w-fit lg:shrink-0 lg:gap-[2rem] lg:border-[0.0625rem] lg:p-[2.8rem] lg:pr-[4rem]"
+              className="group flex w-full min-w-0 items-center gap-3 rounded-sm border border-[var(--color-chalk-12)] sm:gap-4 bg-[var(--color-glass)] p-4 transition-colors hover:border-[var(--color-brand)] sm:w-fit lg:shrink-0 lg:gap-[2rem] lg:border-[0.0625rem] lg:p-[2.8rem] lg:pr-[4rem]"
             >
-              <span className="relative grid size-14 shrink-0 place-items-center rounded-sm bg-[var(--color-brand)] text-[var(--color-white)] lg:size-[4.8rem]">
+              <span className="relative grid size-12 shrink-0 place-items-center rounded-sm bg-[var(--color-brand)] text-[var(--color-white)] sm:size-14 lg:size-[4.8rem]">
                 <Icon name={data.phone.icon} className="relative size-6 lg:size-[3rem]" />
               </span>
               <span className="min-w-0">
                 <span className="block font-sans text-[0.8rem] font-medium text-[var(--color-chalk-70)] lg:text-[1.2rem]">{data.phone.label}</span>
-                <span className="block break-words font-display text-[1.25rem] font-semibold text-[var(--color-chalk)] transition-colors group-hover:text-[var(--color-brand)] lg:text-[1.9rem]">{data.phone.text}</span>
+                <span className="block whitespace-nowrap font-display text-[1.05rem] font-semibold sm:text-[1.25rem] text-[var(--color-chalk)] transition-colors group-hover:text-[var(--color-brand)] lg:text-[1.9rem]">{data.phone.text}</span>
               </span>
             </a>
           </div>

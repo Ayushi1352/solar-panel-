@@ -4,29 +4,38 @@ import type { ServiceItem } from "@/types/templates.types";
 import { Icon } from "@/components/ui/Icon";
 
 /**
- * A service as a photo card: the photo on top (zooms in slowly on hover), then under a graphite rule the service's
- * number in monospace, the title, two lines of text and "Details →". No box around it, so a grid of them reads like a
- * catalogue page. The whole card is one link to the service's page.
+ * A service as a square photo card. The photo fills it with a navy fade from the foot; the service's icon sits on a
+ * frosted tile at the top left. At the foot, on the photo: the title in white, two
+ * lines of text and "Details" with an arrow in light blue. On hover the photo zooms in slowly, a blue tint washes over
+ * it, the text lifts a little and a blue bar grows along the bottom. The whole card is one link to the service's page.
  */
-export const ServiceCard = ({ item, index, detailsText }: { item: ServiceItem; index: number; detailsText: string }) => (
-  <Link href={item.url} className="group flex h-full min-w-0 flex-col">
-    <span className="relative block aspect-[4/3] overflow-hidden bg-[var(--color-bg-tint)]">
-      <Image
-        src={item.image}
-        alt={item.imageAlt}
-        fill
-        sizes="(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw"
-        className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-      />
+export const ServiceCard = ({ item, detailsText }: { item: ServiceItem; detailsText: string }) => (
+  <Link href={item.url} className="group relative isolate flex aspect-square min-w-0 flex-col justify-between overflow-hidden rounded-sm bg-[var(--color-ink)] p-5 lg:p-[2.4rem]">
+    <Image
+      src={item.image}
+      alt={item.imageAlt}
+      fill
+      sizes="(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw"
+      className="-z-10 object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
+    />
+    <span aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-[rgba(8,19,38,0.95)] via-[rgba(13,27,51,0.45)] to-[rgba(13,27,51,0.1)]" />
+    <span aria-hidden="true" className="absolute inset-0 -z-10 bg-[rgba(31,111,229,0.28)] opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+
+    <span className="flex items-start">
+      <span className="grid size-11 place-items-center rounded-sm border border-[rgba(255,255,255,0.3)] bg-[rgba(255,255,255,0.14)] text-[var(--color-white)] backdrop-blur-md transition-colors duration-300 group-hover:border-[var(--color-brand)] group-hover:bg-[var(--color-brand)] lg:size-[4.8rem]">
+        <Icon name={item.icon} className="size-6 lg:size-[2.2rem]" />
+      </span>
     </span>
-    <span className="mt-4 flex items-center justify-between gap-3 border-t border-[var(--color-ink)] pt-3 font-sans text-[0.72rem] text-[var(--color-text-muted)] lg:mt-[2rem] lg:pt-[1.4rem] lg:text-[1rem]">
-      <span>{String(index + 1).padStart(2, "0")}</span>
-      <Icon name={item.icon} className="size-4 text-[var(--color-ink)] lg:size-[1.6rem]" />
+
+    <span className="block transition-transform duration-500 group-hover:-translate-y-1.5">
+      <span className="block font-display text-[1.2rem] font-semibold leading-snug text-[var(--color-white)] lg:text-[1.7rem] lg:leading-[2.4rem]">{item.title}</span>
+      <span className="mt-2 line-clamp-2 font-sans text-[0.92rem] leading-[1.65] text-[var(--color-chalk-70)] lg:mt-[1rem] lg:text-[1.2rem] lg:leading-[2rem]">{item.text}</span>
+      <span className="mt-4 inline-flex items-center gap-2 font-sans text-[0.88rem] font-semibold text-[var(--color-brand-light)] transition-colors group-hover:text-[var(--color-white)] lg:mt-[1.4rem] lg:gap-[0.8rem] lg:text-[1.15rem]">
+        {detailsText}
+        <Icon name="PiArrowRightBold" className="size-3.5 transition-transform duration-300 group-hover:translate-x-1 lg:size-[1.3rem]" />
+      </span>
     </span>
-    <span className="mt-3 font-display text-[1.2rem] font-semibold leading-snug tracking-[-0.01em] text-[var(--color-ink)] lg:mt-[1.4rem] lg:text-[1.7rem] lg:leading-[2.4rem]">{item.title}</span>
-    <span className="mt-2 line-clamp-2 font-sans text-[0.92rem] leading-[1.65] text-[var(--color-text-soft)] lg:mt-[1rem] lg:text-[1.2rem] lg:leading-[2rem]">{item.text}</span>
-    <span className="mt-auto pt-4 font-sans text-[0.88rem] font-semibold text-[var(--color-ink)] underline decoration-[var(--color-brand)] decoration-2 underline-offset-4 lg:pt-[2rem] lg:text-[1.15rem] lg:underline-offset-[0.5rem]">
-      {detailsText} <span className="inline-block transition-transform group-hover:translate-x-1">→</span>
-    </span>
+
+    <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[3px] origin-left scale-x-0 bg-[var(--color-brand)] transition-transform duration-500 group-hover:scale-x-100 lg:h-[0.3rem]" />
   </Link>
 );

@@ -8,60 +8,56 @@ import { container, sectionSpace } from "@/components/ui/layout";
 import { external } from "@/components/ui/links";
 
 /**
- * The team on white. The heading on the left and the outlined "Meet the whole team" button on the right (the about
- * page); then the people in portrait cards: the photo with an amber years-of-experience chip, and a white name plate
- * overlapping its foot with the name and the role. On hover the photo zooms a little and a column of round social links
- * slides in from its right edge. Three in a row from 1024px up (`limit` shows only the first ones), two on tablets and
- * small phones in landscape, one on phones.
+ * The team as tall portrait cards. A centred heading, then one card per person: the 4:5 photo fills the card with a
+ * navy fade at the foot, where the name (white), the role (light blue) and a thin blue line sit on the photo. On hover
+ * the photo zooms in slightly, the line grows and the social links slide in as a column of white squares on the right
+ * (on touch screens they stay visible).
+ * Under the cards the outlined "Meet the whole team" button (the about page) is centred.
+ * Four in a row from 1024px up (the about page shows the first four, `limit`), two on tablets, one on phones.
  */
 export const TeamSection = ({ data, limit, tone = "white" }: { data?: TeamData; limit?: number; tone?: "white" | "tint" }) => {
   if (!data) return null;
   const people = limit ? data.items.slice(0, limit) : data.items;
 
   return (
-    <section className={`${tone === "tint" ? "bg-[var(--color-bg-tint)]" : "bg-[var(--color-bg-card)]"} ${sectionSpace}`}>
+    <section className={`${tone === "tint" ? "bg-[var(--color-bg-tint)]" : "bg-[var(--color-bg-main)]"} ${sectionSpace}`}>
       <div className={container}>
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-[6rem]">
-          <SectionHeading label={data.label} title={data.title} titleHighlight={data.titleHighlight} text={data.text} className="min-w-0 lg:max-w-[90rem]" />
-          {data.buttonText && data.buttonUrl && (
-            <Link data-reveal href={data.buttonUrl} className={`${lightOutlineButtonClass} ${buttonSize} w-fit shrink-0 rounded-full`}>
-              {data.buttonText}
-              <Icon name="PiArrowRightBold" className={`${buttonArrow} size-4 lg:size-[1.4rem]`} />
-            </Link>
-          )}
-        </div>
-        <ul className="mt-10 grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:mt-[4rem] lg:grid-cols-3 lg:gap-x-[2.8rem] lg:gap-y-[5.6rem]">
+        <SectionHeading label={data.label} title={data.title} titleHighlight={data.titleHighlight} text={data.text} align="center" />
+        <ul className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:mt-[4rem] lg:grid-cols-4 lg:gap-[2rem]">
           {people.map((person, index) => (
-            <li key={person.id} data-reveal data-reveal-delay={(index % 3) * 120} className="group min-w-0 pb-10 lg:pb-[4rem]">
-              <div className="relative">
-                <div className="relative aspect-[4/5] overflow-hidden rounded-sm bg-[var(--color-bg-tint)]">
-                  <Image src={person.image} alt={person.imageAlt} fill sizes="(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
-                  <span className="absolute left-4 top-4 rounded-sm bg-[var(--color-brand)] px-3 py-1 font-sans text-[0.75rem] font-bold text-[var(--color-ink)] lg:left-[2rem] lg:top-[2rem] lg:px-[1.2rem] lg:py-[0.5rem] lg:text-[1.05rem]">
-                    {person.experience}
-                  </span>
-                  <ul className="absolute right-4 top-4 flex flex-col gap-2 transition-[opacity,transform] duration-500 lg:right-[2rem] lg:top-[2rem] lg:translate-x-[6rem] lg:gap-[0.8rem] lg:opacity-0 lg:group-hover:translate-x-0 lg:group-hover:opacity-100 lg:group-focus-within:translate-x-0 lg:group-focus-within:opacity-100">
-                    {person.socials.map((social) => (
-                      <li key={social.id}>
-                        <a
-                          href={social.url}
-                          aria-label={`${person.name} – ${social.label}`}
-                          {...external(social.url)}
-                          className="grid size-10 place-items-center rounded-sm bg-[var(--color-bg-card)] text-[var(--color-ink)] transition-colors hover:bg-[var(--color-brand)] lg:size-[4.4rem]"
-                        >
-                          <Icon name={social.icon} className="size-[1.1rem] lg:size-[1.7rem]" />
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                <div className="absolute inset-x-4 -bottom-10 rounded-sm bg-[var(--color-bg-card)] px-5 py-4 text-center transition-colors duration-500 group-hover:bg-[var(--color-ink)] lg:inset-x-[2.4rem] lg:-bottom-[5rem] lg:px-[2.4rem] lg:py-[2.4rem]">
-                  <h3 className="font-display text-[1.15rem] font-semibold text-[var(--color-ink)] transition-colors duration-500 group-hover:text-[var(--color-chalk)] lg:text-[1.7rem]">{person.name}</h3>
-                  <p className="mt-0.5 font-sans text-[0.85rem] font-medium text-[var(--color-brand-deep)] transition-colors duration-500 group-hover:text-[var(--color-brand)] lg:mt-[0.5rem] lg:text-[1.2rem]">{person.role}</p>
-                </div>
+            <li key={person.id} data-reveal data-reveal-delay={(index % 4) * 90} className="group relative aspect-[4/5] min-w-0 overflow-hidden rounded-sm bg-[var(--color-ink)]">
+              <Image src={person.image} alt={person.imageAlt} fill sizes="(min-width: 1024px) 30vw, 50vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+              <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-[var(--color-ink)] via-[rgba(13,27,51,0.55)] to-transparent" />
+              <ul className="absolute right-3 top-3 flex flex-col gap-1.5 transition-[opacity,transform] duration-300 lg:right-[1.8rem] lg:top-[1.8rem] lg:translate-x-4 lg:gap-[0.6rem] lg:opacity-0 lg:group-focus-within:translate-x-0 lg:group-focus-within:opacity-100 lg:group-hover:translate-x-0 lg:group-hover:opacity-100">
+                {person.socials.map((social) => (
+                  <li key={social.id}>
+                    <a
+                      href={social.url}
+                      aria-label={`${person.name} – ${social.label}`}
+                      {...external(social.url)}
+                      className="grid size-8 place-items-center rounded-sm bg-[var(--color-white)] text-[var(--color-ink)] transition-colors hover:bg-[var(--color-brand)] hover:text-[var(--color-white)] lg:size-[3.6rem]"
+                    >
+                      <Icon name={social.icon} className="size-4 lg:size-[1.6rem]" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <div className="absolute inset-x-0 bottom-0 p-3 sm:p-4 lg:p-[2.4rem]">
+                <h3 className="font-display text-[0.98rem] font-semibold text-[var(--color-white)] lg:text-[1.7rem]">{person.name}</h3>
+                <p className="mt-0.5 font-sans text-[0.78rem] text-[var(--color-brand-light)] lg:mt-[0.4rem] lg:text-[1.15rem]">{person.role}</p>
+                <span aria-hidden="true" className="mt-2 block h-[2px] w-6 bg-[var(--color-brand)] transition-[width] duration-300 group-hover:w-14 lg:mt-[1.2rem] lg:w-[3rem] lg:group-hover:w-[6rem]" />
               </div>
             </li>
           ))}
         </ul>
+        {data.buttonText && data.buttonUrl && (
+          <div data-reveal className="mt-8 flex justify-center lg:mt-[4rem]">
+            <Link href={data.buttonUrl} className={`${lightOutlineButtonClass} ${buttonSize}`}>
+              {data.buttonText}
+              <Icon name="PiArrowRightBold" className={`${buttonArrow} size-4 lg:size-[1.4rem]`} />
+            </Link>
+          </div>
+        )}
       </div>
     </section>
   );

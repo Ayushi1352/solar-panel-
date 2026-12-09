@@ -14,7 +14,7 @@ const HOME_COUNT = 8;
 
 /**
  * The services on the light grey band. The heading centred, then the first eight services in a grid of cells split by thin lines
- * (four in a row from 1024px up, two on tablets and phones): a large coloured line icon, the title, two lines of text
+ * (four in a row from 1024px up, two on tablets, one on phones): a large coloured line icon, the title, two lines of text
  * and a small "Read more" link, all centred. On hover a white cell turns pale blue and a blue bar grows along its top.
  * The outlined "All services" button closes the section.
  * The services page passes filters: pills over a grid of photo cards (see ServicesFilter and ServiceCard).
@@ -28,10 +28,10 @@ export const ServicesSection = ({ data }: { data?: ServicesData }) => {
         <SectionHeading label={data.label} title={data.title} titleHighlight={data.titleHighlight} text={data.text} align="center" />
 
         {data.filters ? (
-          <ServicesFilter items={data.items} filters={data.filters} filterLabel={data.filterLabel ?? data.label} detailsText={data.detailsText} />
+          <ServicesFilter items={data.items} filters={data.filters} filterLabel={data.filterLabel ?? data.label} detailsText={data.detailsText} pagination={data.pagination} />
         ) : (
           <>
-            <ul className="mt-8 grid grid-cols-2 border-l border-t border-[var(--color-border)] lg:mt-[4rem] lg:grid-cols-4">
+            <ul className="mt-8 grid grid-cols-1 border-l border-t border-[var(--color-border)] sm:grid-cols-2 lg:mt-[4rem] lg:grid-cols-4">
               {data.items.slice(0, HOME_COUNT).map((item, index) => (
                 <li key={item.id} data-reveal className="min-w-0 border-b border-r border-[var(--color-border)] bg-[var(--color-bg-card)]">
                   <Link

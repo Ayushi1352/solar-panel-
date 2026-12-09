@@ -4,59 +4,48 @@ import { Icon } from "@/components/ui/Icon";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { container, sectionSpace } from "@/components/ui/layout";
 
+/** The colour of each reason's icon, in turn, matching the service icons */
+const iconColours = ["text-[var(--color-icon-1)]", "text-[var(--color-icon-2)]", "text-[var(--color-icon-3)]", "text-[var(--color-icon-4)]"];
+
 /**
- * "Why choose us" on navy, with a large faint sun outline turning slowly behind the top right.
- * The heading centred, then from 1024px up three columns: the first two features on the left, the photo in the middle as a
- * tall arch (rounded top) with an amber figure card ("98.7% uptime") over its foot, and the last two features on the
- * right. Each feature: an amber icon in an outlined square, the title and the text; they light up with an amber
- * border on hover.
- * Phones and tablets: the heading, the photo, then the four features (two by two from 640px).
+ * "Why choose us" on white, kept compact. From 1024px up the photo on the left with a solid blue figure block over its
+ * bottom left corner ("98.7% average uptime"), and on the right the heading over the four reasons in two columns: a
+ * coloured line icon beside the title and one or two lines of text, split by thin lines.
+ * Phones and tablets: the heading, the photo, then the reasons (two columns from 640px).
  */
 export const WhySection = ({ data }: { data?: WhyData }) => {
   if (!data) return null;
-  const half = Math.ceil(data.items.length / 2);
-
-  const feature = (item: WhyData["items"][number], index: number) => (
-    <li
-      key={item.id}
-      data-reveal
-      data-reveal-delay={(index % half) * 120}
-      className="group rounded-sm border border-[var(--color-ink-line)] bg-[var(--color-ink-card)] p-5 transition-colors duration-300 hover:border-[var(--color-brand)] sm:p-6 lg:border-[0.0625rem] lg:p-[3.2rem]"
-    >
-      <span className="grid size-12 place-items-center rounded-sm border border-[var(--color-brand-30)] text-[var(--color-brand)] transition-colors duration-300 group-hover:bg-[var(--color-brand)] group-hover:text-[var(--color-white)] lg:size-[4.8rem] lg:border-[0.0625rem]">
-        <Icon name={item.icon} className="size-6 lg:size-[2.6rem]" />
-      </span>
-      <h3 className="mt-4 font-display text-[1.15rem] font-semibold text-[var(--color-chalk)] lg:mt-[2.4rem] lg:text-[1.85rem]">{item.title}</h3>
-      <p className="mt-2 font-sans text-[0.92rem] leading-[1.7] text-[var(--color-chalk-70)] lg:mt-[1rem] lg:text-[1.22rem] lg:leading-[2.05rem]">{item.text}</p>
-    </li>
-  );
 
   return (
-    <section className={`relative isolate overflow-hidden bg-[var(--color-ink)] ${sectionSpace}`}>
-      <svg aria-hidden="true" viewBox="0 0 200 200" className="absolute -right-24 -top-24 -z-10 size-80 animate-spin-slow text-[var(--color-chalk-6)] lg:-right-[12rem] lg:-top-[12rem] lg:size-[56rem]">
-        <circle cx="100" cy="100" r="44" fill="none" stroke="currentColor" strokeWidth="2" />
-        {Array.from({ length: 24 }, (_, index) => (
-          <line key={index} x1="100" y1="34" x2="100" y2="6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" transform={`rotate(${index * 15} 100 100)`} />
-        ))}
-      </svg>
-      <div className={container}>
-        <SectionHeading label={data.label} title={data.title} titleHighlight={data.titleHighlight} text={data.text} tone="light" align="center" />
-        <div className="mt-10 grid gap-10 lg:mt-[4rem] lg:grid-cols-[1fr_46rem_1fr] lg:items-center lg:gap-[4rem]">
-          <ul className="hidden space-y-[2.4rem] lg:block">{data.items.slice(0, half).map(feature)}</ul>
-
-          <div data-reveal className="relative mx-auto w-full max-w-[26rem] md:max-w-[30rem] lg:max-w-none">
-            <div className="relative aspect-[46/66] overflow-hidden rounded-sm border-4 border-[var(--color-ink-line)] lg:border-[0.5rem]">
-              <Image src={data.image} alt={data.imageAlt} fill sizes="(min-width: 1024px) 25vw, (min-width: 768px) 30rem, 26rem" className="object-cover" />
-            </div>
-            <div className="absolute inset-x-5 bottom-5 rounded-sm bg-[var(--color-brand)] p-4 text-center text-[var(--color-ink)] lg:inset-x-[2.4rem] lg:bottom-[2.4rem] lg:p-[2.4rem]">
-              <p className="font-display text-[2rem] font-bold leading-none tracking-[-0.03em] lg:text-[3rem]">{data.badge.value}</p>
-              <p className="mt-1 font-sans text-[0.82rem] font-semibold lg:mt-[0.8rem] lg:text-[1.2rem]">{data.badge.label}</p>
-            </div>
+    <section className={`bg-[var(--color-bg-main)] ${sectionSpace}`}>
+      <div className={`${container} grid gap-8 lg:grid-cols-[1fr_1.15fr] lg:items-center lg:gap-[6rem]`}>
+        <div data-reveal className="relative order-last pb-8 lg:order-none lg:pb-[3rem]">
+          <div className="relative aspect-[16/11] overflow-hidden lg:mr-[3rem]">
+            <Image src={data.image} alt={data.imageAlt} fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
           </div>
+          <div className="absolute bottom-0 left-4 flex items-center gap-3 bg-[var(--color-brand)] px-5 py-4 text-[var(--color-white)] lg:left-[3rem] lg:gap-[1.4rem] lg:px-[2.8rem] lg:py-[2.2rem]">
+            <span className="font-display text-[1.9rem] font-bold leading-none lg:text-[3.4rem]">{data.badge.value}</span>
+            <span className="max-w-[9rem] font-sans text-[0.8rem] leading-snug lg:max-w-[14rem] lg:text-[1.05rem]">{data.badge.label}</span>
+          </div>
+        </div>
 
-          {/* phones and tablets: all four features under the photo; from 1024px up the second half (the first half is left of the photo) */}
-          <ul className="grid gap-4 sm:grid-cols-2 lg:hidden">{data.items.map(feature)}</ul>
-          <ul className="hidden space-y-[2.4rem] lg:block">{data.items.slice(half).map(feature)}</ul>
+        <div className="min-w-0">
+          <SectionHeading label={data.label} title={data.title} titleHighlight={data.titleHighlight} text={data.text} />
+          <ul className="mt-6 grid border-t border-[var(--color-border)] sm:grid-cols-2 lg:mt-[3.2rem]">
+            {data.items.map((item, index) => (
+              <li
+                key={item.id}
+                data-reveal
+                className={`flex gap-4 border-b border-[var(--color-border)] py-5 lg:gap-[1.6rem] lg:py-[2.4rem] ${index % 2 ? "sm:pl-6 lg:pl-[2.8rem]" : "sm:border-r sm:pr-6 lg:pr-[2.8rem]"}`}
+              >
+                <Icon name={item.icon} className={`size-9 shrink-0 lg:size-[3.6rem] ${iconColours[index % iconColours.length]}`} />
+                <div className="min-w-0">
+                  <h3 className="font-display text-[1.02rem] font-semibold text-[var(--color-ink)] lg:text-[1.5rem]">{item.title}</h3>
+                  <p className="mt-1 font-sans text-[0.86rem] leading-[1.6] text-[var(--color-text-soft)] lg:mt-[0.6rem] lg:text-[1.12rem] lg:leading-[1.8rem]">{item.text}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

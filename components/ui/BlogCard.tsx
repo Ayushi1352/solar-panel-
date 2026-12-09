@@ -4,7 +4,7 @@ import type { BlogItem } from "@/types/templates.types";
 import { Icon } from "@/components/ui/Icon";
 
 /**
- * A blog post as a card: the photo (zooms in slowly on hover) with the category on an amber chip, then the date and the
+ * A blog post as a card: the photo (zooms in slowly on hover, nothing written over it), then the date and the
  * reading time, the title (turns amber deep on hover), two lines of the excerpt and the "Read more" link. The whole
  * card is one link to the post.
  */
@@ -21,9 +21,6 @@ export const BlogCard = ({ item, readMoreText }: { item: BlogItem; readMoreText:
         sizes="(min-width: 1024px) 32vw, (min-width: 640px) 50vw, 100vw"
         className="object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-105"
       />
-      <span className="absolute left-4 top-4 rounded-sm bg-[var(--color-brand)] px-3 py-1 font-sans text-[0.75rem] font-bold text-[var(--color-ink)] lg:left-[2rem] lg:top-[2rem] lg:px-[1.2rem] lg:py-[0.5rem] lg:text-[1.05rem]">
-        {item.category}
-      </span>
     </span>
     <span className="flex flex-1 flex-col p-5 sm:p-6 lg:p-[2.8rem]">
       <span className="flex flex-wrap items-center gap-x-4 gap-y-1 font-sans text-[0.8rem] font-medium text-[var(--color-text-muted)] lg:gap-x-[1.6rem] lg:text-[1.1rem]">

@@ -4,6 +4,7 @@ import type { BlogDetailData } from "@/types/templates.types";
 import { Icon } from "@/components/ui/Icon";
 import { buttonArrow, buttonClass, buttonSize } from "@/components/ui/buttonStyles";
 import { container, sectionSpace } from "@/components/ui/layout";
+import { titleSize } from "@/components/ui/SectionHeading";
 import { external } from "@/components/ui/links";
 
 /** One part of the article: a heading, a paragraph, a pull quote or a checklist */
@@ -32,7 +33,8 @@ const Block = ({ block }: { block: BlogDetailData["blocks"][number] }) => {
 /**
  * One blog post, on the light page. From 1024px up the article on the left and a sticky sidebar on the right.
  * The article: the meta line (category chip, date, reading time), the wide photo, the blocks (headings, paragraphs, an
- * amber pull quote, checklists), then a line with the tags and the round share links, and the author card.
+ * amber pull quote, checklists), then a line with the author (round photo, name and role) on the left and the round
+ * share links on the right.
  * The sidebar: a search field, the categories with their counts, three recent posts with thumbnails, and a navy help
  * card with an amber button. Phones and tablets: the article, then the sidebar.
  */
@@ -57,7 +59,7 @@ export const BlogDetail = ({ data }: { data?: BlogDetailData }) => {
               {data.readTime}
             </span>
           </div>
-          <h2 data-reveal className="mt-4 font-display text-[length:clamp(1.5rem,6vw,2.1rem)] font-semibold leading-[1.18] tracking-[-0.03em] text-[var(--color-ink)] lg:mt-[2rem] lg:text-[2.6rem] lg:leading-[1.25]">
+          <h2 data-reveal className={`mt-4 font-display font-semibold tracking-[-0.01em] text-[var(--color-ink)] lg:mt-[2rem] ${titleSize}`}>
             {data.title}
           </h2>
           <div data-reveal className="relative mt-6 aspect-[16/10] overflow-hidden rounded-sm lg:mt-[3.6rem] lg:aspect-[100/56]">
@@ -70,13 +72,14 @@ export const BlogDetail = ({ data }: { data?: BlogDetailData }) => {
           </div>
 
           <div className="mt-10 flex flex-col gap-5 border-y border-[var(--color-border-strong)] py-6 sm:flex-row sm:items-center sm:justify-between lg:mt-[4rem] lg:border-y-[0.0625rem] lg:py-[3rem]">
-            <div className="flex flex-wrap items-center gap-2 lg:gap-[1rem]">
-              <span className="font-sans text-[0.88rem] font-semibold text-[var(--color-ink)] lg:text-[1.25rem]">{data.tagsLabel}</span>
-              {data.tags.map((tag) => (
-                <span key={tag} className="rounded-sm border border-[var(--color-border-strong)] px-3 py-1 font-sans text-[0.8rem] text-[var(--color-text-soft)] lg:border-[0.0625rem] lg:px-[1.4rem] lg:py-[0.5rem] lg:text-[1.15rem]">
-                  {tag}
-                </span>
-              ))}
+            <div className="flex min-w-0 items-center gap-3 lg:gap-[1.6rem]">
+              <span className="relative size-12 shrink-0 overflow-hidden rounded-full lg:size-[5.6rem]">
+                <Image src={data.authorImage} alt={data.authorImageAlt} fill sizes="(min-width: 1024px) 6vw, 48px" className="object-cover" />
+              </span>
+              <span className="min-w-0">
+                <span className="block font-display text-[1rem] font-semibold text-[var(--color-ink)] lg:text-[1.5rem]">{data.author}</span>
+                <span className="mt-0.5 block font-sans text-[0.82rem] text-[var(--color-brand-deep)] lg:mt-[0.3rem] lg:text-[1.15rem]">{data.authorRole}</span>
+              </span>
             </div>
             <div className="flex items-center gap-2 lg:gap-[1rem]">
               <span className="font-sans text-[0.88rem] font-semibold text-[var(--color-ink)] lg:text-[1.25rem]">{data.shareLabel}</span>
@@ -94,15 +97,6 @@ export const BlogDetail = ({ data }: { data?: BlogDetailData }) => {
             </div>
           </div>
 
-          <div className="mt-8 flex gap-4 rounded-sm bg-[var(--color-bg-card)] p-5 sm:items-center sm:p-6 lg:mt-[4rem] lg:gap-[2.4rem] lg:p-[3.2rem]">
-            <span className="relative size-16 shrink-0 overflow-hidden rounded-full lg:size-[4.8rem]">
-              <Image src={data.authorImage} alt={data.authorImageAlt} fill sizes="(min-width: 1024px) 6vw, 64px" className="object-cover" />
-            </span>
-            <span className="min-w-0">
-              <span className="block font-display text-[1.1rem] font-semibold text-[var(--color-ink)] lg:text-[1.8rem]">{data.author}</span>
-              <span className="mt-0.5 block font-sans text-[0.88rem] text-[var(--color-brand-deep)] lg:mt-[0.4rem] lg:text-[1.2rem]">{data.authorRole}</span>
-            </span>
-          </div>
         </article>
 
         <aside className="min-w-0">

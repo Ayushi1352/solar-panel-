@@ -11,11 +11,11 @@ import { container, sectionSpace } from "@/components/ui/layout";
  * is left out; one on phones), and the outlined "All articles" button centred
  * under them. Also used for "Related articles" under a post.
  */
-export const BlogsSection = ({ data, tone = "white" }: { data?: BlogsData; tone?: "white" | "main" }) => {
+export const BlogsSection = ({ data, tone = "white" }: { data?: BlogsData; tone?: "white" | "main" | "tint" }) => {
   if (!data) return null;
 
   return (
-    <section className={`${tone === "main" ? "bg-[var(--color-bg-main)]" : "bg-[var(--color-bg-card)]"} ${sectionSpace}`}>
+    <section className={`${tone === "tint" ? "bg-[var(--color-bg-tint)]" : tone === "main" ? "bg-[var(--color-bg-main)]" : "bg-[var(--color-bg-card)]"} ${sectionSpace}`}>
       <div className={container}>
         <SectionHeading label={data.label} title={data.title} titleHighlight={data.titleHighlight} text={data.text} align="center" />
         <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:mt-[4rem] lg:grid-cols-3 lg:gap-[2.8rem]">

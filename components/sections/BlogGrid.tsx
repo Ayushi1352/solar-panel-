@@ -7,10 +7,11 @@ import { container, sectionSpace } from "@/components/ui/layout";
 import { fill } from "@/components/ui/text";
 
 /**
- * The blog page. The first post as a large featured card: from 1024px up its photo on the left and on the right, on
- * navy, the "Featured" chip, the category and date, the title, the excerpt and an amber "Read more" link; the photo
- * stacks over the words on phones and tablets. Then the other posts as cards (three in a row, two on tablets, one on
- * phones) and the page numbers under them (the first page is current; the arrows and numbers are links).
+ * The blog page. The first post as a large featured card: from 1024px up its photo on the left (exactly as tall as the
+ * words) and on the right, on navy, the "Featured" chip, the category and date, the title, the excerpt and an amber
+ * "Read more" link; the photo stacks over the words on phones and tablets. Then the other posts as cards (three in a
+ * row, two on tablets, one on phones) and the page numbers under them (the first page is current; the arrows and
+ * numbers are links).
  */
 export const BlogGrid = ({ data }: { data?: BlogGridData }) => {
   if (!data) return null;
@@ -22,7 +23,7 @@ export const BlogGrid = ({ data }: { data?: BlogGridData }) => {
       <div className={container}>
         {featured && (
           <Link data-reveal href={featured.url} className="group grid overflow-hidden rounded-sm bg-[var(--color-ink)] lg:grid-cols-[1.15fr_1fr]">
-            <span className="relative block aspect-[16/10] overflow-hidden lg:aspect-auto lg:min-h-[52rem]">
+            <span className="relative block aspect-[16/10] overflow-hidden lg:aspect-auto">
               <Image src={featured.image} alt={featured.imageAlt} fill priority sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover transition-transform duration-[1.2s] group-hover:scale-105" />
             </span>
             <span className="flex flex-col justify-center p-6 sm:p-8 lg:p-[3.2rem]">

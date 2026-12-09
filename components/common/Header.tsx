@@ -21,8 +21,8 @@ const linkCurrent = (link: NavLink, pathname: string) =>
  * button on the right.
  * "Services" opens a mega menu of every service in three columns with their icons, "Pages" a short list; both are
  * paper cards with a graphite outline and open on hover and on keyboard focus.
- * Phones and tablets get a square menu button that slides in a graphite drawer from the right: the links large and
- * numbered, the ones with sub-pages open like an accordion, the button and the emergency line at its foot.
+ * Phones and tablets get a square menu button that slides in a graphite drawer from the right: the links compact so all of
+ * them fit without scrolling, the ones with sub-pages open like an accordion, the button and the emergency line at its foot.
  */
 export const Header = ({ data, company }: { data?: HeaderData; company: CompanyData }) => {
   const pathname = usePathname();
@@ -210,10 +210,9 @@ export const Header = ({ data, company }: { data?: HeaderData; company: CompanyD
           </button>
         </div>
         <ul className="flex-1 overflow-y-auto overscroll-contain px-5 py-3">
-          {data.navLinks.map((link, index) => {
+          {data.navLinks.map((link) => {
             const current = linkCurrent(link, pathname);
             const expanded = openGroup === link.id;
-            const number = <span className="font-sans text-[0.72rem] font-bold tracking-[0.1em] text-[var(--color-brand)]">{String(index + 1).padStart(2, "0")}</span>;
             return (
               <li key={link.id} className="border-b border-[var(--color-ink-line)]">
                 {link.children ? (
@@ -222,11 +221,10 @@ export const Header = ({ data, company }: { data?: HeaderData; company: CompanyD
                       type="button"
                       onClick={() => setOpenGroup(expanded ? null : link.id)}
                       aria-expanded={expanded}
-                      className={`flex w-full items-baseline gap-4 py-3.5 text-left font-display text-[1.3rem] font-semibold transition-colors ${
+                      className={`flex w-full items-baseline gap-3 py-2.5 text-left font-display text-[1.05rem] font-semibold transition-colors ${
                         current ? "text-[var(--color-brand)]" : "text-[var(--color-chalk)] hover:text-[var(--color-brand-light)]"
                       }`}
                     >
-                      {number}
                       {link.label}
                       <Icon name="PiCaretDownBold" className={`ml-auto size-4 self-center text-[var(--color-brand)] transition-transform ${expanded ? "rotate-180" : ""}`} />
                     </button>
@@ -239,7 +237,7 @@ export const Header = ({ data, company }: { data?: HeaderData; company: CompanyD
                               onClick={close}
                               tabIndex={expanded ? undefined : -1}
                               aria-current={pathname === child.url ? "page" : undefined}
-                              className={`flex items-center gap-3 py-2 pl-9 font-sans text-[0.95rem] transition-colors ${
+                              className={`flex items-center gap-3 py-1.5 pl-8 font-sans text-[0.875rem] transition-colors ${
                                 pathname === child.url ? "text-[var(--color-brand)]" : "text-[var(--color-chalk-70)] hover:text-[var(--color-chalk)]"
                               }`}
                             >
@@ -257,11 +255,10 @@ export const Header = ({ data, company }: { data?: HeaderData; company: CompanyD
                     href={link.url}
                     onClick={close}
                     aria-current={pathname === link.url ? "page" : undefined}
-                    className={`group flex items-baseline gap-4 py-3.5 font-display text-[1.3rem] font-semibold transition-colors ${
+                    className={`group flex items-baseline gap-3 py-2.5 font-display text-[1.05rem] font-semibold transition-colors ${
                       current ? "text-[var(--color-brand)]" : "text-[var(--color-chalk)] hover:text-[var(--color-brand-light)]"
                     }`}
                   >
-                    {number}
                     {link.label}
                     <Icon name="PiArrowUpRightBold" className="ml-auto size-4 self-center text-[var(--color-brand)] transition-transform group-hover:rotate-45" />
                   </Link>
@@ -270,8 +267,8 @@ export const Header = ({ data, company }: { data?: HeaderData; company: CompanyD
             );
           })}
         </ul>
-        <div className="shrink-0 space-y-3 border-t border-[var(--color-ink-line)] p-5">
-          <Link href={data.buttonUrl} onClick={close} className={`${buttonClass} h-12 w-full gap-2 rounded-sm text-base`}>
+        <div className="shrink-0 space-y-2.5 border-t border-[var(--color-ink-line)] p-4">
+          <Link href={data.buttonUrl} onClick={close} className={`${buttonClass} h-11 w-full gap-2 rounded-sm text-[0.95rem]`}>
             {data.buttonText}
             <Icon name="PiArrowRightBold" className={`${buttonArrow} size-5`} />
           </Link>

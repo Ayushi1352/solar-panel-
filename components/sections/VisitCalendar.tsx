@@ -9,7 +9,7 @@ const visitColours = ["bg-[var(--color-brand)] text-[var(--color-white)]", "bg-[
 /**
  * A year of AMC care as a wall calendar, on the cool tint band. The heading on the left and the legend (the kinds of
  * visit, each with its colour) on the right of it. Then twelve month tiles: six in a row from 1024px up, four on
- * tablets, two on phones. A month with a visit is navy with its visit on a coloured chip and the tasks under it; a month
+ * tablets, one on phones. A month with a visit is navy with its visit on a coloured chip and the tasks under it; a month
  * without one is white with a dotted border and its remote checks in grey.
  */
 export const VisitCalendar = ({ data }: { data?: VisitCalendarData }) => {
@@ -31,7 +31,7 @@ export const VisitCalendar = ({ data }: { data?: VisitCalendarData }) => {
             ))}
           </ul>
         </div>
-        <ol className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:mt-[4rem] lg:grid-cols-6 lg:gap-[1.6rem]">
+        <ol className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:mt-[4rem] lg:grid-cols-6 lg:gap-[1.6rem]">
           {data.months.map((month, index) => (
             <li
               key={month.id}

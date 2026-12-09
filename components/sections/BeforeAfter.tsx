@@ -25,7 +25,7 @@ export const BeforeAfter = ({ data }: { data?: BeforeAfterData }) => {
                 className="flex flex-row-reverse items-center justify-end gap-[2rem] rounded-sm border-l-[0.4rem] border-[var(--color-brand)] bg-[var(--color-bg-card)] px-[2.4rem] py-[2rem]"
               >
                 <dt className="font-sans text-[1.25rem] leading-[1.9rem] text-[var(--color-text-soft)]">{stat.label}</dt>
-                <dd className="w-[11rem] shrink-0 font-display text-[3.4rem] font-bold leading-none tracking-[-0.03em] text-[var(--color-ink)]">{stat.value}</dd>
+                <dd className="w-[16rem] shrink-0 whitespace-nowrap font-display text-[3rem] font-bold leading-none tracking-[-0.03em] text-[var(--color-ink)]">{stat.value}</dd>
               </div>
             ))}
           </dl>
@@ -46,7 +46,7 @@ export const BeforeAfter = ({ data }: { data?: BeforeAfterData }) => {
             {data.stats.map((stat) => (
               <div key={stat.id} className="flex flex-col-reverse justify-end rounded-sm border-l-4 border-[var(--color-brand)] bg-[var(--color-bg-card)] px-4 py-3">
                 <dt className="mt-1 font-sans text-[0.85rem] leading-snug text-[var(--color-text-soft)]">{stat.label}</dt>
-                <dd className="font-display text-[1.6rem] font-bold leading-none text-[var(--color-ink)]">{stat.value}</dd>
+                <dd className="whitespace-nowrap font-display text-[1.6rem] font-bold leading-none text-[var(--color-ink)]">{stat.value}</dd>
               </div>
             ))}
           </dl>

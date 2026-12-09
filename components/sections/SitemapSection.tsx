@@ -28,7 +28,7 @@ export const SitemapSection = ({ data }: { data?: SitemapData }) => {
               <ul className="mt-3 lg:mt-[1.4rem]">
                 {group.links.map((link) => (
                   <li key={link.id}>
-                    <Link href={link.url} className="group flex items-center justify-between gap-3 py-2 font-sans text-[0.92rem] text-[var(--color-text-soft)] transition-colors hover:text-[var(--color-brand-deep)] lg:py-[0.8rem] lg:text-[1.2rem]">
+                    <Link href={link.url} className="group flex items-center justify-between gap-3 py-2 font-sans text-[0.95rem] text-[var(--color-text-soft)] transition-colors hover:text-[var(--color-brand-deep)] lg:py-[0.8rem] lg:text-[1.25rem]">
                       {link.label}
                       <Icon name="PiArrowRightBold" className="size-3.5 shrink-0 text-[var(--color-text-muted)] transition-transform group-hover:translate-x-1 group-hover:text-[var(--color-brand)] lg:size-[1.2rem]" />
                     </Link>
