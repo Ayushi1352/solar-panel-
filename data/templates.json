@@ -463,38 +463,8 @@
           "url": "/services/service-details"
         },
         {
-          "id": "drone-inspection",
-          "label": "Drone Inspection",
-          "url": "/services/service-details"
-        },
-        {
-          "id": "performance-monitoring",
-          "label": "Performance Monitoring",
-          "url": "/services/service-details"
-        },
-        {
           "id": "inverter-maintenance",
           "label": "Inverter Maintenance",
-          "url": "/services/service-details"
-        },
-        {
-          "id": "battery-maintenance",
-          "label": "Battery Maintenance",
-          "url": "/services/service-details"
-        },
-        {
-          "id": "bird-pest-proofing",
-          "label": "Bird & Pest Proofing",
-          "url": "/services/service-details"
-        },
-        {
-          "id": "wiring-earthing",
-          "label": "Wiring & Earthing Check",
-          "url": "/services/service-details"
-        },
-        {
-          "id": "mounting-structure",
-          "label": "Mounting Structure",
           "url": "/services/service-details"
         },
         {
@@ -506,11 +476,6 @@
           "id": "how-it-works",
           "label": "How It Works",
           "url": "/how-it-works"
-        },
-        {
-          "id": "project-details",
-          "label": "Project Details",
-          "url": "/projects/project-details"
         },
         {
           "id": "team",
