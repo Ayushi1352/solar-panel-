@@ -45,12 +45,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full bg-[var(--color-bg-backdrop)] font-sans text-[var(--color-text)] selection:bg-[var(--color-brand)] selection:text-[var(--color-ink)]">
         {/*
-          The whole site sits in one frame, at most 1920px wide and centred. Up to 1920px it fills the screen; on wider
-          screens or when the browser is zoomed out the page stays in the middle with equal space on both sides.
-          It is also the box absolutely placed elements are measured from, so none of them can widen the page.
+          The whole site sits in one frame as wide as the screen, so every background (header, sections, footer) fills it
+          even on wide screens or when the browser is zoomed out; the content inside stays at most 1920px wide and centred
+          (the container class and the header). The frame is also the box absolutely placed elements are measured from,
+          so none of them can widen the page.
           --section-gap is the space above and below every section: 56px on phones and tablets, 5rem from 1024px up.
         */}
-        <div className="relative mx-auto flex min-h-screen w-full max-w-[124rem] flex-col overflow-x-clip bg-[var(--color-bg-main)] [--section-gap:3.5rem] lg:[--section-gap:5rem]">
+        <div className="relative flex min-h-screen w-full flex-col overflow-x-clip bg-[var(--color-bg-main)] [--section-gap:3.5rem] lg:[--section-gap:5rem]">
           <Header data={headerData} company={commonData.company} />
           <ScrollToTop>
             {children}

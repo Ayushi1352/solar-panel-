@@ -4,8 +4,12 @@
   only scaled). Phones and tablets use a 16px root font and their own sizes.
 */
 
-/** The side gutters of every section, the same as the header's, so content lines up with the logo and the button: 16px on phones, 24px / 40px on tablets, 6rem from 1024px up */
-export const container = "px-4 sm:px-6 md:px-10 lg:px-[6rem]";
+/**
+  The content box of every section: at most 1920px wide and centred, so on wider screens or when the browser is zoomed
+  out the section background still fills the screen while the content stays where it is. Its side gutters are the same
+  as the header's, so content lines up with the logo and the button: 16px on phones, 24px / 40px on tablets, 6rem from 1024px up.
+*/
+export const container = "mx-auto max-w-[124rem] px-4 sm:px-6 md:px-10 lg:px-[6rem]";
 
 /** The space above and below every section (--section-gap is set on the page frame in the layout) */
 export const sectionSpace = "py-[var(--section-gap)]";

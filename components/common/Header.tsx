@@ -49,12 +49,12 @@ export const Header = ({ data, company }: Props) => {
   const close = () => setOpen(false);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-40 mx-auto max-w-[124rem]">
+    <header className="fixed inset-x-0 top-0 z-40">
       {/* the slim bar above the menu, from 1024px up; it folds away on scroll */}
       <div
         className={`hidden overflow-hidden bg-[var(--color-ink-deep)] transition-[max-height,opacity] duration-300 lg:block ${scrolled ? "max-h-0 opacity-0" : "max-h-[4rem] opacity-100"}`}
       >
-        <div className="flex h-[4rem] items-center gap-[3.2rem] px-[6rem] font-sans text-[1.1rem] text-[var(--color-chalk-70)]">
+        <div className="flex h-[4rem] items-center gap-[3.2rem] px-[max(6rem,calc((100%-112rem)/2))] font-sans text-[1.1rem] text-[var(--color-chalk-70)]">
           {data.topBar.items.map((item) => {
             const content = (
               <>
@@ -80,7 +80,7 @@ export const Header = ({ data, company }: Props) => {
       </div>
 
       <div
-        className={`flex items-center gap-4 border-b px-4 transition-[height,background-color,box-shadow,border-color] duration-300 sm:px-6 md:px-10 lg:gap-[3rem] lg:border-b-[0.0625rem] lg:px-[6rem] ${
+        className={`flex items-center gap-4 border-b px-4 transition-[height,background-color,box-shadow,border-color] duration-300 sm:px-6 md:px-10 lg:gap-[3rem] lg:border-b-[0.0625rem] lg:px-[max(6rem,calc((100%-112rem)/2))] ${
           scrolled
             ? "h-16 border-[var(--color-ink)] bg-[var(--color-bg-main)] lg:h-[7rem]"
             : "h-[4.5rem] border-[var(--color-border-strong)] bg-[var(--color-bg-main)] lg:h-[8.4rem]"
