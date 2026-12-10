@@ -1,7 +1,11 @@
-import type { BeforeAfterProps } from "@/types/templates.types";
+import type { BeforeAfterData } from "@/types/templates.types";
 import { CompareSlider } from "@/components/ui/CompareSlider";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { container, sectionSpace } from "@/components/ui/classes";
+
+type Props = {
+  data?: BeforeAfterData;
+};
 
 /**
  * "See the difference" on the light page. From 1024px up the heading on the left with three figures stacked under it,
@@ -9,7 +13,7 @@ import { container, sectionSpace } from "@/components/ui/classes";
  * (dusty on the left of the line, freshly cleaned on the right) that the visitor drags.
  * Phones and tablets: the heading, the picture, then the figures in a row (one column on small phones).
  */
-export const BeforeAfter = ({ data }: BeforeAfterProps) => {
+export const BeforeAfter = ({ data }: Props) => {
   if (!data) return null;
 
   return (

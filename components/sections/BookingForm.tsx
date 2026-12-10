@@ -1,12 +1,16 @@
 "use client";
 
 import { useId } from "react";
-import type { BookingData, BookingFormProps } from "@/types/templates.types";
+import type { BookingData } from "@/types/templates.types";
 import { FormSuccess, Spinner } from "@/components/ui/FormSuccess";
 import { Icon } from "@/components/ui/Icon";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { buttonArrow, buttonClass, buttonSize, fieldClass, fieldLabel, container, sectionSpace } from "@/components/ui/classes";
 import { useFormSubmit } from "@/components/ui/useFormSubmit";
+
+type Props = {
+  data?: BookingData;
+};
 
 /**
  * The free inspection booking, on the cool tint band. From 1024px up a white form card on the left and a navy card on
@@ -14,7 +18,7 @@ import { useFormSubmit } from "@/components/ui/useFormSubmit";
  * name and phone, the service and the preferred date, then the "Confirm Booking" button. After the dummy sending the form clears itself and the
  * thank-you card shows above it. Phones and tablets: the form, then the side card.
  */
-export const BookingForm = ({ data }: BookingFormProps) => {
+export const BookingForm = ({ data }: Props) => {
   const id = useId();
   const form = useFormSubmit();
 

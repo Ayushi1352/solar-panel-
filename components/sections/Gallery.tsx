@@ -2,12 +2,16 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import type { GalleryProps } from "@/types/templates.types";
+import type { GalleryData } from "@/types/templates.types";
 import { Icon } from "@/components/ui/Icon";
 import { Pagination } from "@/components/ui/Pagination";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { container, sectionSpace } from "@/components/ui/classes";
 import { fill } from "@/components/ui/text";
+
+type Props = {
+  data?: GalleryData;
+};
 
 const viewerButton =
   "grid size-11 place-items-center rounded-sm bg-[var(--color-chalk-12)] text-[var(--color-white)] transition-colors hover:bg-[var(--color-brand)] lg:size-[5.2rem]";
@@ -24,7 +28,7 @@ const PER_PAGE = 9;
  * A photo opens full screen over a dark backdrop with its title, the count, and arrows to step through every photo of
  * the chosen kind (the arrow keys work too; Escape, the cross or a click on the backdrop closes it).
  */
-export const Gallery = ({ data }: GalleryProps) => {
+export const Gallery = ({ data }: Props) => {
   const [active, setActive] = useState("all");
   const [page, setPage] = useState(1);
   const [open, setOpen] = useState<number | null>(null);
@@ -98,7 +102,7 @@ export const Gallery = ({ data }: GalleryProps) => {
               >
                 <span className="relative block aspect-[4/3] overflow-hidden bg-[var(--color-bg-tint)]">
                   <Image src={item.image} alt={item.imageAlt} fill sizes="(min-width: 1024px) 33vw, 50vw" className="object-cover transition-transform duration-700 group-hover:scale-110" />
-                  <span aria-hidden="true" className="absolute inset-0 bg-[rgba(31,111,229,0.35)] opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100" />
+                  <span aria-hidden="true" className="absolute inset-0 bg-[var(--color-brand-30)] opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100" />
                   <span aria-hidden="true" className="absolute left-1/2 top-1/2 grid size-12 -translate-x-1/2 -translate-y-1/2 scale-75 place-items-center rounded-full bg-[var(--color-white)] text-[var(--color-brand)] opacity-0 transition-[opacity,transform] duration-300 group-hover:scale-100 group-hover:opacity-100 group-focus-visible:scale-100 group-focus-visible:opacity-100 lg:size-[6rem]">
                     <Icon name="PiArrowsOutSimpleBold" className="size-5 lg:size-[2.4rem]" />
                   </span>
@@ -118,7 +122,7 @@ export const Gallery = ({ data }: GalleryProps) => {
       </div>
 
       {current && open !== null && (
-        <div role="dialog" aria-modal="true" aria-label={current.title} className="fixed inset-0 z-[100] flex flex-col bg-[rgba(8,19,38,0.94)] p-4 lg:p-[4rem]" onClick={() => setOpen(null)}>
+        <div role="dialog" aria-modal="true" aria-label={current.title} className="fixed inset-0 z-[100] flex flex-col bg-[var(--color-ink-deep-94)] p-4 lg:p-[4rem]" onClick={() => setOpen(null)}>
           <div className="flex items-center justify-between gap-4 text-[var(--color-chalk)]" onClick={(event) => event.stopPropagation()}>
             <p className="font-display text-[1rem] font-semibold lg:text-[1.6rem]">
               {current.title}

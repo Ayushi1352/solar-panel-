@@ -1,9 +1,17 @@
 "use client";
 
 import { useRef, useState } from "react";
-import type { ServicesFilterProps } from "@/types/templates.types";
+import type { ServiceItem, OptionItem, PaginationData } from "@/types/templates.types";
 import { Pagination } from "@/components/ui/Pagination";
 import { ServiceCard } from "@/components/ui/ServiceCard";
+
+type Props = {
+  items: ServiceItem[];
+  filters: OptionItem[];
+  filterLabel: string;
+  detailsText: string;
+  pagination?: PaginationData;
+};
 
 /** Cards on one page of the services page: three rows of three from 1024px up */
 const PER_PAGE = 9;
@@ -20,7 +28,7 @@ export const ServicesFilter = ({
   filterLabel,
   detailsText,
   pagination,
-}: ServicesFilterProps) => {
+}: Props) => {
   const [active, setActive] = useState(filters[0]?.id ?? "");
   const [page, setPage] = useState(1);
   const top = useRef<HTMLDivElement>(null);

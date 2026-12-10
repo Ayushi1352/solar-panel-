@@ -1,9 +1,13 @@
 import Link from "next/link";
-import type { ServicesProps } from "@/types/templates.types";
+import type { ServicesData } from "@/types/templates.types";
 import { Icon } from "@/components/ui/Icon";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { buttonArrow, buttonSize, lightOutlineButtonClass, container, sectionSpace } from "@/components/ui/classes";
 import { ServicesFilter } from "@/components/ui/ServicesFilter";
+
+type Props = {
+  data?: ServicesData;
+};
 
 /** The colour of each service icon, in turn, like a set of coloured line icons */
 const iconColours = ["text-[var(--color-icon-1)]", "text-[var(--color-icon-2)]", "text-[var(--color-icon-3)]", "text-[var(--color-icon-4)]"];
@@ -18,7 +22,7 @@ const HOME_COUNT = 8;
  * The outlined "All services" button closes the section.
  * The services page passes filters: pills over a grid of photo cards (see ServicesFilter and ServiceCard).
  */
-export const Services = ({ data }: ServicesProps) => {
+export const Services = ({ data }: Props) => {
   if (!data) return null;
 
   return (

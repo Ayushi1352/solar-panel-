@@ -28,16 +28,15 @@ export default async function ServiceDetailsPage({ params }: PageProps<"/service
   const commonData = templateData?.common;
   if (!sectionData || !commonData) return null;
 
-  const details = sectionData.ServiceDetails?.variants?.SolarServiceDetails1;
   const services = sectionData.Services?.variants?.SolarServices1?.items;
 
   return (
     <main className="flex-1">
       <Breadcrumb data={commonData.serviceDetailBreadcrumb} globalUI={commonData.globalUI} />
-      <ServiceOverview data={details?.overview} service={services?.[0]} />
+      <ServiceOverview data={sectionData.ServiceOverview?.variants?.SolarServiceOverview1} service={services?.[0]} />
       <CleaningMethods data={sectionData.CleaningMethods?.variants?.SolarCleaningMethods1} />
       <BeforeAfter data={sectionData.BeforeAfter?.variants?.SolarBeforeAfter2} />
-      <RelatedServices heading={details?.related} ids={details?.relatedIds} services={services} detailsText={details?.detailsText ?? ""} />
+      <RelatedServices data={sectionData.RelatedServices?.variants?.SolarRelatedServices1} services={services} />
     </main>
   );
 }

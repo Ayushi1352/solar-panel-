@@ -15,7 +15,7 @@ export default function PrivacyPolicyPage() {
   return (
     <main className="flex-1">
       <Breadcrumb data={commonData.privacyPolicyBreadcrumb} globalUI={commonData.globalUI} />
-      <LegalContent data={sectionData.Legal?.variants?.SolarLegal1} />
+      <LegalContent data={sectionData.LegalContent?.variants?.SolarLegal1} />
     </main>
   );
 }

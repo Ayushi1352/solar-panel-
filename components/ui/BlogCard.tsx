@@ -1,14 +1,19 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { BlogCardProps } from "@/types/templates.types";
+import type { BlogItem } from "@/types/templates.types";
 import { Icon } from "@/components/ui/Icon";
+
+type Props = {
+  item: BlogItem;
+  readMoreText: string;
+};
 
 /**
  * A blog post as a card: the photo (zooms in slowly on hover, nothing written over it), then the date and the
  * reading time, the title (turns deep blue on hover), two lines of the excerpt and the "Read more" link. The whole
  * card is one link to the post.
  */
-export const BlogCard = ({ item, readMoreText }: BlogCardProps) => (
+export const BlogCard = ({ item, readMoreText }: Props) => (
   <Link
     href={item.url}
     className="group flex h-full min-w-0 flex-col overflow-hidden rounded-sm border border-[var(--color-border)] bg-[var(--color-bg-card)] transition-shadow duration-500 lg:border-[0.0625rem]"

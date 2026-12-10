@@ -1,7 +1,11 @@
-import type { PromisesProps } from "@/types/templates.types";
+import type { PromisesData } from "@/types/templates.types";
 import { Icon } from "@/components/ui/Icon";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { container, sectionSpace } from "@/components/ui/classes";
+
+type Props = {
+  data?: PromisesData;
+};
 
 /**
  * What we promise at every visit, on a navy band. From 1024px up the heading and its text on the left, and on the right
@@ -9,7 +13,7 @@ import { container, sectionSpace } from "@/components/ui/classes";
  * lighter navy card with a thin line around it that turns blue on hover. Under the cards a short note with a shield
  * icon. Phones and tablets: the heading, then the cards (two in a row from 640px), then the note.
  */
-export const Promises = ({ data }: PromisesProps) => {
+export const Promises = ({ data }: Props) => {
   if (!data) return null;
 
   return (

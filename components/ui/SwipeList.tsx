@@ -1,13 +1,18 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import type { SwipeListProps } from "@/types/templates.types";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+
+type Props = {
+  children: ReactNode;
+  className?: string;
+  label: string;
+};
 
 /**
  * Below 1024px a row of cards that is swiped sideways, one card a screen on phones and two on tablets (each child sets
  * its own width), with dots under it for the pages; from 1024px up the list keeps the grid it is given in `className`.
  */
-export const SwipeList = ({ children, className = "", label }: SwipeListProps) => {
+export const SwipeList = ({ children, className = "", label }: Props) => {
   const ref = useRef<HTMLUListElement>(null);
   const [pages, setPages] = useState(1);
   const [active, setActive] = useState(0);

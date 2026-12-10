@@ -60,9 +60,22 @@
   --color-shade-mid: rgba(13, 27, 51, 0.65);
   --color-shade-soft: rgba(13, 27, 51, 0.3);
   --color-shade-clear: rgba(13, 27, 51, 0);
+  /* the service cards: almost solid navy at the bottom, faint at the top */
+  --color-ink-deep-95: rgba(8, 19, 38, 0.95);
+  --color-ink-45: rgba(13, 27, 51, 0.45);
+  --color-ink-10: rgba(13, 27, 51, 0.1);
+  /* the team photos: half navy in the middle of the shade */
+  --color-ink-55: rgba(13, 27, 51, 0.55);
+  /* the gallery viewer behind the open photo */
+  --color-ink-deep-94: rgba(8, 19, 38, 0.94);
   /* faint blue tints */
   --color-brand-12: rgba(31, 111, 229, 0.14);
   --color-brand-30: rgba(31, 111, 229, 0.35);
+  --color-brand-28: rgba(31, 111, 229, 0.28);
+  /* white over photos: the icon frames on the service cards and the figures on the industry photos */
+  --color-white-85: rgba(255, 255, 255, 0.85);
+  --color-white-30: rgba(255, 255, 255, 0.3);
+  --color-white-14: rgba(255, 255, 255, 0.14);
   /* a panel over photos */
   --color-glass: rgba(13, 27, 51, 0.82);
 }

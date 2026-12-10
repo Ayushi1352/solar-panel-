@@ -1,6 +1,10 @@
-import type { TimelineProps } from "@/types/templates.types";
+import type { TimelineData } from "@/types/templates.types";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { container, sectionSpace } from "@/components/ui/classes";
+
+type Props = {
+  data?: TimelineData;
+};
 
 /**
  * Our journey, on navy. The heading on the left; the milestones as a timeline that zig-zags along a blue line down the
@@ -8,7 +12,7 @@ import { container, sectionSpace } from "@/components/ui/classes";
  * the other, swapping sides every row, a blue dot with a navy ring on the line at each row.
  * Phones and tablets: the line runs down the left, every milestone to the right of it.
  */
-export const Timeline = ({ data }: TimelineProps) => {
+export const Timeline = ({ data }: Props) => {
   if (!data) return null;
 
   return (

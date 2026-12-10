@@ -1,15 +1,19 @@
 import Link from "next/link";
-import type { NotFoundProps } from "@/types/templates.types";
+import type { NotFoundData } from "@/types/templates.types";
 import { Icon } from "@/components/ui/Icon";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { buttonArrow, buttonClass, buttonSize, outlineButtonClass } from "@/components/ui/classes";
+
+type Props = {
+  data?: NotFoundData;
+};
 
 /**
  * The page for a missing address, on navy like every page's top (so the header reads the same over it): a very large
  * "404" with only its outline drawn in blue. Centred under it the label, the title (the highlight in blue), the text,
  * and the blue "Back to Home" and outlined "Contact Us" buttons.
  */
-export const NotFound = ({ data }: NotFoundProps) => {
+export const NotFound = ({ data }: Props) => {
   if (!data) return null;
 
   return (

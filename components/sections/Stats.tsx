@@ -2,11 +2,15 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import type { StatsProps } from "@/types/templates.types";
+import type { StatsData } from "@/types/templates.types";
 import { Icon } from "@/components/ui/Icon";
 import { container, sectionSpace } from "@/components/ui/classes";
 import { prefersReducedMotion } from "@/components/ui/motion";
 import { formatNumber } from "@/components/ui/text";
+
+type Props = {
+  data?: StatsData;
+};
 
 /** A figure that counts up from zero the first time it scrolls into view (the server and reduced motion show the final figure) */
 const CountUp = ({ value }: { value: number }) => {
@@ -45,7 +49,7 @@ const CountUp = ({ value }: { value: number }) => {
  * (two by two on phones and tablets), split by faint lines. Each cell has a blue icon tile, the figure in large white
  * numbers counting up the first time it scrolls into view, and its label, all centred.
  */
-export const Stats = ({ data }: StatsProps) => {
+export const Stats = ({ data }: Props) => {
   if (!data) return null;
 
   return (

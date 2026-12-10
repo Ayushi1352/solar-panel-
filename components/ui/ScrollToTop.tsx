@@ -1,7 +1,10 @@
 "use client";
 
-import { Fragment, useEffect, useState } from "react";
-import type { ScrollToTopProps } from "@/types/templates.types";
+import { Fragment, useEffect, useState, type ReactNode } from "react";
+
+type Props = {
+  children: ReactNode;
+};
 
 /**
  * Holds the page between the header and the footer (and the fade-in of its sections, passed in by the layout).
@@ -10,7 +13,7 @@ import type { ScrollToTopProps } from "@/types/templates.types";
  * the page again from the top instead. Links with a #hash, new-tab clicks and every other link are
  * left to Next.js.
  */
-export const ScrollToTop = ({ children }: ScrollToTopProps) => {
+export const ScrollToTop = ({ children }: Props) => {
   const [round, setRound] = useState(0);
 
   useEffect(() => {

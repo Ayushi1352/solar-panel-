@@ -26,15 +26,11 @@ export default async function ProjectDetailsPage({ params }: PageProps<"/project
   const commonData = templateData?.common;
   if (!sectionData || !commonData) return null;
 
-  const related = sectionData.Projects?.variants?.SolarProjects3;
-  // the more projects under the case study: four cards in a row, the same size as on the projects page
-  const others = sectionData.Projects?.variants?.SolarProjects2?.items.slice(1, 5);
-
   return (
     <main className="flex-1">
       <Breadcrumb data={commonData.projectDetailBreadcrumb} globalUI={commonData.globalUI} />
       <ProjectDetail data={sectionData.ProjectDetail?.variants?.SolarProjectDetail1} />
-      <Projects data={related && others && { ...related, items: others }} tone="tint" />
+      <Projects data={sectionData.Projects?.variants?.SolarProjects3} tone="tint" />
     </main>
   );
 }

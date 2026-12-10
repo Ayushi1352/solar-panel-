@@ -1,15 +1,20 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { BreadcrumbProps } from "@/types/templates.types";
+import type { BreadcrumbData, GlobalUIData } from "@/types/templates.types";
 import { Icon } from "@/components/ui/Icon";
 import { container } from "@/components/ui/classes";
+
+type Props = {
+  data?: BreadcrumbData;
+  globalUI: GlobalUIData;
+};
 
 /**
  * The banner at the top of every inner page: the solar panels photo across the full width under a navy shade that is
  * dark on the left and clears to the right. On the left only the page title in large white letters and, under it, the
  * path ("Home → About Us") on a pill with a faint outline, the current page in light blue.
  */
-export const Breadcrumb = ({ data, globalUI }: BreadcrumbProps) => {
+export const Breadcrumb = ({ data, globalUI }: Props) => {
   if (!data) return null;
 
   return (

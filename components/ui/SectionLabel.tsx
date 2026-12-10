@@ -1,6 +1,11 @@
-import type { SectionLabelProps } from "@/types/templates.types";
+
+type Props = {
+  label: string;
+  light?: boolean;
+  center?: boolean;
+};
 /** The small label over a section title: blue capitals with a short blue line before them (light blue on dark blue) */
-export const SectionLabel = ({ label, light = false, center = false }: SectionLabelProps) => (
+export const SectionLabel = ({ label, light = false, center = false }: Props) => (
   <p
     className={`flex max-w-full items-center gap-2 font-sans text-[0.75rem] font-semibold uppercase leading-tight tracking-[0.12em] lg:gap-[0.8rem] lg:text-[1rem] ${center ? "justify-center" : ""} ${
       light ? "text-[var(--color-brand-light)]" : "text-[var(--color-brand-deep)]"

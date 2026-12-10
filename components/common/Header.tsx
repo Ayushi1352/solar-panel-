@@ -3,11 +3,16 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import type { HeaderProps } from "@/types/templates.types";
+import type { HeaderData, CompanyData } from "@/types/templates.types";
 import { Icon } from "@/components/ui/Icon";
 import { Logo } from "@/components/ui/Logo";
 import { buttonArrow, buttonClass } from "@/components/ui/classes";
 import { isCurrent } from "@/components/ui/links";
+
+type Props = {
+  data?: HeaderData;
+  company: CompanyData;
+};
 
 /**
  * Fixed over the top of every page. From 1024px up a slim navy bar runs above it with the phone, the e-mail, the
@@ -18,7 +23,7 @@ import { isCurrent } from "@/components/ui/links";
  * Phones and tablets get a square menu button that slides in a navy drawer from the right: the links compact so all of
  * them fit without scrolling, the button and the emergency line at its foot.
  */
-export const Header = ({ data, company }: HeaderProps) => {
+export const Header = ({ data, company }: Props) => {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);

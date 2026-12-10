@@ -1,9 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { AboutUsProps } from "@/types/templates.types";
+import type { AboutUsData } from "@/types/templates.types";
 import { Icon } from "@/components/ui/Icon";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { buttonArrow, buttonClass, buttonSize, container, scrollMargin, sectionSpace } from "@/components/ui/classes";
+
+type Props = {
+  data?: AboutUsData;
+  showButton?: boolean;
+};
 
 /**
  * On white. From 1024px up the photos on the left and the words on the right.
@@ -13,7 +18,7 @@ import { buttonArrow, buttonClass, buttonSize, container, scrollMargin, sectionS
  * The words: the heading, the checklist in two columns (blue checks), then the blue button beside the founder's name and
  * role (the About page itself leaves out the button, which leads to it). Phones and tablets: the photos first (the faded word hidden), then the words; one column of checks on phones.
  */
-export const AboutUs = ({ data, showButton = true }: AboutUsProps) => {
+export const AboutUs = ({ data, showButton = true }: Props) => {
   if (!data) return null;
 
   return (
@@ -27,11 +32,11 @@ export const AboutUs = ({ data, showButton = true }: AboutUsProps) => {
             {data.watermark}
           </p>
           <div className="relative aspect-[4/4.2] overflow-hidden lg:w-[82%]">
-            <Image src={data.image} alt={data.imageAlt} fill sizes="(min-width: 1024px) 34vw, (min-width: 640px) 40rem, 90vw" className="object-cover" />
+            <Image src={data.primaryImage} alt={data.primaryImageAlt} fill sizes="(min-width: 1024px) 34vw, (min-width: 640px) 40rem, 90vw" className="object-cover" />
           </div>
           <div className="absolute left-0 top-0 flex size-28 flex-col justify-end bg-[var(--color-brand)] p-3 text-[var(--color-white)] sm:size-32 lg:left-[5rem] lg:size-[15rem] lg:p-[2rem]">
-            <span className="font-display text-[2rem] font-bold leading-none sm:text-[2.4rem] lg:text-[4.4rem]">{data.experience.value}</span>
-            <span className="mt-1 font-sans text-[0.68rem] font-medium uppercase leading-tight tracking-[0.1em] lg:mt-[0.6rem] lg:text-[1rem]">{data.experience.label}</span>
+            <span className="font-display text-[2rem] font-bold leading-none sm:text-[2.4rem] lg:text-[4.4rem]">{data.badge.value}</span>
+            <span className="mt-1 font-sans text-[0.68rem] font-medium uppercase leading-tight tracking-[0.1em] lg:mt-[0.6rem] lg:text-[1rem]">{data.badge.label}</span>
           </div>
           <div className="absolute bottom-0 right-0 aspect-[4/3] w-[48%] overflow-hidden border-[6px] border-[var(--color-bg-main)] lg:w-[46%] lg:border-[0.8rem]">
             <Image src={data.secondaryImage} alt={data.secondaryImageAlt} fill sizes="(min-width: 1024px) 18vw, 45vw" className="object-cover" />

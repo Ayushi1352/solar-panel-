@@ -1,5 +1,17 @@
 import { SectionLabel } from "@/components/ui/SectionLabel";
-import type { SectionHeadingProps } from "@/types/templates.types";
+
+type Props = {
+  label: string;
+  title: string;
+  titleHighlight: string;
+  text?: string;
+  align?: "left" | "center";
+  /** "light" on dark blue, "dark" on white */
+  tone?: "light" | "dark";
+  /** the heading as the page's main title (the hero), or a section title */
+  as?: "h1" | "h2";
+  className?: string;
+};
 
 /*
   Sizes from 1024px up are in rem on a 1920px canvas (see components/ui/classes.ts).
@@ -15,7 +27,7 @@ export const introSize = "text-[1rem] leading-[1.7] lg:text-[1.3rem] lg:leading-
  * A section's label, its title (the highlighted words in blue) and the text under it, on the left or centred.
  * Kept compact: the title is a little over 2rem on phones and 3.2rem on the 1920px canvas.
  */
-export const SectionHeading = ({ label, title, titleHighlight, text, align = "left", tone = "dark", as: Tag = "h2", className = "" }: SectionHeadingProps) => {
+export const SectionHeading = ({ label, title, titleHighlight, text, align = "left", tone = "dark", as: Tag = "h2", className = "" }: Props) => {
   const center = align === "center";
   const light = tone === "light";
   return (

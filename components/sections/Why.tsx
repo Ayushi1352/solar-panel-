@@ -1,8 +1,12 @@
 import Image from "next/image";
-import type { WhyChooseUsProps } from "@/types/templates.types";
+import type { WhyData } from "@/types/templates.types";
 import { Icon } from "@/components/ui/Icon";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { container, sectionSpace } from "@/components/ui/classes";
+
+type Props = {
+  data?: WhyData;
+};
 
 /** The colour of each reason's icon, in turn, matching the service icons */
 const iconColours = ["text-[var(--color-icon-1)]", "text-[var(--color-icon-2)]", "text-[var(--color-icon-3)]", "text-[var(--color-icon-4)]"];
@@ -13,7 +17,7 @@ const iconColours = ["text-[var(--color-icon-1)]", "text-[var(--color-icon-2)]",
  * coloured line icon beside the title and one or two lines of text, split by thin lines.
  * Phones and tablets: the heading, the photo, then the reasons (two columns from 640px).
  */
-export const WhyChooseUs = ({ data }: WhyChooseUsProps) => {
+export const Why = ({ data }: Props) => {
   if (!data) return null;
 
   return (

@@ -1,10 +1,15 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { CtaProps } from "@/types/templates.types";
+import type { CtaData } from "@/types/templates.types";
 import { Icon } from "@/components/ui/Icon";
 import { introSize, titleSize } from "@/components/ui/SectionHeading";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { buttonArrow, buttonClass, buttonSize, outlineButtonClass, container, sectionSpace } from "@/components/ui/classes";
+
+type Props = {
+  data?: CtaData;
+  tone?: "main" | "tint" | "white";
+};
 
 /**
  * A large rounded banner on the light page: the aerial solar farm under a navy shade that is solid on the left and
@@ -12,7 +17,7 @@ import { buttonArrow, buttonClass, buttonSize, outlineButtonClass, container, se
  * the highlight in blue, text, the blue and outlined buttons) and on the right a frosted phone card (blue icon,
  * "Talk to an engineer", the number). Phones and tablets: everything stacked, the shade solid all over.
  */
-export const Cta = ({ data, tone = "main" }: CtaProps) => {
+export const Cta = ({ data, tone = "main" }: Props) => {
   if (!data) return null;
   const background = tone === "tint" ? "bg-[var(--color-bg-tint)]" : tone === "white" ? "bg-[var(--color-bg-card)]" : "bg-[var(--color-bg-main)]";
 

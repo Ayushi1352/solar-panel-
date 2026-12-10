@@ -1,10 +1,15 @@
 "use client";
 
 import { useState } from "react";
-import type { FaqProps } from "@/types/templates.types";
+import type { FaqData } from "@/types/templates.types";
 import { Icon } from "@/components/ui/Icon";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { container, sectionSpace } from "@/components/ui/classes";
+
+type Props = {
+  data?: FaqData;
+  tone?: "main" | "tint";
+};
 
 /**
  * Questions and answers: the heading centred, then the questions in a narrow centred column (so the plus sits close to each question):
@@ -12,7 +17,7 @@ import { container, sectionSpace } from "@/components/ui/classes";
  * the answer slides open. The FAQ page passes categories: a row of pills over the questions that shows one topic at a
  * time.
  */
-export const Faq = ({ data, tone = "main" }: FaqProps) => {
+export const Faq = ({ data, tone = "main" }: Props) => {
   const [category, setCategory] = useState(data?.categories?.[0]?.id ?? "");
   const [openId, setOpenId] = useState<string | null>(data?.items[0]?.id ?? null);
   if (!data) return null;

@@ -2,11 +2,16 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import type { PlansProps } from "@/types/templates.types";
+import type { PlansData } from "@/types/templates.types";
 import { Icon } from "@/components/ui/Icon";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { buttonArrow, buttonClass, buttonSize, darkButtonClass, container, sectionSpace } from "@/components/ui/classes";
 import { formatNumber } from "@/components/ui/text";
+
+type Props = {
+  data?: PlansData;
+  tone?: "tint" | "white";
+};
 
 /**
  * The AMC plans, on the light grey band, kept compact. The heading on the left and, from 1024px up, the switch between
@@ -16,7 +21,7 @@ import { formatNumber } from "@/components/ui/text";
  * The popular plan is navy with light words, a blue ribbon on top and a blue button. Tablets and phones show the
  * switch under the heading and the cards one under the other.
  */
-export const Plans = ({ data, tone = "tint" }: PlansProps) => {
+export const Plans = ({ data, tone = "tint" }: Props) => {
   const [yearly, setYearly] = useState(false);
   if (!data) return null;
 

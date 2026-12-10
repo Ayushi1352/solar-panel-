@@ -1,11 +1,17 @@
 import Link from "next/link";
-import type { ProjectsProps } from "@/types/templates.types";
+import type { ProjectsData } from "@/types/templates.types";
 import { Icon } from "@/components/ui/Icon";
 import { ProjectCard } from "@/components/ui/ProjectCard";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { buttonArrow, buttonSize, lightOutlineButtonClass, container, sectionSpace } from "@/components/ui/classes";
 import { ProjectsFilter } from "@/components/ui/ProjectsFilter";
 import { SwipeList } from "@/components/ui/SwipeList";
+
+type Props = {
+  data?: ProjectsData;
+  tone?: "main" | "tint";
+  layout?: "row" | "grid";
+};
 
 /**
  * Projects. The heading, with the outlined "All projects" button on its right from 1024px up and under the cards below.
@@ -14,7 +20,7 @@ import { SwipeList } from "@/components/ui/SwipeList";
  * `layout="grid"` shows three in a row (the related projects under a case study).
  * The projects page passes filters: pills over a grid that shows one kind of site at a time.
  */
-export const Projects = ({ data, tone = "main", layout = "row" }: ProjectsProps) => {
+export const Projects = ({ data, tone = "main", layout = "row" }: Props) => {
   if (!data) return null;
 
   // above the cards on the right from 1024px up, under them (and their dots) on phones and tablets

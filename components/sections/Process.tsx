@@ -1,7 +1,12 @@
-import type { ProcessProps } from "@/types/templates.types";
+import type { ProcessData } from "@/types/templates.types";
 import { Icon } from "@/components/ui/Icon";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { container, sectionSpace } from "@/components/ui/classes";
+
+type Props = {
+  data?: ProcessData;
+  tone?: "white" | "tint";
+};
 
 /**
  * The steps of a service, on white. The heading centred, then the steps in a row from 1024px up, joined by a dashed
@@ -10,7 +15,7 @@ import { container, sectionSpace } from "@/components/ui/classes";
  * Phones and tablets: a vertical timeline, the dashed line running down the left through the circles, the words beside
  * them.
  */
-export const Process = ({ data, tone = "white" }: ProcessProps) => {
+export const Process = ({ data, tone = "white" }: Props) => {
   if (!data) return null;
   const count = data.steps.length;
 

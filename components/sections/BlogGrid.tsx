@@ -1,10 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { BlogGridProps } from "@/types/templates.types";
+import type { BlogGridData } from "@/types/templates.types";
 import { BlogCard } from "@/components/ui/BlogCard";
 import { Icon } from "@/components/ui/Icon";
 import { container, sectionSpace } from "@/components/ui/classes";
 import { fill } from "@/components/ui/text";
+
+type Props = {
+  data?: BlogGridData;
+};
 
 /**
  * The blog page. The first post as a large featured card: from 1024px up its photo on the left (exactly as tall as the
@@ -13,7 +17,7 @@ import { fill } from "@/components/ui/text";
  * row, two on tablets, one on phones) and the page numbers under them (the first page is current; the arrows and
  * numbers are links).
  */
-export const BlogGrid = ({ data }: BlogGridProps) => {
+export const BlogGrid = ({ data }: Props) => {
   if (!data) return null;
   const [featured, ...rest] = data.items;
   const pages = Array.from({ length: data.pagination.pages }, (_, index) => index + 1);

@@ -3,11 +3,15 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import type { HeroSectionProps } from "@/types/templates.types";
+import type { HeroData } from "@/types/templates.types";
 import { Icon } from "@/components/ui/Icon";
 import { buttonArrow, buttonClass, buttonSize, outlineButtonClass, container } from "@/components/ui/classes";
 import { prefersReducedMotion } from "@/components/ui/motion";
 import { fill } from "@/components/ui/text";
+
+type Props = {
+  data?: HeroData;
+};
 
 /** how long each slide stays before the next one fades in */
 const SLIDE_TIME = 6500;
@@ -20,7 +24,7 @@ const SLIDE_TIME = 6500;
  * At the foot: the slide number ("01 / 03") with a line of small bars to pick a slide on the left, and square
  * previous / next buttons on the right.
  */
-export const HeroSection = ({ data }: HeroSectionProps) => {
+export const HeroSection = ({ data }: Props) => {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const count = data?.slides.length ?? 0;

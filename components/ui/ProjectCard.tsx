@@ -1,14 +1,19 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { ProjectCardProps } from "@/types/templates.types";
+import type { ProjectItem } from "@/types/templates.types";
 import { Icon } from "@/components/ui/Icon";
+
+type Props = {
+  item: ProjectItem;
+  detailsText: string;
+};
 
 /**
  * A project as a tall photo card with nothing written over the photo, and a blue bar along the foot with the category, the title and the place. On
  * hover the photo zooms in slowly and an arrow slides into the bar. The title always takes two lines, so the bars of a
  * row of cards line up.
  */
-export const ProjectCard = ({ item, detailsText }: ProjectCardProps) => (
+export const ProjectCard = ({ item, detailsText }: Props) => (
   <Link href={item.url} aria-label={`${item.title}, ${detailsText}`} className="group relative isolate flex aspect-[3/4] h-full w-full min-w-0 flex-col justify-end overflow-hidden bg-[var(--color-ink)]">
     <Image
       src={item.image}

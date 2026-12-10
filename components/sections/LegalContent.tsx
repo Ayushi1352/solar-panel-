@@ -1,11 +1,15 @@
-import type { LegalContentProps } from "@/types/templates.types";
+import type { LegalData } from "@/types/templates.types";
 import { Icon } from "@/components/ui/Icon";
 import { container, sectionSpace } from "@/components/ui/classes";
+
+type Props = {
+  data?: LegalData;
+};
 
 /**
  * A legal page (privacy policy, terms and conditions) on white, in one centred column: every numbered section with its paragraphs and, for some, a short bullet list.
  */
-export const LegalContent = ({ data }: LegalContentProps) => {
+export const LegalContent = ({ data }: Props) => {
   if (!data) return null;
 
   return (

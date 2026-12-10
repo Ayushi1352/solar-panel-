@@ -1,7 +1,11 @@
-import type { InspectionIncludesProps } from "@/types/templates.types";
+import type { InspectionIncludesData } from "@/types/templates.types";
 import { Icon } from "@/components/ui/Icon";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { container, sectionSpace } from "@/components/ui/classes";
+
+type Props = {
+  data?: InspectionIncludesData;
+};
 
 /**
  * What the free inspection covers, on white, under the booking form. The heading centred, then the six checks as cards,
@@ -10,7 +14,7 @@ import { container, sectionSpace } from "@/components/ui/classes";
  * tile fills blue. Under them a navy strip: "Before we arrive" with its icon on the left, the checklist in two columns
  * in the middle, and the visit's key facts stacked on the right (all stacked on phones and tablets).
  */
-export const InspectionIncludes = ({ data }: InspectionIncludesProps) => {
+export const InspectionIncludes = ({ data }: Props) => {
   if (!data) return null;
 
   return (

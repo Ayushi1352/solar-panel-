@@ -1,9 +1,15 @@
-import type { ContactProps } from "@/types/templates.types";
+import type { ContactData, EnquiryFormData, CompanyData } from "@/types/templates.types";
 import { Icon } from "@/components/ui/Icon";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { container, scrollMargin, sectionSpace } from "@/components/ui/classes";
 import { external } from "@/components/ui/links";
 import { EnquiryForm } from "@/components/sections/EnquiryForm";
+
+type Props = {
+  data?: ContactData;
+  form?: EnquiryFormData;
+  company: CompanyData;
+};
 
 /**
  * The contact page, on the light page.
@@ -13,7 +19,7 @@ import { EnquiryForm } from "@/components/sections/EnquiryForm";
  * Then from 1024px up the form in a white card on the left (the heading over it) and on the right the map, the two the
  * same height. Phones and tablets: the form, then the map.
  */
-export const Contact = ({ data, form, company }: ContactProps) => {
+export const Contact = ({ data, form, company }: Props) => {
   if (!data) return null;
   const contacts = company.contactItems.filter((item) => item.id !== "hours");
 

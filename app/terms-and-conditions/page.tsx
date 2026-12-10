@@ -15,7 +15,7 @@ export default function TermsAndConditionsPage() {
   return (
     <main className="flex-1">
       <Breadcrumb data={commonData.termsAndConditionsBreadcrumb} globalUI={commonData.globalUI} />
-      <LegalContent data={sectionData.Legal?.variants?.SolarLegal2} />
+      <LegalContent data={sectionData.LegalContent?.variants?.SolarLegal2} />
     </main>
   );
 }

@@ -3,10 +3,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import type { IndustriesProps } from "@/types/templates.types";
+import type { IndustriesData } from "@/types/templates.types";
 import { Icon } from "@/components/ui/Icon";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { buttonArrow, buttonClass, buttonSize, container, sectionSpace } from "@/components/ui/classes";
+
+type Props = {
+  data?: IndustriesData;
+};
 
 /**
  * The kinds of sites we serve, on the light grey band. The heading centred, then one navy block: along its top a row of
@@ -17,7 +21,7 @@ import { buttonArrow, buttonClass, buttonSize, container, sectionSpace } from "@
  * rule), and the blue button. Phones and tablets: the tabs scroll sideways, the photo sits above the words and the two
  * lists stack on phones.
  */
-export const Industries = ({ data }: IndustriesProps) => {
+export const Industries = ({ data }: Props) => {
   const [activeId, setActiveId] = useState(data?.items[0]?.id ?? "");
   if (!data) return null;
   const item = data.items.find((industry) => industry.id === activeId) ?? data.items[0];
@@ -56,7 +60,7 @@ export const Industries = ({ data }: IndustriesProps) => {
               <Image src={item.image} alt={item.imageAlt} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
               <div className="absolute bottom-0 left-0 bg-[var(--color-brand)] px-5 py-4 text-[var(--color-white)] lg:px-[3.2rem] lg:py-[2.4rem]">
                 <p className="font-display text-[1.8rem] font-bold leading-none lg:text-[3.2rem]">{item.stat.value}</p>
-                <p className="mt-1 font-sans text-[0.8rem] font-medium text-[rgba(255,255,255,0.85)] lg:mt-[0.8rem] lg:text-[1.15rem]">{item.stat.label}</p>
+                <p className="mt-1 font-sans text-[0.8rem] font-medium text-[var(--color-white-85)] lg:mt-[0.8rem] lg:text-[1.15rem]">{item.stat.label}</p>
               </div>
             </div>
 

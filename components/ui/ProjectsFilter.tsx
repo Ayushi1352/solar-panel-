@@ -1,9 +1,17 @@
 "use client";
 
 import { useRef, useState } from "react";
-import type { ProjectsFilterProps } from "@/types/templates.types";
+import type { ProjectItem, OptionItem, PaginationData } from "@/types/templates.types";
 import { Pagination } from "@/components/ui/Pagination";
 import { ProjectCard } from "@/components/ui/ProjectCard";
+
+type Props = {
+  items: ProjectItem[];
+  filters: OptionItem[];
+  filterLabel: string;
+  detailsText: string;
+  pagination?: PaginationData;
+};
 
 /** Cards on one page of the projects page: two rows of four from 1024px up */
 const PER_PAGE = 8;
@@ -20,7 +28,7 @@ export const ProjectsFilter = ({
   filterLabel,
   detailsText,
   pagination,
-}: ProjectsFilterProps) => {
+}: Props) => {
   const [active, setActive] = useState(filters[0]?.id ?? "");
   const [page, setPage] = useState(1);
   const top = useRef<HTMLDivElement>(null);

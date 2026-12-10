@@ -1,9 +1,15 @@
 import Link from "next/link";
-import type { CompanyData, FooterProps } from "@/types/templates.types";
+import type { CompanyData, FooterData, LinkItem } from "@/types/templates.types";
 import { Icon } from "@/components/ui/Icon";
 import { Logo } from "@/components/ui/Logo";
 import { container } from "@/components/ui/classes";
 import { external } from "@/components/ui/links";
+
+type Props = {
+  data: FooterData;
+  company: CompanyData;
+  links: LinkItem[];
+};
 
 /**
  * Navy, on every page. Four columns from 1024px up: the logo, the text and round social links; two link lists (picked
@@ -11,7 +17,7 @@ import { external } from "@/components/ui/links";
  * columns, phones one. A thin line, then the copyright and the
  * small links at the foot. A faint panel grid fades in behind the top right corner.
  */
-export const Footer = ({ data, company, links }: FooterProps) => {
+export const Footer = ({ data, company, links }: Props) => {
   const contacts = data.contactIds
     .map((id) => company.contactItems.find((item) => item.id === id))
     .filter((item): item is CompanyData["contactItems"][number] => Boolean(item));

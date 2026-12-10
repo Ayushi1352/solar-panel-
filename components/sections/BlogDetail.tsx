@@ -1,10 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { BlogDetailData, BlogDetailProps } from "@/types/templates.types";
+import type { BlogDetailData } from "@/types/templates.types";
 import { Icon } from "@/components/ui/Icon";
 import { buttonArrow, buttonClass, buttonSize, container, sectionSpace } from "@/components/ui/classes";
 import { titleSize } from "@/components/ui/SectionHeading";
 import { external } from "@/components/ui/links";
+
+type Props = {
+  data?: BlogDetailData;
+};
 
 /** One part of the article: a heading, a paragraph, a pull quote or a checklist */
 const Block = ({ block }: { block: BlogDetailData["blocks"][number] }) => {
@@ -37,7 +41,7 @@ const Block = ({ block }: { block: BlogDetailData["blocks"][number] }) => {
  * The sidebar: a search field, the categories with their counts, three recent posts with thumbnails, and a navy help
  * card with a blue button. Phones and tablets: the article, then the sidebar.
  */
-export const BlogDetail = ({ data }: BlogDetailProps) => {
+export const BlogDetail = ({ data }: Props) => {
   if (!data) return null;
   const side = data.sidebar;
   const sideCard = "rounded-sm bg-[var(--color-bg-card)] p-5 sm:p-6 lg:p-[3.2rem]";

@@ -1,20 +1,26 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { TeamProps } from "@/types/templates.types";
+import type { TeamData } from "@/types/templates.types";
 import { Icon } from "@/components/ui/Icon";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { buttonArrow, buttonSize, lightOutlineButtonClass, container, sectionSpace } from "@/components/ui/classes";
 import { external } from "@/components/ui/links";
+
+type Props = {
+  data?: TeamData;
+  limit?: number;
+  tone?: "white" | "tint";
+};
 
 /**
  * The team as tall portrait cards. A centred heading, then one card per person: the 4:5 photo fills the card with a
  * navy fade at the foot, where the name (white), the role (light blue) and a thin blue line sit on the photo. On hover
  * the photo zooms in slightly, the line grows and the social links slide in as a column of white squares on the right
  * (on touch screens they stay visible).
- * Under the cards the outlined "Meet the whole team" button (the about page) is centred.
+ * Under the cards the outlined "Meet the whole team" button is centred (only with `limit`, the about page).
  * Four in a row from 1024px up (the about page shows the first four, `limit`), two on tablets, one on phones.
  */
-export const Team = ({ data, limit, tone = "white" }: TeamProps) => {
+export const Team = ({ data, limit, tone = "white" }: Props) => {
   if (!data) return null;
   const people = limit ? data.items.slice(0, limit) : data.items;
 
@@ -26,7 +32,7 @@ export const Team = ({ data, limit, tone = "white" }: TeamProps) => {
           {people.map((person, index) => (
             <li key={person.id} data-reveal data-reveal-delay={(index % 4) * 90} className="group relative aspect-[4/5] min-w-0 overflow-hidden rounded-sm bg-[var(--color-ink)]">
               <Image src={person.image} alt={person.imageAlt} fill sizes="(min-width: 1024px) 30vw, 50vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
-              <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-[var(--color-ink)] via-[rgba(13,27,51,0.55)] to-transparent" />
+              <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-[var(--color-ink)] via-[var(--color-ink-55)] to-transparent" />
               <ul className="absolute right-3 top-3 flex flex-col gap-1.5 transition-[opacity,transform] duration-300 lg:right-[1.8rem] lg:top-[1.8rem] lg:translate-x-4 lg:gap-[0.6rem] lg:opacity-0 lg:group-focus-within:translate-x-0 lg:group-focus-within:opacity-100 lg:group-hover:translate-x-0 lg:group-hover:opacity-100">
                 {person.socials.map((social) => (
                   <li key={social.id}>
@@ -49,7 +55,7 @@ export const Team = ({ data, limit, tone = "white" }: TeamProps) => {
             </li>
           ))}
         </ul>
-        {data.buttonText && data.buttonUrl && (
+        {limit && data.buttonText && data.buttonUrl && (
           <div data-reveal className="mt-8 flex justify-center lg:mt-[4rem]">
             <Link href={data.buttonUrl} className={`${lightOutlineButtonClass} ${buttonSize}`}>
               {data.buttonText}

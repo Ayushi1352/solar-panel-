@@ -1,9 +1,13 @@
 import Image from "next/image";
-import type { ProjectDetailProps } from "@/types/templates.types";
+import type { ProjectDetailData } from "@/types/templates.types";
 import { Icon } from "@/components/ui/Icon";
 import { introSize, titleSize } from "@/components/ui/SectionHeading";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { container, sectionSpace } from "@/components/ui/classes";
+
+type Props = {
+  data?: ProjectDetailData;
+};
 
 /**
  * A case study, on the light page.
@@ -13,7 +17,7 @@ import { container, sectionSpace } from "@/components/ui/classes";
  * (client, location, system size, service, duration, each with its icon).
  * Phones and tablets: the photo, the info card, then the rest in order.
  */
-export const ProjectDetail = ({ data }: ProjectDetailProps) => {
+export const ProjectDetail = ({ data }: Props) => {
   if (!data) return null;
 
   return (
@@ -26,9 +30,9 @@ export const ProjectDetail = ({ data }: ProjectDetailProps) => {
         <div className="mt-10 grid gap-10 lg:mt-[4rem] lg:grid-cols-[1fr_46rem] lg:gap-[6rem]">
           <aside className="min-w-0 lg:order-last">
             <div data-reveal className="rounded-sm bg-[var(--color-ink)] p-6 sm:p-8 lg:sticky lg:top-[12rem] lg:p-[3.2rem]">
-              <p className="font-display text-[1.2rem] font-semibold text-[var(--color-chalk)] lg:text-[1.7rem]">{data.infoTitle}</p>
+              <p className="font-display text-[1.2rem] font-semibold text-[var(--color-chalk)] lg:text-[1.7rem]">{data.info.title}</p>
               <dl className="mt-4 lg:mt-[2.4rem]">
-                {data.info.map((row) => (
+                {data.info.items.map((row) => (
                   <div key={row.id} className="flex items-center gap-4 border-b border-[var(--color-ink-line)] py-3.5 last:border-b-0 lg:gap-[1.6rem] lg:border-b-[0.0625rem] lg:py-[2rem]">
                     <span className="grid size-10 shrink-0 place-items-center rounded-sm bg-[var(--color-ink-card)] text-[var(--color-brand)] lg:size-[4.8rem]">
                       <Icon name={row.icon} className="size-5 lg:size-[2.2rem]" />

@@ -2,11 +2,16 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import type { TestimonialsProps } from "@/types/templates.types";
+import type { TestimonialsData } from "@/types/templates.types";
 import { Icon } from "@/components/ui/Icon";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Stars } from "@/components/ui/Stars";
 import { container, sectionSpace } from "@/components/ui/classes";
+
+type Props = {
+  data?: TestimonialsData;
+  tone?: "white" | "tint";
+};
 
 /**
  * Reviews. From 1024px up the heading on the left and, on the right of it, the average rating (large figure, stars and
@@ -15,7 +20,7 @@ import { container, sectionSpace } from "@/components/ui/classes";
  * line, and the service on a small chip. The buttons move the row of reviews by one. On hover a card gets a blue line
  * along its top. Phones and tablets show one card (the first of the row) with the same buttons.
  */
-export const Testimonials = ({ data, tone = "white" }: TestimonialsProps) => {
+export const Testimonials = ({ data, tone = "white" }: Props) => {
   const [start, setStart] = useState(0);
   if (!data) return null;
 

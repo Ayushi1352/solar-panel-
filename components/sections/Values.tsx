@@ -1,7 +1,11 @@
-import type { ValuesProps } from "@/types/templates.types";
+import type { ValuesData } from "@/types/templates.types";
 import { Icon } from "@/components/ui/Icon";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { container, sectionSpace } from "@/components/ui/classes";
+
+type Props = {
+  data?: ValuesData;
+};
 
 /**
  * Mission, vision and values on the cool tint band. The heading centred, then three tall white cards side by side from
@@ -9,7 +13,7 @@ import { container, sectionSpace } from "@/components/ui/classes";
  * a blue line along its foot that grows across the card on hover while the card turns navy.
  * Tablets: the cards in one column, each laid out in a row (icon left, words right). Phones: one column.
  */
-export const Values = ({ data }: ValuesProps) => {
+export const Values = ({ data }: Props) => {
   if (!data) return null;
 
   return (

@@ -1,7 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { ServiceCardProps } from "@/types/templates.types";
+import type { ServiceItem } from "@/types/templates.types";
 import { Icon } from "@/components/ui/Icon";
+
+type Props = {
+  item: ServiceItem;
+  detailsText: string;
+};
 
 /**
  * A service as a square photo card. The photo fills it with a navy fade from the foot; the service's icon sits on a
@@ -9,7 +14,7 @@ import { Icon } from "@/components/ui/Icon";
  * lines of text and "Details" with an arrow in light blue. On hover the photo zooms in slowly, a blue tint washes over
  * it, the text lifts a little and a blue bar grows along the bottom. The whole card is one link to the service's page.
  */
-export const ServiceCard = ({ item, detailsText }: ServiceCardProps) => (
+export const ServiceCard = ({ item, detailsText }: Props) => (
   <Link href={item.url} className="group relative isolate flex aspect-square min-w-0 flex-col justify-between overflow-hidden rounded-sm bg-[var(--color-ink)] p-5 lg:p-[2.4rem]">
     <Image
       src={item.image}
@@ -18,11 +23,11 @@ export const ServiceCard = ({ item, detailsText }: ServiceCardProps) => (
       sizes="(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw"
       className="-z-10 object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
     />
-    <span aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-[rgba(8,19,38,0.95)] via-[rgba(13,27,51,0.45)] to-[rgba(13,27,51,0.1)]" />
-    <span aria-hidden="true" className="absolute inset-0 -z-10 bg-[rgba(31,111,229,0.28)] opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+    <span aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-[var(--color-ink-deep-95)] via-[var(--color-ink-45)] to-[var(--color-ink-10)]" />
+    <span aria-hidden="true" className="absolute inset-0 -z-10 bg-[var(--color-brand-28)] opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
 
     <span className="flex items-start">
-      <span className="grid size-11 place-items-center rounded-sm border border-[rgba(255,255,255,0.3)] bg-[rgba(255,255,255,0.14)] text-[var(--color-white)] backdrop-blur-md transition-colors duration-300 group-hover:border-[var(--color-brand)] group-hover:bg-[var(--color-brand)] lg:size-[4.8rem]">
+      <span className="grid size-11 place-items-center rounded-sm border border-[var(--color-white-30)] bg-[var(--color-white-14)] text-[var(--color-white)] backdrop-blur-md transition-colors duration-300 group-hover:border-[var(--color-brand)] group-hover:bg-[var(--color-brand)] lg:size-[4.8rem]">
         <Icon name={item.icon} className="size-6 lg:size-[2.2rem]" />
       </span>
     </span>
